@@ -11,6 +11,15 @@ from reqfind import Client
 x = Client(quick=True, delay=1.0, platform="windows")
 ```
 
+
+!!! note "Keyword-only and validated"
+    Every `Client` option after `cache` is keyword-only (`Client(proxy=...)`, not
+    `Client(path, url)`). Values are checked when the client is created and a bad one raises
+    `ValueError`: `delay`, `verify`, `cookie_retries`, `challenge_retries`, `challenge_wait` and
+    `jitter` must be numbers >= 0, `max_attempts` and `parallel` >= 1, `subresources` one of
+    `None`, `False`, `True`, `"same-site"`, `"same-origin"`, `"all"`; `platform` and `ip_version`
+    are checked as before.
+
 ## All options
 
 ### Cache and cookies

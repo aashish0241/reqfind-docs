@@ -39,7 +39,7 @@ x = Client.from_access("curl/chrome146|delay=0.3") # prod: pinned access string
 ### Constructor
 
 ```python
-Client(cache=DEFAULT_PATH, proxy: str | list[str] | None = None,
+Client(cache=DEFAULT_PATH, *, proxy: str | list[str] | None = None,
        use_proxy: bool = True, quick: bool = False, delay: float = 0.3,
        verify: int = 0, max_attempts: int = 120, cookie_retries: int = 2,
        cookies="auto", solve_challenges: bool = True, tls: bool | None = None,
@@ -337,7 +337,7 @@ See [Spec format](../profiles/spec-format.md).
 `Browser`, `AsyncBrowser`, `ConsistencyError`, `Pacer`, `available()` and `version()`.
 
 ```python
-HelloSession(spec: str | dict, proxy: str | None = None, timeout: float = 25,
+HelloSession(spec: str | dict, *, proxy: str | None = None, timeout: float = 25,
              verify: bool = True, ip_version: str | None = None,
              server_name: str | None = None, connect_to: dict | None = None,
              force_http1: bool = False, session_tickets: bool = True, ech: str | None = None,
@@ -347,12 +347,13 @@ HelloSession.request(method: str, url: str, headers=None, params=None, data=None
                      max_redirects: int | None = None, on_redirect=None,
                      fresh_connection: bool = False) -> HelloResponse
 
-Browser(spec: str = "chrome145", proxy: str | None = None, platform: str | None = None,
+Browser(spec: str = "chrome145", *, proxy: str | None = None, platform: str | None = None,
         lang: str | None = None, timeout: float = 25, verify: bool = True,
         ip_version: str | None = None, connect_to: dict | None = None,
         force_http1: bool = False, think: float = 0.0, subresources: bool | str = False,
         max_subresources: int = 16, strict: bool = False, seed: int | None = None,
-        ech: str | None = None, ech_resolver: str | None = None)
+        ech: str | None = None, ech_configs: dict | None = None, ech_resolver: str | None = None,
+        server_name: str | None = None, session_tickets: bool = True)
 
 Pacer(think: float = 0.0, sigma: float = 0.5, seed: int | None = None)
 ```

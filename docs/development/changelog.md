@@ -12,6 +12,21 @@ since 0.2.0 is under *Unreleased*. Release steps and versioning rules are in
 
 ## Unreleased
 
+### Code quality
+
+- `Client`, `HelloSession` and `Browser`: options after the first argument are keyword-only, and invalid
+  values (negative delays, `parallel=0`, unknown `subresources` scope, `timeout<=0`, unknown
+  `ip_version`) raise `ValueError` at construction instead of failing later.
+- `Browser` passes `ech_configs`, `server_name` and `session_tickets` through to its `HelloSession`.
+- `Client._discover` split into named steps (`_won`, `_promote_vendor_winners`, `_learn_from_block`)
+  with its state in a `_Discovery` dataclass; a dead variable removed. Behaviour unchanged.
+- ruff configuration in `pyproject.toml` (120 columns; pyflakes, pycodestyle, bugbear, pyupgrade,
+  simplify, unused arguments, return style, pylint warnings); the code base passes it.
+- Fixed: `tools/hello_capture.py native` (used a removed class); stale help texts (`--ip`, `replay`),
+  the `Browser` subresources docstring, the Go version in `build_hello.py`, README install lines.
+- New: profile search page on the docs site, with JA3 / JA3N / JA4 measured from the engine
+  (`tools/gen_docs.py --fingerprints`).
+
 ### Latest work (working tree, December 2026)
 
 - **HTTP/3 groundwork.** `tools/quic_capture.py` captures and decodes the QUIC Initial packets of

@@ -24,7 +24,7 @@ from reqfind.native import (HelloSession, AsyncHelloSession, HelloResponse, Hell
 ## HelloSession
 
 ```python
-HelloSession(spec: str | dict, proxy: str | None = None, timeout: float = 25,
+HelloSession(spec: str | dict, *, proxy: str | None = None, timeout: float = 25,
              verify: bool = True, ip_version: str | None = None,
              server_name: str | None = None, connect_to: dict | None = None,
              force_http1: bool = False, session_tickets: bool = True, ech: str | None = None,
@@ -33,6 +33,12 @@ HelloSession(spec: str | dict, proxy: str | None = None, timeout: float = 25,
 
 The session is thread-safe: requests from several threads share the pool. It is a context
 manager; `close()` closes the session's connections in the library.
+
+!!! note "Keyword-only and validated"
+    Every option after the first argument (`spec`) is keyword-only. Invalid values raise
+    `ValueError` when the object is created: `timeout` must be > 0, `ip_version` must be `"v4"`,
+    `"v6"` or `None` (`4`, `6`, `"ipv4"`, `"ipv6"` are accepted), `subresources` one of `False`,
+    `True`, `"same-site"`, `"same-origin"`, `"all"`, and `think` / `max_subresources` >= 0.
 
 ### Constructor parameters
 
@@ -188,12 +194,13 @@ asyncio.run(main())
 ## Browser
 
 ```python
-Browser(spec: str = "chrome145", proxy: str | None = None, platform: str | None = None,
+Browser(spec: str = "chrome145", *, proxy: str | None = None, platform: str | None = None,
         lang: str | None = None, timeout: float = 25, verify: bool = True,
         ip_version: str | None = None, connect_to: dict | None = None,
         force_http1: bool = False, think: float = 0.0, subresources: bool | str = False,
         max_subresources: int = 16, strict: bool = False, seed: int | None = None,
-        ech: str | None = None, ech_resolver: str | None = None)
+        ech: str | None = None, ech_configs: dict | None = None, ech_resolver: str | None = None,
+        server_name: str | None = None, session_tickets: bool = True)
 ```
 
 A `Browser` simulates one tab with the state a real browser keeps:
@@ -229,7 +236,10 @@ A `Browser` simulates one tab with the state a real browser keeps:
 | `strict` | `bool` | `False` | Consistency errors raise `ConsistencyError` instead of a warning |
 | `seed` | `int \| None` | `None` | Seed for the pacer and for Brave's per-site `Accept-Language` farbling |
 | `ech` | `str \| None` | `None` | As in `HelloSession` |
+| `ech_configs` | `dict \| None` | `None` | As in `HelloSession` |
 | `ech_resolver` | `str \| None` | `None` | As in `HelloSession` |
+| `server_name` | `str \| None` | `None` | As in `HelloSession` (SNI override) |
+| `session_tickets` | `bool` | `True` | As in `HelloSession` |
 
 !!! note "Not passed through"
     `Browser` does not expose `server_name`, `session_tickets` or `ech_configs`. Reach the
