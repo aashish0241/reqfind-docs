@@ -1,0 +1,9 @@
+#pf-search .pf-controls { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0 .4rem; }
+#pf-search input, #pf-search select { padding: .45rem .6rem; border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .2rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); font-size: .75rem; }
+#pf-search input { flex: 1 1 22rem; }
+#pf-search .pf-row { cursor: pointer; }
+#pf-search .pf-row:hover { background: var(--md-accent-fg-color--transparent); }
+#pf-search .pf-detail th { white-space: nowrap; }
+#pf-search .pf-detail code { word-break: break-all; }
+#pf-count { font-size: .7rem; color: var(--md-default-fg-color--light); }

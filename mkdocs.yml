@@ -70,6 +70,12 @@ markdown_extensions:
 plugins:
   - search
 
+extra_javascript:
+  - assets/profile-search.js
+
+extra_css:
+  - assets/profile-search.css
+
 not_in_nav: |
   /research/handshake-profiles/notes/*
 
@@ -95,6 +101,7 @@ nav:
       - profiles/index.md
       - What a profile contains: profiles/anatomy.md
       - Profile families: profiles/families.md
+      - Profile search: profiles/search.md
       - Profile catalog: profiles/catalog.md
       - Choosing a profile: profiles/choosing.md
       - Custom handshakes (JA3 + HTTP/2): profiles/custom-handshakes.md
