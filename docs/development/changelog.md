@@ -1,0 +1,196 @@
+# Changelog
+
+This page lists what changed in each version of reqfind, newest first. It is based on the
+Changelog section of `README.md`, reorganised by topic and corrected where the README entries
+contradict each other. The released versions are 0.2.0 (first PyPI release) and 0.1.0. Everything
+since 0.2.0 is under *Unreleased*. Release steps and versioning rules are in
+[Publishing](../publishing.md).
+
+!!! note "Two places hold the version"
+    `pyproject.toml` (`version = "0.2.0"`) and `reqfind/__init__.py` (`__version__`). Bump both
+    when releasing, and move the *Unreleased* notes under the new version.
+
+## Unreleased
+
+### Latest work (working tree, December 2026)
+
+- **HTTP/3 groundwork.** `tools/quic_capture.py` captures and decodes the QUIC Initial packets of
+  any client on a local UDP socket (Initial keys per RFC 9001, QUIC v1 and v2): packet layout,
+  frame layout (Chrome's "chaos protection"), the ClientHello sent over QUIC and the QUIC transport
+  parameters. `tools/hello_spec.py --h3` turns a capture into a spec's `http3` block, and
+  `--h3 ... --into <spec>` replaces only that block. The specs `chromium159` and `firefox156` now
+  carry measured `http3` blocks (`tests/test_quic.py`, fixtures `quic_real_*`). The engine does
+  **not** send HTTP/3 yet: it stays on HTTP/2 and records `Alt-Svc`. See
+  [HTTP/3 and QUIC](../engine/http3.md).
+- **Real Encrypted Client Hello.** `ech="auto"` (or `REQFIND_ECH=auto`) looks up the host's DNS
+  HTTPS record and, if it carries an ECHConfigList, sends a real ECH extension in place of the
+  spec's GREASE ECH. `ech_configs=` supplies configs directly, `ech_resolver=` selects a DoH
+  resolver, and `HelloResponse.ech_accepted` reports the server's answer. The inner ClientHello is
+  built from the spec the way Chromium builds it, through a patched uTLS
+  (`tools/patches/utls_reqfind_ech.go`, build tag `reqfind_utls`, applied by
+  `tools/build_hello.py`). `tools/ech_capture.py` and `tools/ech_lab` (Go) capture a browser's
+  outer and decrypted inner hello on loopback; `tests/test_ech.py` compares the engine with a
+  Chromium 159 capture, and `python tools/build_hello.py --test` runs the Go ECH tests. Default
+  stays GREASE ECH. Real ECH is reachable from the Python package (libreqhello); the pure Go
+  package, the Rust bindings and the `reqfind_*` C functions send GREASE ECH. See [Encrypted Client Hello](../engine/ech.md).
+- **This documentation site.** MkDocs Material configuration (`mkdocs.yml`) and the pages under
+  `docs/`; `tools/gen_docs.py` generates the [profile catalog](../profiles/catalog.md) from the
+  shipped specs.
+- **Go package generator.** `tools/build_go.py` regenerates `bindings/go/internal/` from the engine
+  and the profiles.
+- **Labs.** `tools/apple_lab.py` and `tools/so_lab.py` compare the Apple profiles (through Python
+  or through a shared library) with captures of the native clients; `tests/test_apple.py`,
+  `tests/test_shared_libraries.py` and `tests/test_first_http1.py` were added.
+
+### Removed
+
+- The request clients `grequests`, `httpx_curl` and `curlimp`, the extras `grequests` and
+  `httpx-curl`, and `tools/vendor_libcurl.py` (also `reqfind/native/curlimp.py` and
+  `tools/cffi_try.py`). These clients were added earlier in this same unreleased cycle and removed
+  again before any release, so no released version had them. Old recipes and access strings that
+  name them keep working: they run as `requests` (for `grequests`) or `curl` (for `httpx_curl`
+  and `curlimp`), which put the same bytes on the wire. `Client.map` always uses threads.
+
+### Request clients and discovery
+
+- New request clients `niquests` (HTTP/1.1, 2 and **HTTP/3**, own TLS stack) and `httpx2`
+  (pydantic's httpx successor), with extras `niquests` and `httpx2`. Both are new fingerprints
+  (measured on tls.peet.ws).
+- Discovery order: `requests`, `requests` + warm-up, `niquests`; then niquests HTTP/3, httpx and
+  httpx2 (1.1 / 2), niquests 1.1, warm-ups; then hello specs, curl, tls. Same-wire clients are not
+  tried twice; clients whose package is missing are skipped.
+- Fix: urllib3-future (pulled in by niquests) replaces the `urllib3` module unless installed with
+  `URLLIB3_NO_OVERRIDE=true`, which silently changed what `requests` sends (HTTP/2). Documented;
+  the dev tool is installed that way.
+- Site rules (`reqfind/data/sites.json`): per-site API headers and cookieless hosts;
+  `Client(site_rules=False)` turns them off. `reqfind.request(url)` defaults to GET.
+- `Client(subresources=..., jitter=...)`, access-string fields `sub=` and `jitter=`;
+  `Client.arequest/aget/apost/amap`.
+- Discovery: an Akamai edge deny on a plain client is no longer taken for an IP block
+  (`DENY_WALL` browser fingerprints first); Akamai `sec-if-cpt` is `akamai-behavioral`,
+  browser-only (no fake sandbox answer).
+- Fix: `ip_version` no longer removes `tls` recipes from discovery on the own engine.
+
+### Own engine (libreqhello) and bindings
+
+- `curl/`, `tls/` and `hs:` recipes, `replay` and the geoip lookup run on reqfind's own engine;
+  curl_cffi and tls-client are no longer needed in production (`reqfind/engine.py`,
+  `tools/port_profiles.py`).
+- All 139 wreq 0.13.1 profiles on the own engine, without the package (`wreq/Safari26_4`,
+  `wreq/Opera131`, `wreq/Edge148`, `wreq/OkHttp4_12`, ...; `reqfind.engine.names("wreq")`). By
+  name only: discovery does not try them.
+- libreqhello 4: another header list when the server picks HTTP/1.1, specs with an empty session
+  ID, specs without an automatic `Accept-Encoding`.
+- libreqhello 5: large bodies cross to the engine as plain bytes instead of base64 in JSON, in all
+  bindings. New C functions `reqfind_request_bytes` and `reqfind_free_body`. Rebuild with
+  `python tools/build_hello.py`.
+- `libreqfind.so` (`bindings/rust-so`, Rust) and `libreqfind-go.so` (`bindings/go-so`, Go): one
+  file with the engine and all profiles, usable from any language without Python.
+- Go package with an API like curl_cffi's (`bindings/go`): `reqfind.Get(url,
+  reqfind.Impersonate("chrome"))`, sessions, all profiles, no cgo.
+- Rust bindings over the same library and spec files (`bindings/rust`). Rust and Go browser
+  profiles send `fetch()` headers for API calls and page-visit headers otherwise, as Python does.
+- Fixes found by comparing with curl_cffi, tls-client and wreq (`tests/test_transport.py`): a
+  cut-off body was returned as a normal 200; bodies were cut at 64 MB; the caller's `Cookie`
+  header was dropped; another `timeout` closed open connections; response headers came in random
+  order.
+- Fix: a spec without HEADERS priority sent Chrome's; it now sends none (affected `okhttp5`).
+- Fix: `ip_version` was ignored for plain `http://` URLs.
+- Fix: the first request to an HTTPS server that only speaks HTTP/1.1 had HTTP/2-style headers
+  (lower-case names, `Host` last, no `Connection`).
+
+### Profiles and specs
+
+- Hello specs `chromium159`, `firefox156` (installed Firefox via geckodriver), `firefox158` and
+  `chrome156`, all verified with 0 differing fields against the real browser. The outdated
+  `chrome145` and `firefox146` leave the default discovery order (still usable by name).
+- Hello spec `okhttp5`: Android OkHttp on the own library. Replaces tls-client's okhttp in
+  discovery when libreqhello is available; pinned `tls/okhttp4_android_*` recipes still work.
+- `reqfind specs list / refresh / check` (dev): installed browsers vs specs, capture with
+  byte-exact gates, weekly drift check. `tools/hello_capture.py --executable` for any installed
+  browser, including stock Firefox (geckodriver).
+- `reqfind specs [--online]`: spec drift and consistency.
+- Apple clients measured on an iPhone, the Simulator and a Mac
+  ([Apple app profiles](../apple-networking.md)): new profiles `urlsession_macos_26_4`,
+  `alamofire_macos_26_4`, `cfnetwork_ios_26_5`, `cfnetwork_macos_26_4` and four `*_local`;
+  `reqfind.apple_profiles()` lists all Apple names. By name only. Rust has the same header order,
+  redirect and cookie rules.
+- iPhone app profiles for 32 iOS versions (15.5 to 27.2), each as `urlsession_ios_*` and
+  `alamofire_ios_*`; earlier `urlsession_ios_26_0` and `urlsession_ios_18_5`.
+- Handshake: Firefox profiles leave `session_ticket` out when resuming a TLS 1.3 session, as
+  Firefox does. Safari, iPhone app and OkHttp profiles send no padding in the second ClientHello
+  after a HelloRetryRequest, as BoringSSL does.
+- Safari profiles have Safari's own HTTP/1.1 header order. Brave `Accept-Language` farbling per
+  site and session (`brave159`, Browser).
+- Fixes: `urlsession_ios_26_5` and `alamofire_ios_26_5` had one header order for all requests,
+  sent `Priority` over HTTP/1.1 and stopped after 10 redirects (now 20); Alamofire sent
+  `priority: u=3` instead of `u=3, i`. The two old `urlsession_ios_*` sent Safari's HTTP/2 frames
+  and 20 ciphers. tls-client's iOS app identifiers sent the Android `okhttp` User-Agent.
+  `tls/okhttp4_*` had no `Connection: Keep-Alive` over HTTP/1.1; Safari profiles lost Safari's
+  HTTP/1.1 order when the caller set another User-Agent. `tls/chrome_152` sent the same
+  trust-anchor order from every process. `curl/` and `tls/` profiles sent lower-case header names
+  over HTTP/1.1.
+
+### Browser tab and hello sessions
+
+- `reqfind.native.Browser` / `AsyncBrowser`: a stateful tab on the hello engine (navigation state,
+  referrer policy, subresources, Accept-CH, pacing, multiplexed `map`, handoff to and from
+  Playwright, consistency check). Every request of the test scenario matches real Chromium 145 and
+  Firefox 146 (`tools/h2_echo.py`).
+- Hello sessions remember `Accept-CH` per origin, send Chrome's high-entropy hints (spec field
+  `client_hints`), retry once on `Critical-CH`, and order `sec-ch-ua*` on redirect hops as Chrome
+  does.
+- Subresource kinds `style`, `image`, `favicon`; Chrome adds `sec-fetch-storage-access` on
+  cross-site subresources.
+- Fix: hello recipes whose spec name equals a curl_cffi profile (`chrome145`) used that profile's
+  macOS headers; spec names are now looked up as `hello:<name>`.
+- Fix: cross-origin fetch `Origin` is the calling page's origin. Firefox `fetch()` priority is
+  `u=4` (measured).
+
+### Block detection
+
+- Fix: Akamai's "Challenge Validation" page (status 200) was reported as success; it is now a
+  block (`akamai-behavioral`).
+- Fix: after answering a challenge with a POST, the page's fallback meta refresh was requested too.
+- Fix: Kasada pages behind Akamai's CDN were labelled `akamai`; DataDome behind Cloudflare's CDN
+  (g2.com) was labelled `cloudflare` in the attempts list.
+
+## 0.2.0: first PyPI release
+
+TLS handshakes, JS challenges, geoip.
+
+- **Packaging:** published on PyPI; the JS sandbox (`reqfind/js/sandbox.js`) now ships in the
+  wheel (installed copies could not run it before); `geoip` and `all` extras; proprietary licence.
+- **geoip:** the IP echo matches the IP family (`api64` / `api` / `api6`); country time zone
+  fallback when GeoLite2 has no city. Firefox `Accept-Language` keeps each version's own `q`
+  format (147+ `q=0.9`, older `q=0.5`).
+- **JavaScript challenges without a browser** documented (Python PoW solver + Node sandbox), with
+  `tests/test_challenges.py`.
+- **Vendors:** DataDome behind Cloudflare is named `datadome`; new challenge kind `datadome-ban`
+  (blocked visitor) treated as an IP block, so discovery stops after one request.
+- **IP family:** `Client(ip_version="v4"|"v6")`, CLI `--ip 4|6`, access-string field `ipv=`.
+- **tls client:** tls-client (Go uTLS) identifiers in discovery, with browser-ordered headers, UA
+  aligned to the TLS version, Cookie placed per browser, Chrome extension shuffling.
+- **Custom handshakes:** `Handshake(name, ja3, akamai, base, ...)`, `Handshake.from_echo(...)`,
+  `register_handshake`, `Client(handshakes=...)`; `reqfind capture` (real browser via Camoufox),
+  `fingerprint(reference=)` / `--reference` field diff, `--handshake <echo.json>`.
+- **Fingerprints:** `Client.fingerprint(recipe)` and `reqfind --fingerprint`; CLI
+  `--ja3/--akamai/--no-tls`; `Recipe.from_key`.
+- **Dev find / prod pin:** `reqfind find` (report of every recipe tried, `CAN GET IT`, `--all`,
+  `--expect`, `--emit scrapy`), access strings, `Client.from_access` with fallbacks and
+  `RecipeBroken`, `reqfind check`, `expect` check that rejects 200 app shells.
+- **Faster discovery:** `delay` 1.0 to 0.3 s, shorter warm-up and cookie-retry pauses, early stop
+  on browser-only JS walls, curl/tls candidates racing three at a time, per-vendor winner memory in
+  the cache. Capterra's first request went from 15.7 s to 1.35 s.
+- `Client.map()` for many URLs of one site; `geoip=True`; `tools/capterra_reviews.py` and an
+  opt-in live test (`REQFIND_LIVE=1`).
+- Desktop Chrome/Edge/Firefox profiles claim Linux by default (`platform="linux"`).
+- `max_attempts` default 80 to 120.
+
+## 0.1.0: first version
+
+- Discovery over `requests`, `httpx` and every `curl_cffi` profile, with HTTP version and
+  header-mode variants.
+- Session warm-up, proxy stages, per-host recipe cache, `AllBlockedError`, and the CLI.
+- A 403 that sets cookies is retried on the same session, cookie jar and IP (`cookie_retries`).
+- `requests` and `httpx` keep pooled sessions like `curl_cffi`.

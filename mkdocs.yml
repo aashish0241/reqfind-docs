@@ -1,0 +1,146 @@
+site_name: reqfind
+site_description: >-
+  Make a request; reqfind finds the access method (HTTP client, browser impersonation profile,
+  custom handshake, warm-up, proxy) that works and caches it per host.
+site_url: https://aashish0241.github.io/reqfind-docs/
+repo_name: reqfind-docs
+repo_url: https://github.com/aashish0241/reqfind-docs
+edit_uri: ""
+copyright: Copyright &copy; GetDataForMe. reqfind is proprietary software; see the License page.
+
+docs_dir: docs
+strict: false
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+plugins:
+  - search
+
+not_in_nav: |
+  /research/handshake-profiles/notes/*
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - getting-started/index.md
+      - Installation: getting-started/installation.md
+      - Quick start: getting-started/quickstart.md
+  - User guide:
+      - guide/index.md
+      - How it works: guide/how-it-works.md
+      - Making requests: guide/making-requests.md
+      - Configuration: guide/configuration.md
+      - "Dev: find, Prod: pin": guide/access-strings.md
+      - Cookies, sessions and cache: guide/cookies-and-cache.md
+      - Proxies and IP family: guide/proxies.md
+      - Blocks and challenges: guide/challenges.md
+      - Async and concurrency: guide/async.md
+      - Scrapy: guide/scrapy.md
+      - Troubleshooting: guide/troubleshooting.md
+  - Impersonation profiles:
+      - profiles/index.md
+      - What a profile contains: profiles/anatomy.md
+      - Profile families: profiles/families.md
+      - Profile catalog: profiles/catalog.md
+      - Choosing a profile: profiles/choosing.md
+      - Custom handshakes (JA3 + HTTP/2): profiles/custom-handshakes.md
+      - Apple app profiles: apple-networking.md
+      - Spec format: profiles/spec-format.md
+      - Capturing and refreshing specs: profiles/capturing.md
+  - Engine:
+      - engine/index.md
+      - HelloSession and Browser: engine/sessions.md
+      - Encrypted Client Hello: engine/ech.md
+      - HTTP/3 and QUIC: engine/http3.md
+      - Engine internals: hello-engine.md
+  - Reference:
+      - reference/index.md
+      - Python API: reference/python-api.md
+      - Response and errors: reference/response-and-errors.md
+      - Command line: reference/cli.md
+      - Access strings: reference/access-strings.md
+      - Environment variables: reference/environment.md
+  - Bindings:
+      - bindings/index.md
+      - Go package: bindings/go.md
+      - Rust crate: bindings/rust.md
+      - Shared library (C ABI): bindings/shared-library.md
+  - Development:
+      - development/index.md
+      - Setup and tests: development/contributing.md
+      - Tools: development/tools.md
+      - Building the native library: development/building.md
+      - Publishing: publishing.md
+      - Dev and prod workflow: dev-and-prod.md
+      - Changelog: development/changelog.md
+  - Research:
+      - research/index.md
+      - "Client handshake profiles (report)": research/handshake-profiles/report.md
+      - ClientHello comparison: clienthello-comparison.md
+      - curl_cffi impersonate profiles: curl-cffi-impersonate.md
+      - Firefox TLS handshakes: tls-handshakes-firefox.md
+      - Spec refresh plan: spec-refresh-plan.md
+      - "Case: Capterra and G2": research-capterra-g2.md
+      - "Case: ufcstore (Akamai)": ufcstore.md
+      - Blockage report 2026-12-24: research/blockage-report.md
+  - License: license.md
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
