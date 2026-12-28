@@ -173,5 +173,5 @@ python tools/hello_capture.py diff real_chromium.json curl.json      # exit 1 on
 - [What a profile contains](../profiles/anatomy.md): every ClientHello field explained
 - [Capturing and refreshing specs](../profiles/capturing.md): `hello_capture.py` and friends
 - [Engine internals](../engine/internals.md) and [ECH](../engine/ech.md)
-- [Firefox TLS handshakes](firefox-tls-handshakes.md): Firefox against echo services and real sites
+- [Firefox TLS handshakes](firefox-tls-handshakes.md): real Firefox against stock profiles, and silent handshake overrides
 - [How curl_cffi impersonation works](curl-cffi-impersonate.md)

@@ -21,8 +21,7 @@ gets through. Read it to choose a client for a hard site, or to see where reqfin
 
 Measured 2026-12-28 from one direct connection (no proxy), one run, with reqfind 1.0.0+,
 curl_cffi 0.17.1 and tls-client 2.0.0, using
-[`tools/blocked_sites_test.py`](#reproduce). Per-site results:
-[blocked-sites-test-2026-12-28.csv](blocked-sites-test-2026-12-28.csv).
+[`tools/blocked_sites_test.py`](#reproduce). Per-site results are internal and not published.
 
 !!! warning "\"Opened\" means no block page, not \"data verified\""
     A site counts as opened when the response has an acceptable status and reqfind's block
@@ -114,7 +113,7 @@ www.walmart.com and world.openfoodfacts.org.
 | `curl/chrome154` | 1 |
 | `httpx` HTTP/1.1 | 1 |
 
-The captured browser specs opened sites such as Indeed, Glassdoor, G2, Canadian Tire, Yoox,
+The captured browser specs opened sites such as Indeed, Glassdoor, Canadian Tire, Yoox,
 Guess and The Knot where curl_cffi's Chrome profile was blocked.
 
 ## Why sites stayed closed

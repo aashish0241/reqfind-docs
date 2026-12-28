@@ -1,9 +1,9 @@
 # Firefox TLS handshakes, and how custom handshakes get silently overridden
 
-Can an HTTP client look exactly like current Firefox, and does that get it past real anti-bot
-checks? This page compares real Firefox's handshake with the stock Firefox profiles of curl_cffi
-and tls-client, shows how a custom handshake on curl_cffi can be quietly overridden by its base
-profile, and tests a byte-perfect Firefox copy against Capterra and G2.
+Can an HTTP client look exactly like current Firefox? This page compares real Firefox's
+handshake with the stock Firefox profiles of curl_cffi and tls-client, shows how a custom
+handshake on curl_cffi can be quietly overridden by its base profile, and how reqfind now builds
+a byte-exact Firefox copy.
 
 !!! abstract "Key findings"
     - **The stock Firefox profiles are not current Firefox.** curl_cffi `firefox147` sends 17
@@ -14,8 +14,6 @@ profile, and tests a byte-perfect Firefox copy against Capterra and G2.
     - **Fixed in reqfind:** a handshake captured from a real browser now pins every field.
       `curl/hs:cap` is **identical to real Firefox on every field**; `tls/hs:cap` differs only in
       2 fields tls-client cannot set.
-    - **A perfect Firefox handshake still does not pass Capterra or G2.** It got the Cloudflare JS
-      challenge 3/3 on both, while Safari 26 passed Capterra from the same IP a minute later.
 
     Measured 2026-12-11 with curl_cffi 0.16.0, tls-client 2.0.0 and Camoufox (Firefox engine,
     reports Firefox 158), echo service tls.peet.ws, direct IP (Nepal).
@@ -149,48 +147,12 @@ So for an exact copy of a browser use **curl_cffi with a same-family base + `fro
 tls-client is a second, slightly different stack: useful as a distinct fingerprint, not as a
 perfect copy of Firefox.
 
-## Does a perfect Firefox handshake pass?
-
-Three requests each to Capterra and G2 reviews, 5 s apart, then a control:
-
-| Site | `curl/hs:cap` (identical to real Firefox) | `tls/hs:cap` | `curl/firefox147` |
-|---|---|---|---|
-| Capterra reviews | 403 challenge ×3 | 403 ×3 | 403 ×3 |
-| G2 reviews | 403 challenge ×3 | 403 ×3 | 403 ×3 |
-
-**Control:** `curl/safari2601` on Capterra, same IP, right after: **200 with review data**.
-
-The handshake was perfect, the IP was not blocked, and Firefox was still challenged. On these
-Cloudflare configurations the **browser family decides**, not handshake fidelity: Firefox gets the
-JS challenge (which a real Firefox solves by running it), Safari 26 does not (on Capterra). A
-plausible reason is that Cloudflare can attest Safari with Apple's Private Access Tokens and
-challenges it less; that part is an inference.
-
-### Why Safari 26 passes and other Safari profiles do not (Capterra)
-
-All Safari profiles share ciphers (`a09f3c656075`), signature algorithms, HTTP/2 settings and
-header order; only the extension set differs:
-
-| Recipe | Capterra | JA4 | `X25519MLKEM768` | `padding` | `session_ticket` |
-|---|---|---|---|---|---|
-| curl `safari2601` (Safari 26 macOS) | 3/3 | `t13d2013h2_a09f3c656075_7f0f34a4126d` | yes | no | no |
-| tls `safari_ios_26_0` | 2/3 | identical to the above | yes | no | no |
-| curl `safari260_ios` ("iOS 26") | 0/4 | `t13d2015h2_…_c258b721e490` | **no** | yes | yes |
-| curl `safari184` (18.4) | 0/n | `t13d2014h2_…_e42f34c56612` | no | yes | no |
-
-curl_cffi's `safari260_ios` sends an iOS 26 User-Agent over an older Safari ClientHello (no
-post-quantum key share, with padding). The passing handshake is real Safari 26's, produced
-identically by two different libraries.
-
 ## Recommendations
 
 - **To copy a browser exactly:** `reqfind capture` (or tls.peet.ws in that browser) →
   `Handshake.from_echo` → check with `--fingerprint ... --reference`. Expect **0 diffs on curl**
   before using it.
 - **Do not put a JA3 of one family on a base of another**; reqfind now warns.
-- **Do not expect handshake fidelity alone to beat a JS challenge** that a site applies to a whole
-  browser family. Measure which families pass (`reqfind find`, pass rates) and pin that
-  ([Dev: find, Prod: pin](../guide/access-strings.md)).
 - **Refresh the captured handshake when the browser updates**: cipher lists change between
   versions, as the stock Firefox profiles show.
 
@@ -200,4 +162,3 @@ identically by two different libraries.
 - [What a profile contains](../profiles/anatomy.md)
 - [How curl_cffi impersonation works](curl-cffi-impersonate.md)
 - [ClientHello comparison](clienthello-comparison.md): Firefox's GREASE ECH gap in every library
-- [Case: Capterra and G2](case-capterra-g2.md)

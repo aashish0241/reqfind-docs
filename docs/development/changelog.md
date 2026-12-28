@@ -12,6 +12,11 @@ are in [Releasing](publishing.md).
 
 ## Unreleased
 
+- The documentation is public again (GitHub Pages on the docs repository), without internal data: `tools/publish_docs.py` copies `docs/` and refuses when it finds data files or internal markers; per-site results and research notes live in `research-data/`, which is never published.
+These changes are on `main` after the `v1.0.0` tag and are not yet in the 1.0.0 release files.
+
+- Research: Capterra/G2 case study removed; per-site research data and research notes moved out
+  of the published docs to `research-data/` (internal).
 - Docs audited against the code: profile totals (357 names), discovery's stage A picks, the
   `chrome` alias (`chrome154`), CLI help texts, environment variables, the test-file table and
   the tools list (`bench_server/`, `gen_docs.py --fingerprints`, `build_release.py

@@ -3,7 +3,8 @@
 reqfind is proprietary software. Copyright © 2026 GetDataForMe, all rights reserved. You may not
 use, copy, modify or redistribute it, in whole or in part, without a written agreement with
 GetDataForMe. reqfind is distributed only through private GitHub releases to people with access
-to the repository; having access to a release does not change that.
+to the repository. This documentation is public; reading it, or having access to a release, does
+not change that.
 
 ## What this means
 
@@ -16,9 +17,9 @@ to the repository; having access to a release does not change that.
 | Is there a warranty? | No. The software is provided "as is", without warranty of any kind, and the authors are not liable for damages. |
 | Who do I ask? | GetDataForMe, for a written agreement. |
 
-!!! info "This documentation is private"
-    These pages live in the private repository, for people working with reqfind. Reading the
-    documentation is not a licence to use the software. The documentation describes the
+!!! info "This documentation is public"
+    These pages are published so that people working with reqfind can read them easily. Reading
+    the documentation is not a licence to use the software. The documentation describes the
     software; it does not grant rights to it.
 
 !!! note "Third-party components"

@@ -26,7 +26,7 @@ on this page. See [Dev: find, Prod: pin](../guide/access-strings.md).
 
 !!! warning "Discovery itself is visible"
     Every rejected attempt tells the detector something about your IP. On strongly protected sites
-    (DataDome on G2, for example), about 20 probes moved most profiles from a device check to a
+    (DataDome, for example), a few dozen probes can move most profiles from a device check to a
     ban. Run discovery once, early, ideally from the IP you will use, and do not loop it.
 
 ## Decision table
@@ -35,7 +35,6 @@ on this page. See [Dev: find, Prod: pin](../guide/access-strings.md).
 |---|---|---|
 | A website, no special knowledge | Discovery, or `hello/chromium159` / `hello/brave159` | Current Chrome-family specs, byte-identical to the real browsers |
 | A website behind Akamai Bot Manager | `hello/brave159`, `hello/chromium159` | On ufcstore.com only these passed the edge; older specs got 403 at the first request. In the [500-site test](../research/sites-500-test.md) `hello/brave159` won 8 of reqfind's 18 Akamai sites |
-| A Cloudflare site that challenges Firefox | `curl/safari2601`, `curl/safari270` | On Capterra, byte-identical Firefox got the JS challenge 3/3; Safari 26 desktop passed |
 | A website behind DataDome | `curl/safari270` | It opened Saks Fifth Avenue and Petco, where curl_cffi and tls-client got DataDome's 403 ([blocked-sites test](../research/blocked-sites-test.md)) |
 | You need a Firefox identity | `hello/firefox158` (newest captured) | Real Firefox bytes, including GREASE ECH; stock library Firefox profiles are wrong in several fields |
 | You need a Safari identity | `curl/safari270` (macOS, the `safari` alias) or `curl/safari2601` | No real Safari capture exists here; `curl/safari2601` and `tls/safari_ios_26_0` agree on Safari 26's ClientHello |
@@ -154,8 +153,8 @@ jar shows a series of different fingerprints, and anti-bot cookies (`cf_clearanc
 - reqfind keeps sessions and cookies per (host, recipe, proxy), so a cookie earned by one profile is
   never sent with another.
 - If you hand cookies over from a real browser (`Browser.from_playwright`), use the spec of the same
-  browser family and version that earned them. A cookie replayed under a flagged fingerprint was
-  refused at once on G2.
+  browser family and version that earned them. A cookie replayed under a flagged fingerprint is
+  likely to be refused.
 - Do not rotate profiles to "look random". Uncommon or library-only fingerprints have a worse
   reputation than a current browser's.
 
@@ -188,8 +187,7 @@ APIs used by apps often expect app traffic, not a browser:
 - **iPhone / Mac**: `tls/urlsession_ios_<version>`, `tls/alamofire_ios_<version>`,
   `tls/cfnetwork_*`. Pass the app's own User-Agent; the default is a placeholder (`App/1 ...`).
   Discovery never tries these. See [Apple app profiles](apple-apps.md).
-- An app fingerprint on a website looks odd: tls-client `okhttp4_android_13` got DataDome's captcha
-  on G2 where browser profiles got the softer device check.
+- An app fingerprint on a website looks odd and can draw a harder challenge than a browser profile.
 
 ## What past measurements showed
 
@@ -198,9 +196,7 @@ These are snapshots from the project's notes. Sites change; re-measure with `req
 | Site (date) | Protection | Result |
 |---|---|---|
 | ufcstore.com (2026-12-22) | Akamai Bot Manager | Gate 1 (edge): `brave159`, `chromium159` pass; `chrome145`, `firefox146`, `firefox156` get 403. HTML pages then need a real browser for the behavioural challenge. The `/api/data/v1/team` JSON API answered 50/50 on `brave159` and `chromium159` without a browser. |
-| Capterra reviews (2026-12) | Cloudflare | `curl/safari2601` passed (3/3); `tls/safari_ios_26_0` passed 2/3. Byte-identical Firefox (`curl/hs:cap`), `tls/hs:cap` and `curl/firefox147` got the JS challenge 3/3. `curl/safari260_ios` (older ClientHello under an iOS 26 UA) failed 0/4. |
-| G2 (2026-12-11) | DataDome inside Cloudflare | No profile got a 200: a real browser has to run DataDome's device check. `curl/chrome146` and others got the softer `rt=i` check; `curl/safari2601`, `chrome131`, `chrome124`, `chrome99`, `edge101` were flagged (`rt=c` / ban). |
 
-The lesson from all three: handshake quality decides *eligibility* at the edge, and the browser
+The lesson: handshake quality decides *eligibility* at the edge, and the browser
 family matters on some sites. Past that point, JavaScript challenges and IP reputation decide.
 See [Blocks and challenges](../guide/challenges.md).

@@ -266,7 +266,6 @@ illustrations, not current facts.
 | Site | Development result | Production use |
 |---|---|---|
 | Capterra reviews | `curl/safari2601` passed 3/3; fallbacks `tls/safari_ios_26_0` (2/3) and `tls/okhttp4_android_13` (2/2) | `from_access`: 75 reviews over 3 pages in 3.3 s. Borderline recipe, so the production retries matter |
-| G2 reviews | HTML pages: nothing works for any client (Cloudflare). RSS feed `/products/<slug>/reviews.rss`: `requests` returns 200 | `requests/-/auto/default/none/direct\|expect=%3Crss` for the feed. See [Case: Capterra and G2](../research/case-capterra-g2.md) |
 | Canadian Tire product page | `200`, but an empty app shell (`--expect` rejects it); the product API is Akamai-blocked for this IP even in a browser | no string: needs a Canadian proxy |
 | himalayas.app `/jobs` | Cloudflare JS check for every recipe; early stop after 13 tries | none; the public JSON API `/jobs/api` works with `requests` |
 

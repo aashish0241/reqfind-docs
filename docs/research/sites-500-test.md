@@ -26,9 +26,8 @@ long each takes, and which sites only one client gets through.
 
 Measured 2026-12-28 from one direct connection (no proxy), one run, with reqfind 1.0.0+,
 curl_cffi 0.17.1, tls-client 2.0.0, wreq 0.13.1 and httpx, using
-[`tools/blocked_sites_test.py`](#reproduce). Per-site results:
-[sites-500-test-2026-12-28.csv](sites-500-test-2026-12-28.csv); site list:
-[sites-500-list.json](sites-500-list.json).
+[`tools/blocked_sites_test.py`](#reproduce). Per-site results and
+the site list are internal and not published.
 
 !!! warning "\"Opened\" means no block page, not \"data verified\""
     A site counts as opened when the response has an acceptable status and reqfind's block
@@ -42,15 +41,15 @@ curl_cffi 0.17.1, tls-client 2.0.0, wreq 0.13.1 and httpx, using
 
 ### Sites
 
-500 distinct sites (one URL each) from 1,418 sites our team targets, hardest first:
+500 distinct sites (one URL each) from 1,418 sites a scraping team targets, hardest first:
 
 | Group | Source | Sites |
 |---|---|---|
 | Blockage report | the 233 blocked tickets of the [blockage report](blockage-report.md) (2026-12-24) | 178 |
-| Trello Blockage | other sites on the GetDataForMe board's Blockage list | 2 |
-| In Maintenance | sites on the board's In Maintenance list | 42 |
-| Spider targets | `start_urls` of the spiders in the `aashish_webscraping_team` repository | 212 |
-| Other targets | `target url:` of other cards on the GetDataForMe board (live actors) | 66 |
+| Other blocked | other sites marked as blocked | 2 |
+| In Maintenance | scrapers under repair | 42 |
+| Scraper targets | start pages of the team's scrapers | 212 |
+| Other targets | other production targets | 66 |
 
 ### Clients
 
@@ -112,11 +111,11 @@ opened for everyone or failed for another reason (see [below](#why-sites-stayed-
 
 | Group | Sites | reqfind | curl_cffi | tls-client | wreq | httpx |
 |---|---|---|---|---|---|---|
-| Spider targets | 212 | **167** | 158 | 110 | 158 | 96 |
+| Scraper targets | 212 | **167** | 158 | 110 | 158 | 96 |
 | Blockage report | 178 | **134** | 126 | 95 | 124 | 89 |
 | Other targets | 66 | **63** | 60 | 49 | 56 | 42 |
 | In Maintenance | 42 | **28** | 27 | 22 | 27 | 20 |
-| Trello Blockage | 2 | 0 | 0 | 0 | 0 | 0 |
+| Other blocked | 2 | 0 | 0 | 0 | 0 | 0 |
 
 ### Sites only reqfind opened
 
@@ -215,7 +214,7 @@ production that search runs once, in development, and the found method is pinned
 
 ```bash
 python tools/blocked_sites_test.py -o /tmp/sites500 \
-    --sites docs/research/sites-500-list.json --limit 500 -j 10       # about 30 min wall time
+    --sites sites.json --limit 500 -j 10       # your own list of {"url", "group"}; about 30 min
 python tools/blocked_sites_test.py --summary /tmp/sites500/results.json
 python tools/blocked_sites_test.py -o /tmp/quick --clients reqfind,curl_cffi,wreq --limit 20
 ```

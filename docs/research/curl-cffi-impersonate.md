@@ -2,8 +2,7 @@
 
 curl_cffi's `impersonate=` option makes a Python request look like it came from a real browser.
 This page explains what that one option actually changes, what each browser family sends on the
-wire, how reqfind drives curl_cffi, and where impersonation stops helping, using G2 (behind
-DataDome) as the worked example.
+wire, and how reqfind drives curl_cffi.
 
 !!! abstract "Key findings"
     - One `impersonate=` value sets **three layers at once**: the TLS ClientHello, the HTTP/2
@@ -13,8 +12,6 @@ DataDome) as the worked example.
     - **Compare JA4, not JA3**: Chrome shuffles its extensions, so its JA3 changes every connection.
     - reqfind rebuilds headers itself and sends them with `default_headers=False`, because
       curl_cffi's built-in headers only fit a top-level navigation.
-    - **On G2 no fingerprint got a 200**: DataDome demands a JavaScript device check. The
-      fingerprint only decides whether you are offered that check (`rt=i`) or flagged and banned.
 
     Measured 2026-12-11 with curl_cffi 0.16.0 against the TLS echo services `tls.peet.ws/api/all`
     and `tls.browserleaks.com/json` (a plain `cr.get(echo, impersonate=p)` per profile).
@@ -139,91 +136,10 @@ The code is in `reqfind/strategies.py` (`Sender._session`, `Sender._curl`), `req
 6. **After a curl_cffi upgrade**, run `python tools/measure_profiles.py` to re-measure
    `profiles.json`.
 
-## Where a fingerprint stops helping: G2
-
-On 2026-12-11, `https://www.g2.com/products/hubspot-marketing-hub/` returned 403 for **all 15
-profiles** tested (Chrome, Edge, Firefox, Tor, Safari desktop and iOS, Android). The page body was
-the same for every profile.
-
-- G2 is now behind **DataDome** (`x-datadome: protected`, `captcha-delivery.com`) inside
-  Cloudflare. Earlier notes describe a Cloudflare managed challenge; that has changed.
-- The `dd={...}` object on the block page tells why:
-    - `'rt':'i'`: an **interstitial device check**. It runs `ct.captcha-delivery.com/i.js`, which
-      collects a JavaScript and browser fingerprint and sends it to DataDome to get a valid
-      `datadome` cookie. No TLS or HTTP/2 setting can produce that cookie.
-    - `'t':'bv'`: **blocked visitor**. The IP is banned; no captcha or check is offered.
-- Our **IPv6** address was `bv` from the first request; even the reviews RSS feed was blocked over
-  IPv6. Over **IPv4** the RSS feed returned 200 and the product page got the `i` interstitial.
-- After about 20 probe requests most profiles were moved to `bv` on IPv4 as well. **Probing raises
-  the DataDome score**, so stop early.
-
-### How reqfind reports it
-
-| G2 response | `challenge` | reqfind behaviour |
-|---|---|---|
-| `dd={'rt':'i' ...}` or `'rt':'c'` | `datadome` | browser-only (1) |
-| `dd={... 't':'bv' ...}` | `datadome-ban` | IP block (2) |
-
-1. Device check or captcha. There is no JS sandbox; discovery stops early after 8 browser
-   fingerprints.
-2. Blocked visitor. Direct recipes stop after **one** request; the note suggests a proxy or the
-   other IP family.
-
-Before this fix the G2 page was reported as `cloudflare-challenge`, and a ban never stopped
-discovery early. Check run on 2026-12-11, one request per route:
-
-| Route | `reviews.rss` | product page |
-|---|---|---|
-| default | 200 | 403 `datadome-ban` |
-| `ip_version="v4"` | 200 | 403 `datadome` |
-
-### Fingerprint matrix through a residential proxy
-
-To take IP reputation out of the comparison, each request went out on a fresh IP from the rotating
-residential proxy `RE_PROXY_URL_2` (AU/GB consumer ISPs), on 2026-12-11. Target:
-`/products/hubspot-marketing-hub/`.
-
-| DataDome verdict | Meaning | Fingerprints |
-|---|---|---|
-| `rt=i` (device check) | not flagged: the best an HTTP client can get | see (1) |
-| `rt=c` + `t=bv` | flagged: captcha and ban, even on a clean IP | see (2) |
-| `rt=c` | app fingerprint on a website | tls-client `okhttp4_android_13` |
-
-1. curl `chrome146` (linux / windows / own OS; 6 of 6 IPs), `chrome120`, `safari260_ios`,
-   `safari18_0_ios`, `tor145`, `firefox147`; tls-client `chrome_152`, `chrome_146`, `firefox_148`,
-   `safari_ios_26_0`.
-2. curl `safari2601` (6 of 6 IPs), `chrome131`, `chrome124`, `chrome99`, `edge101`,
-   `chrome131_android`, and `chrome146` over HTTP/1.1.
-
-No fingerprint got a 200. `rt=i` means DataDome sends its JavaScript device check (`i.js`) to
-every client it does not already trust. A real browser has to run that script; no TLS, HTTP/2 or
-header setting can replace it.
-
-## What this means for you
-
-A better handshake cannot turn the G2 product page into a 200. What can work:
-
-1. **Let a real browser pass the interstitial once.** Use Camoufox or Patchright on the same IP
-   that will be used later, then reuse its `datadome` cookie in curl_cffi. DataDome binds the
-   cookie to the IP and UA, and it expires.
-2. **Replay that cookie only with an `rt=i` fingerprint of the same browser family**, on the same
-   IP: a Camoufox (Firefox) cookie with curl `firefox147` or tls-client `firefox_148`; a Chrome
-   cookie with curl `chrome146`. Replaying it with a flagged fingerprint (for example
-   `safari2601`) is refused at once.
-3. **Use a residential or mobile proxy** with a clean reputation, combined with option 1.
-4. **For reviews, use the RSS feed** (`/products/<slug>/reviews.rss`, see
-   [Case: Capterra and G2](case-capterra-g2.md)). It works over IPv4 while the IP is not banned,
-   but it does not provide product-page data.
-5. **Force IPv4 when the IPv6 /64 is banned:** `Client(ip_version="v4")`, `reqfind --ip 4`, or
-   `reqfind find --ip 4` (the access string then carries `ipv=v4`). In plain curl_cffi this is
-   `curl_options={CurlOpt.IPRESOLVE: 1}`.
-6. **Stop probing early**: every extra request raises the DataDome score.
-
 ## See also
 
 - [What a profile contains](../profiles/anatomy.md)
 - [Custom handshakes](../profiles/custom-handshakes.md)
 - [Firefox TLS handshakes](firefox-tls-handshakes.md): why a custom handshake needs a same-family base
 - [ClientHello comparison](clienthello-comparison.md): curl_cffi against real browsers, byte by byte
-- [Case: Capterra and G2](case-capterra-g2.md)
 - [Challenges](../guide/challenges.md) and [Proxies](../guide/proxies.md)

@@ -1,6 +1,6 @@
 # Blockage report, 24 December 2026
 
-On 24 December 2026 every card in the "Blockage" list of the GetDataForMe scraping board (233
+On 24 December 2026 every card in the "Blockage" list of a scraping team's issue board (233
 tickets, sites that scrapers could not get through) was re-tested with reqfind. 102 tickets now
 open their page, 44 more sites open but the ticket named no exact page to check, 86 stay unsolved,
 and one ticket was not a website at all. Nearly every win came from a browser impersonation profile
@@ -138,13 +138,10 @@ timeouts), not bot protection; they should be re-tested from another network or 
 
 ## Raw files
 
-The full report has one row per ticket, with the tested URL, outcome, detail, reason and profile.
-
-- [blockage-report-2026-12-24.csv](blockage-report-2026-12-24.csv): columns `status`, `detail`,
-  `reason`, `ticket`, `owner`, `url`, `profile`, `trello`, `list`, `ticket_has`
-- [blockage-report-2026-12-24.html](blockage-report-2026-12-24.html): the same data as a
-  filterable HTML page with summary cards
+!!! info "Internal data"
+    The full report (one row per ticket, with the tested URL, outcome, detail, reason and
+    profile) is kept in the private repository (`research-data/`) and is not part of the published
+    documentation.
 
 !!! note "How the counts were made"
-    The tables on this page were counted from the CSV (233 rows) and match the summary cards of
-    the HTML report. Grouping of the "blocked by" labels into vendors is done on this page.
+    The tables on this page were counted from the full report (233 rows). Grouping of the "blocked by" labels into vendors is done on this page.

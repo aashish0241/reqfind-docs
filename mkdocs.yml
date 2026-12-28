@@ -95,9 +95,6 @@ extra_css:
   - assets/extra.css
   - assets/profile-search.css
 
-not_in_nav: |
-  /research/handshake-profiles/notes/*
-
 nav:
   - Home: index.md
   - Getting started:
@@ -170,7 +167,6 @@ nav:
           - Firefox TLS handshakes: research/firefox-tls-handshakes.md
           - Spec refresh plan: research/spec-refresh-plan.md
       - Case studies:
-          - "Case: Capterra and G2": research/case-capterra-g2.md
           - "Case: ufcstore (Akamai)": research/case-ufcstore.md
   - License: license.md
 
