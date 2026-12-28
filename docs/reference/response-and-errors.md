@@ -14,7 +14,7 @@ from reqfind import Response   # a dataclass
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `ok` | `bool` | required | The request got past the bot wall. **Not** HTTP success: a 404, 405 or 422 from the app is `ok=True` |
+| `ok` | `bool` | required | The request got past the bot wall. **Not** HTTP success: a 404, 405 or 422 from the app is `ok=True` (an **empty** body is always `ok=False`, whatever the status) |
 | `status` | `int \| None` | required | HTTP status. `None` when no response arrived (network error) |
 | `text` | `str` | `""` | Decoded body. The raw bytes are not exposed |
 | `headers` | `dict` | `{}` | Response headers, keys lower-cased |

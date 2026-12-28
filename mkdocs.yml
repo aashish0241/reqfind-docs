@@ -2,10 +2,6 @@ site_name: reqfind
 site_description: >-
   Make a request; reqfind finds the access method (HTTP client, browser impersonation profile,
   custom handshake, warm-up, proxy) that works and caches it per host.
-site_url: https://aashish0241.github.io/reqfind-docs/
-repo_name: reqfind-docs
-repo_url: https://github.com/aashish0241/reqfind-docs
-edit_uri: ""
 copyright: Copyright &copy; GetDataForMe. reqfind is proprietary software; see the License page.
 
 docs_dir: docs
@@ -14,36 +10,52 @@ strict: false
 theme:
   name: material
   language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to system preference
   features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.path
     - navigation.top
     - navigation.indexes
     - navigation.footer
     - search.suggest
     - search.highlight
+    - search.share
     - content.code.copy
+    - content.code.annotate
     - content.tabs.link
+    - content.tooltips
     - toc.follow
-  icon:
-    repo: fontawesome/brands/github
 
 markdown_extensions:
+  - abbr
   - admonition
   - attr_list
   - def_list
@@ -53,6 +65,12 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tilde
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -74,6 +92,7 @@ extra_javascript:
   - assets/profile-search.js
 
 extra_css:
+  - assets/extra.css
   - assets/profile-search.css
 
 not_in_nav: |
@@ -105,7 +124,7 @@ nav:
       - Profile catalog: profiles/catalog.md
       - Choosing a profile: profiles/choosing.md
       - Custom handshakes (JA3 + HTTP/2): profiles/custom-handshakes.md
-      - Apple app profiles: apple-networking.md
+      - Apple app profiles: profiles/apple-apps.md
       - Spec format: profiles/spec-format.md
       - Capturing and refreshing specs: profiles/capturing.md
   - Engine:
@@ -113,7 +132,7 @@ nav:
       - HelloSession and Browser: engine/sessions.md
       - Encrypted Client Hello: engine/ech.md
       - HTTP/3 and QUIC: engine/http3.md
-      - Engine internals: hello-engine.md
+      - Engine internals: engine/internals.md
   - Reference:
       - reference/index.md
       - Python API: reference/python-api.md
@@ -131,19 +150,28 @@ nav:
       - Setup and tests: development/contributing.md
       - Tools: development/tools.md
       - Building the native library: development/building.md
-      - Publishing: publishing.md
-      - Dev and prod workflow: dev-and-prod.md
+      - Releasing: development/publishing.md
       - Changelog: development/changelog.md
   - Research:
       - research/index.md
-      - "Client handshake profiles (report)": research/handshake-profiles/report.md
-      - ClientHello comparison: clienthello-comparison.md
-      - curl_cffi impersonate profiles: curl-cffi-impersonate.md
-      - Firefox TLS handshakes: tls-handshakes-firefox.md
-      - Spec refresh plan: spec-refresh-plan.md
-      - "Case: Capterra and G2": research-capterra-g2.md
-      - "Case: ufcstore (Akamai)": ufcstore.md
-      - Blockage report 2026-12-24: research/blockage-report.md
+      - Client fixes:
+          - "Fixing the request client": research/client-fixes.md
+      - Site tests:
+          - "500 sites: five clients compared": research/sites-500-test.md
+          - "Blocked sites: reqfind vs curl_cffi vs tls-client": research/blocked-sites-test.md
+          - Blockage report 2026-12-24: research/blockage-report.md
+      - Engine comparisons:
+          - "curl_cffi vs reqfind's engine": research/curl-cffi-vs-engine.md
+          - "tls-client vs reqfind's engine": research/tls-client-vs-engine.md
+      - Handshakes:
+          - "Client handshake profiles (report)": research/handshake-profiles/report.md
+          - ClientHello comparison: research/clienthello-comparison.md
+          - curl_cffi impersonate profiles: research/curl-cffi-impersonate.md
+          - Firefox TLS handshakes: research/firefox-tls-handshakes.md
+          - Spec refresh plan: research/spec-refresh-plan.md
+      - Case studies:
+          - "Case: Capterra and G2": research/case-capterra-g2.md
+          - "Case: ufcstore (Akamai)": research/case-ufcstore.md
   - License: license.md
 
 validation:

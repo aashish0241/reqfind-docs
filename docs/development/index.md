@@ -19,8 +19,7 @@ capture tools, labs) stays on the development machine.
 | [Setup and tests](contributing.md) | Clone, virtual environment, extras, Go and browsers, running `pytest`, code style, building these docs |
 | [Tools](tools.md) | Every script in `tools/`: capture, specs, build, labs and site scripts; which ones write files or use the network |
 | [Building the native library](building.md) | `tools/build_hello.py`, the tls-client and uTLS patches, the Go and Rust shared libraries, platforms and wheels |
-| [Publishing](../publishing.md) | Release checklist for PyPI and TestPyPI |
-| [Dev and prod workflow](../dev-and-prod.md) | How reqfind is used: `reqfind find` in development, a pinned access string in production |
+| [Releasing](publishing.md) | How to build a release with `tools/build_release.py` and publish it as a private GitHub release |
 | [Changelog](changelog.md) | What changed in each version, and what is not released yet |
 
 ## How the pieces fit
@@ -36,7 +35,7 @@ flowchart LR
     S --> W["Wheel"]
     E --> W
     L --> W
-    W --> PR["Production:<br/>pip install reqfind"]
+    W --> GH["Private GitHub release<br/>tools/build_release.py"] --> PR["Production:<br/>pip install the wheel"]
 ```
 
 ## Repository layout
@@ -61,6 +60,7 @@ most important sub-folders:
 | `tools/` | Developer scripts: capture, spec generation, profile porting, builds, labs, site scripts. Not shipped. See [Tools](tools.md) |
 | `tools/patches/` | Source patches applied at build time: `utls_reqfind_ech.go` (Chromium-shaped inner ClientHello for real ECH) |
 | `tools/ech_lab/` | Small Go program used by `tools/ech_capture.py`: a loopback DNS-over-HTTPS server and a TLS listener that decrypts ECH |
+| `tools/bench_server/` | Small Go HTTPS server used by `tools/engine_compare.py bench` for the speed and memory comparisons |
 | `tests/` | The pytest suite; `tests/data/` holds recorded real-browser references (ClientHello, HTTP/1.1, HTTP/2, QUIC, ECH, Apple) |
 | `docs/` | This documentation site (Markdown pages, research notes, raw reports) |
 | `mkdocs.yml` | MkDocs Material configuration and navigation of this site |
@@ -72,5 +72,5 @@ settings), `MANIFEST.in` (sdist contents), `README.md` and `LICENSE`.
     The wheel contains only `reqfind/`, including the native library if it was built before the
     wheel. `tools/`, `docs/`, `native-src/` and `bindings/` never ship. The sdist adds
     `README.md`, `LICENSE` and `tests/`, but it prunes `tools/` and does not include
-    `native-src/`, so an sdist cannot rebuild the engine. Details in [Publishing](../publishing.md)
+    `native-src/`, so an sdist cannot rebuild the engine. Details in [Releasing](publishing.md)
     and [Building the native library](building.md#wheels-and-platforms).

@@ -7,30 +7,73 @@ check that everything works.
 
 ## Install the package
 
+reqfind is private. It is **not on PyPI**: each version is published as a release of the
+private GitHub repository, with the wheel attached. You need read access to that repository.
+
+!!! note "Placeholders on this page"
+    `OWNER/reqfind` stands for the private GitHub repository, and `1.0.0` for the version you
+    want. The wheel file is named `reqfind-<version>-py3-none-manylinux_2_34_x86_64.whl`.
+
+### 1. Download the wheel
+
+With the [GitHub CLI](https://cli.github.com/), logged in with an account that can read the
+repository (`gh auth login`):
+
 ```bash
-pip install reqfind
+gh release download v1.0.0 --repo OWNER/reqfind --pattern "*.whl"
 ```
 
-The core install has **one** dependency: `requests` (2.31 or newer). Everything else is
-optional. Browser-fingerprint requests run on reqfind's own native library, `libreqhello`,
-which ships inside the package, so you do not need `curl_cffi` or `tls-client` in production.
+Or open the repository's **Releases** page in the browser and download the `.whl` file from
+the release's assets.
 
-To pin an exact version (recommended for spiders and scheduled jobs):
+### 2. Install it
 
 ```bash
-pip install "reqfind==0.2.0"
+pip install ./reqfind-1.0.0-py3-none-manylinux_2_34_x86_64.whl
 ```
 
-To upgrade:
+Add extras in square brackets after the file name (see [Optional extras](#optional-extras)):
 
 ```bash
-pip install -U reqfind
+pip install "./reqfind-1.0.0-py3-none-manylinux_2_34_x86_64.whl[httpx,geoip]"
+```
+
+The core install has **one** dependency: `requests` (2.31 or newer), downloaded from PyPI as
+usual. Browser-fingerprint requests run on reqfind's own native library, `libreqhello`, which
+is inside the wheel, so you do not need `curl_cffi` or `tls-client` in production.
+
+!!! warning "Install the wheel, not the Git URL"
+    `pip install git+ssh://git@github.com/OWNER/reqfind.git` also works, but the native library
+    is not in the repository (it is built at release time), so that install has **no engine**:
+    no `hello/` recipes, and `curl/` / `tls/` recipes need the `curl_cffi` / `tls-client`
+    packages. Use the wheel from the release.
+
+### Pin and upgrade
+
+To pin the version (recommended for spiders and scheduled jobs), keep the wheel file next to
+your project, or put the exact file in `requirements.txt`:
+
+```text
+reqfind @ file:///opt/wheels/reqfind-1.0.0-py3-none-manylinux_2_34_x86_64.whl
+```
+
+To upgrade, download the newer release's wheel and install it the same way; pip replaces the
+old version.
+
+### Check the download (optional)
+
+Every release also has a `SHA256SUMS` file:
+
+```bash
+gh release download v1.0.0 --repo OWNER/reqfind --pattern SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
 ```
 
 ## Python versions
 
 reqfind needs **Python 3.10 or newer**. The package metadata lists 3.10, 3.11, 3.12, 3.13
-and 3.14.
+and 3.14. The `httpx2` extra needs Python 3.11 or newer; on 3.10 it installs nothing and
+discovery skips `httpx2` recipes.
 
 ## Optional extras
 
@@ -44,14 +87,17 @@ is not installed; it is never an error.
 | `tls` | `tls-client>=2.0` | the tls-client package. Same rule as `curl`: only needed without the native library or with `REQFIND_ENGINE=packages` |
 | `geoip` | `camoufox[geoip]` | the offline GeoLite2 database behind `Client(geoip=True)` |
 | `niquests` | `niquests>=3.15` | `niquests` recipes (HTTP/1.1, HTTP/2 and HTTP/3) |
-| `httpx2` | `httpx2>=2.16` | `httpx2` recipes (HTTP/1.1 and HTTP/2) |
+| `httpx2` | `httpx2>=2.16` (Python 3.11+) | `httpx2` recipes (HTTP/1.1 and HTTP/2) |
 | `all` | all of the above | everything except the dev tools |
-| `dev` | `pytest>=8`, `curl_cffi>=0.7`, `playwright`, `h2>=4` | running the tests and the developer tools |
+| `dev` | `pytest>=8`, `curl_cffi>=0.7`, `playwright`, `h2>=4`, `cryptography>=42` | running the tests and the developer tools |
 
 ```bash
-pip install "reqfind[httpx,geoip]"
-pip install "reqfind[all]"
+pip install "./reqfind-1.0.0-py3-none-manylinux_2_34_x86_64.whl[httpx,geoip]"
+pip install "./reqfind-1.0.0-py3-none-manylinux_2_34_x86_64.whl[all]"
 ```
+
+Elsewhere in these docs, `<wheel>` stands for the path of that wheel file, so
+`pip install "<wheel>[httpx]"` means "install the wheel with the `httpx` extra".
 
 !!! warning "niquests replaces `urllib3` unless you tell it not to"
     `niquests` depends on `urllib3-future`, which **replaces the `urllib3` module** in your
@@ -59,7 +105,7 @@ pip install "reqfind[all]"
     `requests` changes its own fingerprint. Install it like this:
 
     ```bash
-    URLLIB3_NO_OVERRIDE=true pip install "reqfind[niquests]"
+    URLLIB3_NO_OVERRIDE=true pip install "<wheel>[niquests]"
     ```
 
     With `uv`, also pass `--no-binary-package urllib3-future`.
@@ -84,9 +130,10 @@ The library is looked up in this order:
 
 !!! warning "Currently built for Linux x86-64"
     The library is compiled per operating system and CPU architecture, and a wheel carries the
-    one it was built on. The library in this release is built for **Linux x86-64**. The
-    loader also knows the macOS (`.dylib`) and Windows (`.dll`) names, but no such builds are
-    published at the moment.
+    one it was built on. The wheel is built for **Linux x86-64 with glibc 2.34 or newer**
+    (tagged `manylinux_2_34_x86_64`), for example Ubuntu 22.04+, Debian 12+ and RHEL 9+. pip
+    refuses to install it elsewhere. The loader also knows the macOS (`.dylib`) and Windows
+    (`.dll`) names, but no such builds are published at the moment.
 
 ### When the library is missing
 
@@ -101,10 +148,11 @@ reqfind still works without it, with fewer options:
 | Apple app profiles | `_local`, `macos` and `cfnetwork` profiles fail; tls-client sends plain Safari for the others |
 | `HelloSession`, `Browser` | raise `HelloError` |
 
-So on a platform without the library, install the packages:
+So on a platform without a wheel (macOS, Windows, ARM), install from the source archive
+(`reqfind-<version>.tar.gz`, also attached to the release) with the packages:
 
 ```bash
-pip install "reqfind[curl,tls]"
+pip install "./reqfind-1.0.0.tar.gz[curl,tls]"
 ```
 
 The error text when you construct a `HelloSession` or `Browser` without the library is:
@@ -143,7 +191,7 @@ python -c "import reqfind; print(reqfind.__version__)"
 ```
 
 ```text
-0.2.0
+1.0.0
 ```
 
 Check that the native library loaded:

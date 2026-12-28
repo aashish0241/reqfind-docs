@@ -138,8 +138,10 @@ the way Camoufox's `geoip=True` does for a browser:
 | JS sandbox timezone | UTC | `Australia/...` |
 
 ```bash
-pip install "reqfind[geoip]"
+pip install "<wheel>[geoip]"
 ```
+
+`<wheel>` is the release wheel file; see [Installation](../getting-started/installation.md#install-the-package).
 
 ```python
 x = Client(geoip=True)                                          # this machine's exit IP

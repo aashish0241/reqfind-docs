@@ -65,7 +65,7 @@ See [Encrypted Client Hello](ech.md) for the three `ech*` parameters.
 |---|---|
 | `spec` | The loaded spec (`dict`) |
 | `family` | `"chrome"`, `"firefox"`, `"safari"`, `"app"` or `"other"` |
-| `apple` | `"urlsession"`, `"alamofire"`, `"cfnetwork"` or `None` (Apple profiles, see [Apple networking](../apple-networking.md)) |
+| `apple` | `"urlsession"`, `"alamofire"`, `"cfnetwork"` or `None` (Apple profiles, see [Apple networking](../profiles/apple-apps.md)) |
 | `id` | Random session id sent to the library |
 | `cookies` | The session's `http.cookiejar.CookieJar` |
 | `hints` | Accept-CH client hints stored per origin |
@@ -341,7 +341,7 @@ asyncio.run(main())
 
 ## See also
 
-- [Engine internals](../hello-engine.md): the measured header rules (Accept-CH, priorities,
+- [Engine internals](internals.md): the measured header rules (Accept-CH, priorities,
   favicons, cross-site subresources).
 - [Encrypted Client Hello](ech.md)
 - [Response and errors](../reference/response-and-errors.md)

@@ -5,7 +5,7 @@ a small C shared library written in Go. Inside it are uTLS (for the TLS ClientHe
 copies of tls-client and fhttp (for HTTP/2 and HTTP/1.1). Python loads it with `ctypes` and talks
 to it in JSON. This page explains what the engine is, why it exists, how a request flows through
 it, what it reproduces and which builds exist. For the byte-level details, see
-[Engine internals](../hello-engine.md).
+[Engine internals](internals.md).
 
 !!! tip "You rarely call the engine directly"
     `reqfind.Client`, access strings and `reqfind find` all use the engine for `hello/`, `curl/`,
@@ -15,8 +15,11 @@ it, what it reproduces and which builds exist. For the byte-level details, see
 ## Why reqfind has its own engine
 
 - **No extra packages in production.** The core install depends only on `requests`. You do not
-  need `curl_cffi` or the `tls_client` package: the 43 curl_cffi profiles and 83 tls-client
-  identifiers were ported to the engine and give the same bytes on the wire.
+  need `curl_cffi` or the `tls_client` package: the 55 curl_cffi profiles and 83 tls-client
+  identifiers were ported to the engine and give the same bytes on the wire. Speed, memory and
+  capabilities against each package are measured in
+  [curl_cffi vs reqfind's engine](../research/curl-cffi-vs-engine.md) and
+  [tls-client vs reqfind's engine](../research/tls-client-vs-engine.md).
 - **Byte-exact specs.** A *hello spec* is a JSON file that describes the whole ClientHello and the
   HTTP/2 preface. Nothing is inherited from a built-in profile. The shipped specs were captured
   from real browsers and checked field by field (see [Spec format](../profiles/spec-format.md)
@@ -73,7 +76,7 @@ flowchart LR
 | Recipe client | Profiles | Source |
 |---|---|---|
 | `hello/<spec>` | 8 captured specs: `brave159`, `chrome145`, `chrome156`, `chromium159`, `firefox146`, `firefox156`, `firefox158`, `okhttp5` | `reqfind/native/specs/*.json` |
-| `curl/<profile>` | 43 curl_cffi 0.16.0 profiles plus 9 aliases | `reqfind/native/data/engine_specs.json` |
+| `curl/<profile>` | 55 curl_cffi 0.17.1 profiles plus 9 aliases | `reqfind/native/data/engine_specs.json` |
 | `tls/<identifier>` | 83 tls-client 2.0.0 identifiers plus 72 Apple app profiles | `engine_specs.json` |
 | `wreq/<Profile>` | 139 wreq 0.13.1 profiles (sent as `hello/wreq:<Profile>`) | `engine_specs.json` |
 
@@ -84,7 +87,7 @@ from reqfind import engine
 from reqfind.native import hellospec
 
 hellospec.names()      # ['brave159', 'chrome145', ..., 'okhttp5']
-engine.names("curl")   # 43 names (aliases such as "chrome" are not listed)
+engine.names("curl")   # 55 names (aliases such as "chrome" are not listed)
 engine.names("tls")    # 83 names
 engine.names("wreq")   # 139 names
 ```
@@ -175,5 +178,8 @@ The script looks for Go in `GO`, then `go` on `PATH`, then `~/.local/opt/go/bin/
 - [HelloSession and Browser](sessions.md): the Python classes on top of the engine.
 - [Encrypted Client Hello](ech.md): GREASE and real ECH.
 - [HTTP/3 and QUIC](http3.md): status and roadmap.
-- [Engine internals](../hello-engine.md): verification results, header rules, limits.
+- [Engine internals](internals.md): verification results, header rules, limits.
 - [Bindings](../bindings/index.md): the same engine from Go, Rust and C.
+- [curl_cffi vs reqfind's engine](../research/curl-cffi-vs-engine.md) and
+  [tls-client vs reqfind's engine](../research/tls-client-vs-engine.md): wire equality, speed,
+  memory and features compared.

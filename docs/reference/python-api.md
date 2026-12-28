@@ -1,6 +1,6 @@
 # Python API
 
-This page lists the complete public Python API of reqfind 0.2.0 with exact signatures. Start
+This page lists the complete public Python API of reqfind 1.0.0 with exact signatures. Start
 with the module functions and `Client` for everyday use. The lower layers (`Recipe`, `Access`,
 `Handshake`, the finder, `engine`, `hellospec` and the native classes) follow. For responses and
 exceptions, see [Response and errors](response-and-errors.md).
@@ -257,7 +257,7 @@ reqfind.apple_profiles() -> list[str]
 ```
 
 Every Apple app profile name (72), to use as `tls/<name>`. Discovery does not try them; pin them.
-See [Apple networking](../apple-networking.md).
+See [Apple networking](../profiles/apple-apps.md).
 
 ## RecipeCache
 
@@ -311,10 +311,10 @@ print(finder.emit_scrapy(access, "https://example.com/api"))
 | Function | Signature | Meaning |
 |---|---|---|
 | `available` | `available() -> bool` | `False` when `REQFIND_ENGINE=packages`, else whether the library loads |
-| `names` | `names(client: str) -> list[str]` | Profiles of `"curl"` (43), `"tls"` (83), `"wreq"` (139) or `"ios_app"` (72) the engine can send now; `[]` when unavailable. Aliases are not listed. `"hello"` gives `[]` (use `hellospec.names()`) |
+| `names` | `names(client: str) -> list[str]` | Profiles of `"curl"` (55), `"tls"` (83), `"wreq"` (139) or `"ios_app"` (72) the engine can send now; `[]` when unavailable. Aliases are not listed. `"hello"` gives `[]` (use `hellospec.names()`) |
 | `bundled` | `bundled(client: str, profile: str) -> dict \| None` | The ported spec, whether or not the library is available |
 | `bundled_wreq` | `bundled_wreq(profile: str) -> dict \| None` | A wreq profile's spec (case-insensitive) with its headers |
-| `spec_for` | `spec_for(client: str, profile: str \| None) -> dict \| None` | The spec a `curl`/`tls` recipe sends, or `None` (then the package is used). Resolves aliases such as `chrome` to `chrome146` and `hs:<name>` handshakes |
+| `spec_for` | `spec_for(client: str, profile: str \| None) -> dict \| None` | The spec a `curl`/`tls` recipe sends, or `None` (then the package is used). Resolves aliases such as `chrome` to `chrome154` and `hs:<name>` handshakes |
 
 ## hellospec
 

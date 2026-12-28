@@ -140,9 +140,9 @@ timeouts), not bot protection; they should be re-tested from another network or 
 
 The full report has one row per ticket, with the tested URL, outcome, detail, reason and profile.
 
-- [blockage-report-2026-12-24.csv](../blockage-report-2026-12-24.csv): columns `status`, `detail`,
+- [blockage-report-2026-12-24.csv](blockage-report-2026-12-24.csv): columns `status`, `detail`,
   `reason`, `ticket`, `owner`, `url`, `profile`, `trello`, `list`, `ticket_has`
-- [blockage-report-2026-12-24.html](../blockage-report-2026-12-24.html): the same data as a
+- [blockage-report-2026-12-24.html](blockage-report-2026-12-24.html): the same data as a
   filterable HTML page with summary cards
 
 !!! note "How the counts were made"

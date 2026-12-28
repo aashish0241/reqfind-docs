@@ -17,9 +17,8 @@ with the conventions the code follows and how to build this documentation site l
 | Rust / cargo | `bindings/rust` and `bindings/rust-so` | optional |
 
 !!! note "Go version"
-    The docstring of `tools/build_hello.py` still says "Go >= 1.24". That is out of date: the
-    engine's `go.mod` declares `go 1.27.5` (and `tools/ech_lab` declares `go 1.27`). Use Go
-    1.27.5 or newer.
+    The engine's `go.mod` declares `go 1.27.5` (`tools/ech_lab` and `tools/bench_server` declare
+    `go 1.27`). Use Go 1.27.5 or newer.
 
 ## Set up a checkout
 
@@ -43,7 +42,7 @@ The extras come from `pyproject.toml`:
 | `niquests` | `niquests>=3.15` | the `niquests` client (HTTP/1.1, 2 and 3) |
 | `httpx2` | `httpx2>=2.16` | the `httpx2` client |
 | `all` | all of the above | |
-| `dev` | `pytest>=8`, `curl_cffi>=0.7`, `playwright`, `h2>=4` | tests and dev tools (`h2` is for `tools/h2_echo.py`) |
+| `dev` | `pytest>=8`, `curl_cffi>=0.7`, `playwright`, `h2>=4`, `cryptography>=42` | tests and dev tools (`h2` is for `tools/h2_echo.py`, `cryptography` for `tools/quic_capture.py`) |
 
 !!! warning "niquests and urllib3"
     `niquests` (part of `all`) pulls in `urllib3-future`, which replaces the `urllib3` module
@@ -87,10 +86,12 @@ The tests use local servers and local sockets; they do not need the internet. Te
 requirements are missing are **skipped**, not failed, so read the skip lines.
 
 !!! info "Last full run"
-    2026-12-27, with all libraries built, Go 1.27.5, Node, curl_cffi 0.16.0, tls-client 2.0.0,
-    h2, httpx and httpx2 installed (niquests not installed):
-    **358 passed, 5 skipped** in about 4 minutes. The skips were the two niquests tests and the
-    three live tests.
+    2026-12-28, with all libraries built, Go 1.27.5, Rust 1.101, Node, curl_cffi 0.17.1,
+    tls-client 2.0.0, h2, httpx, httpx2, niquests and cryptography installed:
+    **364 passed, 9 skipped** in about 4 minutes. The skips were six tests that need the
+    `camoufox[geoip]` database and the three live tests. Binding tests: `cargo test` in
+    `bindings/rust` (13 passed) and `bindings/rust-so` (2 passed), `go test ./...` in
+    `bindings/go` (passed).
 
 ### What each test file needs
 
@@ -111,6 +112,7 @@ requirements are missing are **skipped**, not failed, so read the skip lines.
 | `test_hello.py` | libreqhello and hello specs against recorded real browsers | libreqhello, `hpack` |
 | `test_live_capterra.py` | live capterra.com | **network** and `REQFIND_LIVE=1` |
 | `test_live_g2.py` | live g2.com | **network** and `REQFIND_LIVE=1` |
+| `test_options.py` | constructor options of `Client`, `HelloSession` and `Browser`: keyword-only, invalid values rejected | libreqhello for the engine-class tests |
 | `test_quic.py` | QUIC Initial decoding and the `http3` spec block | the `tools/` folder |
 | `test_shared_libraries.py` | `libreqfind.so` (Rust) and `libreqfind-go.so` (Go): same ABI and bytes | the built shared libraries in `bindings/*/dist/` |
 | `test_sites.py` | site rules, cookieless hosts | nothing extra |
@@ -144,12 +146,18 @@ python tools/build_hello.py --test -run ECH
 
 ## Code conventions
 
-There is no formatter or linter configuration in `pyproject.toml`, but the code follows a
-consistent style. Keep to it:
+`pyproject.toml` configures ruff (`[tool.ruff]`: line length 120, Python 3.10 target, rules
+`E F W B UP SIM ARG RET PLW`; `bindings/`, `native-src/` and `docs/` are excluded). Check before
+you commit:
+
+```bash
+uvx ruff check reqfind tests tools
+```
+
+There is no formatter configuration; the code follows a consistent style. Keep to it:
 
 - `from __future__ import annotations` at the top of modules; type hints on public functions.
-- Lines up to about 120 characters. The repository has a `.ruff_cache`, so ruff (default rules)
-  is used locally; `# noqa: E402` marks the deliberate late imports in `tools/`.
+- Lines up to 120 characters; `# noqa: E402` marks the deliberate late imports in `tools/`.
 - Module docstrings explain *why* and show the command lines (see any file in `tools/`).
 - Plain English in messages and docs: short sentences, measured facts with their date.
 - Shipped data (specs, ported profiles, site rules) is JSON in the package; it is regenerated
@@ -167,8 +175,9 @@ consistent style. Keep to it:
    `python tools/build_go.py`, and rebuild the shared libraries if you ship them
    ([Building](building.md#after-changing-specs-or-the-engine)).
 4. **Run the whole suite** with the library built, and read the skip list.
-5. **Update the docs**: the relevant page here, `README.md`, and the
-   [changelog](changelog.md) under *Unreleased*. If specs changed, regenerate the catalog
+5. **Update the docs**: the relevant page here, the [changelog](changelog.md) under
+   *Unreleased*, and `README.md` only if the overview, install or quick start changed (it is a
+   short overview that links to these docs). If specs changed, regenerate the catalog
    (below).
 6. **Do not touch real sites from tests.** Use the local fake servers; live checks stay behind
    `REQFIND_LIVE=1`.

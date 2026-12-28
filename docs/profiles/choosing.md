@@ -34,14 +34,25 @@ on this page. See [Dev: find, Prod: pin](../guide/access-strings.md).
 | Your situation | Start with | Why |
 |---|---|---|
 | A website, no special knowledge | Discovery, or `hello/chromium159` / `hello/brave159` | Current Chrome-family specs, byte-identical to the real browsers |
-| A website behind Akamai Bot Manager | `hello/brave159`, `hello/chromium159` | On ufcstore.com only these passed the edge; older specs got 403 at the first request |
-| A Cloudflare site that challenges Firefox | `curl/safari2601` | On Capterra, byte-identical Firefox got the JS challenge 3/3; Safari 26 desktop passed |
+| A website behind Akamai Bot Manager | `hello/brave159`, `hello/chromium159` | On ufcstore.com only these passed the edge; older specs got 403 at the first request. In the [500-site test](../research/sites-500-test.md) `hello/brave159` won 8 of reqfind's 18 Akamai sites |
+| A Cloudflare site that challenges Firefox | `curl/safari2601`, `curl/safari270` | On Capterra, byte-identical Firefox got the JS challenge 3/3; Safari 26 desktop passed |
+| A website behind DataDome | `curl/safari270` | It opened Saks Fifth Avenue and Petco, where curl_cffi and tls-client got DataDome's 403 ([blocked-sites test](../research/blocked-sites-test.md)) |
 | You need a Firefox identity | `hello/firefox158` (newest captured) | Real Firefox bytes, including GREASE ECH; stock library Firefox profiles are wrong in several fields |
-| You need a Safari identity | `curl/safari2601` (macOS) | No real Safari capture exists here; `curl/safari2601` and `tls/safari_ios_26_0` agree on Safari 26's ClientHello |
+| You need a Safari identity | `curl/safari270` (macOS, the `safari` alias) or `curl/safari2601` | No real Safari capture exists here; `curl/safari2601` and `tls/safari_ios_26_0` agree on Safari 26's ClientHello |
 | An Android app's API | `hello/okhttp5` with the app's own User-Agent | OkHttp's TLS and headers (from wreq's emulation) |
-| An iPhone or Mac app's API | `tls/urlsession_ios_26_5` or `tls/alamofire_ios_26_5` with the app's own User-Agent | Measured on a real iPhone; see [Apple app profiles](../apple-networking.md) |
+| An iPhone or Mac app's API | `tls/urlsession_ios_26_5` or `tls/alamofire_ios_26_5` with the app's own User-Agent | Measured on a real iPhone; see [Apple app profiles](apple-apps.md) |
 | You have a capture of the exact client | A [custom handshake](custom-handshakes.md) from `Handshake.from_echo` | Pins every field of that capture |
 | You need an old browser version on purpose | `curl/` or `wreq/` by name | Large version ranges; ported byte for byte from the libraries |
+
+!!! tip "What 500 real sites showed (2026-12-28)"
+    In the [500-site test](../research/sites-500-test.md) reqfind opened 392 sites, and **plain
+    `requests` won 332 of them**: many sites let ordinary HTTP clients through and challenge
+    anything that looks like a browser but cannot run its checks. So do not skip the plain
+    clients (discovery tries them first). Among browser fingerprints, the captured
+    `hello/brave159` was the strongest (32 sites, 8 of them behind Akamai), then
+    `hello/chromium159` (8) and `curl/safari270` (3, on DataDome and Cloudflare). Library
+    defaults lag: tls-client's default `chrome_120` opened 10 of 125 Cloudflare sites, so always
+    pass a current identifier when you use tls-client directly.
 
 ## `hello/` vs `curl/` vs `tls/`
 
@@ -51,13 +62,16 @@ on this page. See [Dev: find, Prod: pin](../guide/access-strings.md).
     every ClientHello field, HTTP/2 frame and header, including details the libraries get wrong
     (Firefox's GREASE ECH, Chromium 159's trust anchors and ML-DSA signature algorithms). They also
     carry the browser's own HTTP/1.1 template and, for `chrome145`, measured client hints.
+    `hello/brave159` was the browser fingerprint that won most often in the
+    [500-site test](../research/sites-500-test.md#methods-reqfind-used).
 
     Limits: only Linux desktop browsers, a handful of versions, no Safari.
 
 === "curl/ (curl_cffi port)"
 
     The widest proven track record: in the 2026-12-24 blockage report `curl/chrome146` won 83 of
-    102 solved hosts. It covers Safari (desktop and iOS), Chrome Android, Edge and Tor, which
+    102 solved hosts. The bundled data is curl_cffi 0.17.1 (Chrome up to 154, Safari 27.0,
+    Firefox 160). It covers Safari (desktop and iOS), Chrome Android, Edge and Tor, which
     `hello/` does not. It copies curl_cffi exactly, mistakes included (see
     [Profile families](families.md#how-ported-profiles-were-verified)).
 
@@ -66,7 +80,8 @@ on this page. See [Dev: find, Prod: pin](../guide/access-strings.md).
     A second, distinct set of ClientHellos (tls-client's Go uTLS profiles). Useful as a different
     fingerprint when curl's are flagged, and for newer Chrome versions (`chrome_150`, `chrome_152`)
     and app identifiers. Its Firefox profiles differ from real Firefox in ciphers and GREASE ECH.
-    The `_PSK` variants are the ones that resume TLS sessions.
+    The `_PSK` variants are the ones that resume TLS sessions. tls-client's own default,
+    `chrome_120`, is too old for hard sites ([blocked-sites test](../research/blocked-sites-test.md)).
 
 === "wreq/ (wreq port)"
 
@@ -172,7 +187,7 @@ APIs used by apps often expect app traffic, not a browser:
   tls-client's `okhttp4_android_*` identifiers are also available as `tls/...`.
 - **iPhone / Mac**: `tls/urlsession_ios_<version>`, `tls/alamofire_ios_<version>`,
   `tls/cfnetwork_*`. Pass the app's own User-Agent; the default is a placeholder (`App/1 ...`).
-  Discovery never tries these. See [Apple app profiles](../apple-networking.md).
+  Discovery never tries these. See [Apple app profiles](apple-apps.md).
 - An app fingerprint on a website looks odd: tls-client `okhttp4_android_13` got DataDome's captcha
   on G2 where browser profiles got the softer device check.
 

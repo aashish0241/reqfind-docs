@@ -1,7 +1,9 @@
-# reqfind on ufcstore.com: browser fingerprints, site rules, Akamai
+# ufcstore.com: what works without a browser
 
-**Get ufcstore.com's API from plain Python, with no browser and no cookies. Know exactly why
-its HTML pages do not load without a browser.**
+The goal: get ufcstore.com's data from plain Python, with no browser and no cookies, and know
+exactly why its HTML pages do not load without a browser. The outcome: the `/api/` endpoints
+answer any client once a site rule adds the store's site id; the HTML pages sit behind Akamai
+Bot Manager's behavioral challenge, which only a real browser passes.
 
 ```python
 import reqfind
@@ -11,22 +13,20 @@ print(r.status)                                    # 200
 print([t["name"] for t in r.json()["21"]])         # ['Islam Makhachev', 'Ilia Topuria']
 ```
 
-Measured 2026-12-22 from Nepal (NP). Akamai changes its rules over time: re-check with
-[`tools/ufcstore_bench.py`](#benchmark-tool) before relying on any number below.
+!!! abstract "Summary"
+    - **API: works.** `/api/` paths return 200 JSON from any client, plain `requests` included,
+      when the `x-frg-st: 515637` site rule is applied (built in). About 35 req/s at
+      concurrency 4.
+    - **HTML: needs a real browser once.** Akamai's behavioral challenge (`sec-if-cpt`) withholds
+      every page; reqfind does not run or fake it.
+    - **Fresh specs pass the edge, old ones do not.** `brave159` and `chromium159` pass gate 1;
+      `chrome145`, `firefox146` and `firefox156` get 403 Access Denied.
+    - **Only real Brave 159 passes gate 3**; real Chromium 159 and real Firefox 156 / 158 are
+      denied, so Firefox fails by site policy, not by fingerprint.
+    - A `200` with a 2,501-byte body is Akamai's challenge page, not success.
 
-## Contents
-
-- [What works, at a glance](#what-works-at-a-glance)
-- [Quick start](#quick-start)
-- [Site rules](#site-rules): per-site API headers, cookieless hosts
-- [Browser identities (hello specs)](#browser-identities-hello-specs): JA3 / JA4 / HTTP/2, all byte-identical to real browsers
-- [How ufcstore.com decides](#how-ufcstorecom-decides): the three Akamai gates
-- [Reading a result](#reading-a-result): `200 2501 akamai-behavioral` explained
-- [Benchmark tool](#benchmark-tool)
-- [Capturing a browser yourself](#capturing-a-browser-yourself), including your own Firefox
-- [Troubleshooting](#troubleshooting) · [Limits](#limits) · [Files](#files)
-
----
+    Measured 2026-12-22 from Nepal (NP). Akamai changes its rules over time: re-check with
+    [`tools/ufcstore_bench.py`](#benchmark-tool) before relying on any number below.
 
 ## What works, at a glance
 
@@ -34,7 +34,7 @@ Measured 2026-12-22 from Nepal (NP). Akamai changes its rules over time: re-chec
 |---|---|---|
 | `/api/data/v1/team?...` (fighters, teams) | **200 JSON** | site rule adds `x-frg-st: 515637`; any client works |
 | `/api/experience/cartSummary` and other `/api/` paths | **200** (same rule) | same rule |
-| `/`, `/en/`, any HTML page | **no**: Akamai behavioral challenge | needs a real browser to pass it once; see [Limits](#limits) |
+| `/`, `/en/`, any HTML page | **no**: Akamai behavioral challenge | real browser needed once; see [Limits and risks](#limits-and-risks) |
 
 ## Quick start
 
@@ -71,14 +71,13 @@ Later calls reuse it: about 0.08 s each, against 0.7 s for the first.
 | `recipe` | method that produced it (client / fingerprint / HTTP version / warm-up / proxy) |
 | `challenge` | when blocked: the kind of challenge met (`akamai-deny`, `akamai-behavioral`, ...) |
 
----
 
 ## Site rules
 
 Some APIs answer only when a request carries a constant that the site's own front-end adds.
 ufcstore's API needs its **site id** in the `x-frg-st` header, else:
 
-```
+```text
 400 {"error":"","message":"Invalid Site Id:"}
 ```
 
@@ -96,7 +95,11 @@ reqfind keeps such constants in `reqfind/data/sites.json` and applies them per h
 | host key | registrable host; `ufcstore.com` also covers `www.ufcstore.com` |
 | `rules[].paths` | path prefixes the headers apply to (`/api/` only: pages get none) |
 | `rules[].headers` | headers added when the caller did not set them (caller always wins, case-insensitive) |
-| `cookies: false` | **cookieless host**: the cookie jar is emptied before and after each request, no `Cookie` header is ever sent, nothing is stored on disk, no home-page warm-up, no cookie retries |
+| `cookies: false` | **cookieless host** (see below) |
+
+A cookieless host never keeps state: the cookie jar is emptied before and after each request, no
+`Cookie` header is ever sent, nothing is stored on disk, and there is no home-page warm-up and no
+cookie retry.
 
 ```python
 from reqfind import sites
@@ -109,20 +112,25 @@ x.get(url, headers={"x-frg-st": "1"})   # override one value
 
 Add a site by adding an entry to `sites.json`. Write in `note` where each value came from.
 
----
 
 ## Browser identities (hello specs)
 
-reqfind's own HTTP library (`libreqhello`, docs/hello-engine.md) sends a ClientHello, HTTP/2
+reqfind's own HTTP library (`libreqhello`, see [Engine internals](../engine/internals.md)) sends a ClientHello, HTTP/2
 preface and header order captured from a real browser. Specs live in `reqfind/native/specs/`.
 
 | Spec | Captured from | JA4 | vs the real browser |
 |---|---|---|---|
-| `brave159` | Brave 159 | `t13d1516h2_8daaf6152771_806a8c22fdea` | identical (JA3N, JA4, peetprint, Akamai H2, header order) |
-| `chromium159` | Ubuntu snap Chromium 159 | `t13d1517h2_8daaf6152771_cb7bf5808d99` | identical, ClientHello 0 fields differ |
-| `firefox156` | the installed Firefox 156 (`/usr/bin/firefox`) | `t13d1517h2_8daaf6152771_3cbfd9057e0d` | identical incl. JA3, ClientHello 0 fields differ |
-| `chrome145` | Chromium 145 (Playwright) | `t13d1516h2_8daaf6152771_d8a2da3f94cd` | identical, but **outdated** |
-| `firefox146` | Firefox 146 (Playwright) | | identical, but **outdated** |
+| `brave159` | Brave 159 | `t13d1516h2_8daaf6152771_806a8c22fdea` | identical |
+| `chromium159` | Ubuntu snap Chromium 159 | `t13d1517h2_8daaf6152771_cb7bf5808d99` | identical |
+| `firefox156` | installed Firefox 156 | `t13d1517h2_8daaf6152771_3cbfd9057e0d` | identical incl. JA3 |
+| `chrome145` | Chromium 145 (Playwright) | `t13d1516h2_8daaf6152771_d8a2da3f94cd` | identical, **outdated** |
+| `firefox146` | Firefox 146 (Playwright) | | identical, **outdated** |
+
+- `brave159`: JA3N, JA4, peetprint, Akamai H2 and header order all identical.
+- `chromium159`, `firefox156`: ClientHello 0 fields differ. `firefox156` was captured from
+  `/usr/bin/firefox`.
+- Outdated specs are kept but refused at Akamai's edge; see
+  [Keeping hello specs current](spec-refresh-plan.md).
 
 **JA3 vs JA3N vs JA4.** Chrome-family browsers shuffle their TLS extension order on every
 connection, so their plain **JA3 hash changes every time**, for the real browser too. Compare
@@ -152,17 +160,21 @@ with Browser("brave159") as b:                 # one tab = one session seed
 
 Check what a spec sends: `Browser(spec).goto("https://tls.peet.ws/api/all").json()`.
 
----
 
 ## How ufcstore.com decides
 
 ufcstore.com is behind **Akamai Bot Manager**. A request meets up to three gates:
 
-| Gate | Checks | Result |
-|---|---|---|
-| **1. Edge** (first request) | TLS ClientHello, HTTP/2, headers, browser version | plain clients (`requests`, curl without a browser fingerprint), `chrome145`, `firefox146`, `firefox156`: **403 Access Denied**. `brave159`, `chromium159`: pass |
-| **2. Behavioral challenge** (`sec-if-cpt`) | Akamai's script collects browser and interaction data in a real browser | reqfind does **not** run or fake it |
-| **3. After the challenge** | the data from gate 2 | real Brave 159: the store loads. Real Chromium 159, real Firefox 156 / 158: Access Denied |
+| Gate | Checks | Passes | Refused |
+|---|---|---|---|
+| **1. Edge** (first request) | TLS, HTTP/2, headers, browser version | `brave159`, `chromium159` | plain clients, `chrome145`, `firefox146`, `firefox156` |
+| **2. Behavioral challenge** (`sec-if-cpt`) | Akamai's script in a real browser | real browsers | reqfind (does not run or fake it) |
+| **3. After the challenge** | the data from gate 2 | real Brave 159 | real Chromium 159, real Firefox 156 / 158 |
+
+- **Gate 1** refusals are **403 Access Denied**. "Plain clients" means `requests`, or curl
+  without a browser fingerprint.
+- **Gate 2** collects browser and interaction data in a real browser.
+- **Gate 3**: with real Brave 159 the store loads; the others get Access Denied.
 
 - **Firefox** is refused even when byte-identical to the installed Firefox, because the real
   Firefox is refused too. That is the site's policy, not a fingerprint problem.
@@ -175,11 +187,10 @@ fingerprints are denied too. A `sec-if-cpt` page is classified `akamai-behaviora
 browser-only challenge, so reqfind never sends it a fake answer. A fake answer gets the
 fingerprint refused afterwards.
 
----
 
 ## Reading a result
 
-```
+```text
 brave159     200 2501 akamai-behavioral | cookies sent: False
 chromium159  200 2501 akamai-behavioral | cookies sent: False
 ```
@@ -206,7 +217,6 @@ except reqfind.AllBlockedError as e:
 # ...
 ```
 
----
 
 ## Benchmark tool
 
@@ -241,7 +251,7 @@ Output is one JSON line per spec:
 Measured 2026-12-22, `direct`, concurrency 4:
 
 | Spec | Requests | 200 | p50 | p95 | req/s |
-|---|---|---|---|---|---|
+|---|---:|---:|---:|---:|---:|
 | `brave159` | 50 | 50 | 98 ms | 210 ms | 35.6 |
 | `chromium159` | 50 | 50 | 97 ms | 219 ms | 35.3 |
 | `firefox156` | 30 | 30 | 99 ms | 859 ms | 23.0 |
@@ -250,7 +260,6 @@ Measured 2026-12-22, `direct`, concurrency 4:
 `run` mode on `/en/` with Brave's cookies: 30/30 on `brave159` and `chromium159`. `ak_bmsc`
 lives 2 hours; run `earn` again when `run` starts reporting `akamai-behavioral`.
 
----
 
 ## Capturing a browser yourself
 
@@ -280,19 +289,29 @@ python tools/hello_capture.py diff hello.json ours.json       # must print: 0 fi
 `--driver playwright|selenium` overrides the choice (`auto`: geckodriver for a Firefox that
 is not a Playwright build). Stock Firefox needs `geckodriver` on `PATH` and `pip install selenium`.
 
----
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | `400 Invalid Site Id` | `x-frg-st` missing (rules off, or a path outside `/api/`) | keep `site_rules=True`; or pass `headers={"x-frg-st": "515637"}` |
-| `400 Invalid Site Id` with the rule on | the store changed its site id | read `"siteId"` from a page loaded in a real browser, update `sites.json` |
+| `400 Invalid Site Id` with the rule on | the store changed its site id | read `"siteId"` in a real browser; update `sites.json` |
 | `AllBlockedError`, `akamai-behavioral` | an HTML page | use the API, or `earn` + `run` |
-| `403 Access Denied` (`akamai-deny`) on every spec | IP/region refused, or the spec is outdated | re-capture a current browser (above); try a proxy in the site's market |
-| `chromium159` passed, then denies | the fingerprint was scored down (for example after a failed challenge) | wait, use another spec, or a new IP |
+| `403 Access Denied` (`akamai-deny`) on every spec | IP/region refused, or spec outdated | re-capture a current browser; try a proxy in the site's market |
+| `chromium159` passed, then denies | fingerprint scored down (e.g. after a failed challenge) | wait, use another spec, or a new IP |
 
-## Limits
+## Reproduce
+
+```bash
+pip install -e ".[all]"                                    # from the repo root
+python tools/ufcstore_bench.py direct -n 50 -c 4           # API, no browser, no cookies
+python tools/ufcstore_bench.py edge                        # gate 1 result per spec
+python tools/ufcstore_bench.py earn -o ufc_state.json      # HTML: real Brave passes once
+python tools/ufcstore_bench.py run --state ufc_state.json --spec brave159 -n 30 -c 4
+pytest tests/test_sites.py tests/test_hello.py             # site rules and reference captures
+```
+
+## Limits and risks
 
 - **HTML pages need a real browser once.** Gate 2 scores data from Akamai's script running in a
   real browser. reqfind does not generate that data, by design. With a no-cookies requirement,
@@ -300,8 +319,9 @@ is not a Playwright build). Stock Firefox needs `geckodriver` on `PATH` and `pip
 - **The site id is a stored constant.** It cannot be discovered without passing the challenge
   (the only page showing it is behind it).
 - **Results are per IP, region and date.** All numbers here: NP, 2026-12-22.
-- Specs age. Akamai refused 14-version-old Chrome and Firefox specs at gate 1; re-capture
-  when `reqfind specs` reports them outdated.
+- **Specs age.** Akamai refused 14-version-old Chrome and Firefox specs at gate 1; re-capture
+  when `reqfind specs` reports them outdated (see
+  [Keeping hello specs current](spec-refresh-plan.md)).
 
 ## Files
 
@@ -315,3 +335,11 @@ is not a Playwright build). Stock Firefox needs `geckodriver` on `PATH` and `pip
 | `tools/ufcstore_bench.py` | benchmark |
 | `tools/hello_capture.py` | captures, incl. stock Firefox via geckodriver |
 | `tests/test_sites.py`, `tests/test_hello.py`, `tests/data/*159*`, `*156*` | tests and reference captures |
+
+## See also
+
+- [Keeping hello specs current](spec-refresh-plan.md)
+- [Capturing a browser](../profiles/capturing.md)
+- [Blocks and challenges](../guide/challenges.md)
+- [Configuration](../guide/configuration.md)
+- [Handshake profiles report](handshake-profiles/report.md)

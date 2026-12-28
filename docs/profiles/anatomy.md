@@ -334,7 +334,7 @@ extra fields:
 | `no_session_id` | Send an empty legacy session ID, as CFHTTPStream does. |
 | `no_auto_accept_encoding` | Send no `Accept-Encoding` when the caller sets none. |
 
-The details are on [Apple app profiles](../apple-networking.md).
+The details are on [Apple app profiles](apple-apps.md).
 
 ## The `http3` block (captured, not sent)
 

@@ -90,7 +90,7 @@ go run ./examples/get urlsession https://tls.peet.ws/api/clean
 | `cfnetwork` | `tls/cfnetwork_ios_26_5` |
 | `okhttp` | `hello/okhttp5` |
 | a name with `/`, e.g. `wreq/Safari26_4` | used as is (the engine reports an unknown one) |
-| a bare name, e.g. `chrome`, `chrome146`, `safari`, `firefox147` | searched in `curl/`, `tls/`, `wreq/`, `hello/` in that order, case-insensitive |
+| a bare name, e.g. `chrome` (→ `chrome154`), `chrome146`, `safari` (→ `safari270`), `firefox147` | searched in `curl/`, `tls/`, `wreq/`, `hello/` in that order, case-insensitive |
 
 The short names are case-insensitive. An unknown bare name gives the error
 `unknown profile "<name>"`. `reqfind.Profiles()` lists every full name.
@@ -225,4 +225,4 @@ REQFIND_LIVE=1 go test -run Live     # live tests against real sites
 
 - [Bindings overview](index.md)
 - [Profile catalog](../profiles/catalog.md)
-- [Apple networking](../apple-networking.md)
+- [Apple networking](../profiles/apple-apps.md)

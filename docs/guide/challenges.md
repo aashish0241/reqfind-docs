@@ -141,6 +141,11 @@ Some sites with such a wall still let **some** browser fingerprints through on s
 That is what discovery is for. If nothing passes, look for another route: the site's JSON API,
 an RSS feed, a mobile app API, or a real browser.
 
+How often each vendor let a request client through, measured on 500 real sites (reqfind opened
+85 of 125 Cloudflare, 18 of 30 Akamai and 7 of 14 DataDome sites; none of 3 Kasada sites):
+[results by protection system](../research/sites-500-test.md#by-protection-system), and
+[why the closed sites stayed closed](../research/sites-500-test.md#why-sites-stayed-closed).
+
 ### IP blocks
 
 An IP block (`cloudflare-ip-block`, `datadome-ban`, `akamai-deny`) means the protection refuses

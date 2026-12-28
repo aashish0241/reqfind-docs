@@ -1,17 +1,30 @@
+---
+hide:
+  - navigation
+---
+
+<div class="rf-hero" markdown>
+
+<span class="rf-version">version 1.0.0 · private release</span>
+
 # reqfind
 
-reqfind is a Python request client for scraping. You make a request, and reqfind works out
-*how* to get through the site's bot protection: which HTTP client, which browser
-impersonation profile, which HTTP version, which headers, whether to warm up the session
-first, and whether to go through a proxy. It remembers the answer per host, so every later
-request goes straight to the method that works. This page gives you the 30-second tour, the
-main features, a one-diagram view of how it works, and where to go next. The current version
-is **0.2.0**.
+Make a request. reqfind works out how to get through the site's bot protection (which HTTP
+client, which browser fingerprint, which headers, whether to warm up or use a proxy) and
+remembers the answer per host.
+
+[Get started](getting-started/installation.md){ .md-button .md-button--primary }
+[Quick start](getting-started/quickstart.md){ .md-button }
+[How it works](guide/how-it-works.md){ .md-button }
+[Results on 500 sites](research/sites-500-test.md){ .md-button }
+
+</div>
 
 ## The 30-second example
 
 ```bash
-pip install reqfind
+gh release download v1.0.0 --repo OWNER/reqfind --pattern "*.whl"   # private repo
+pip install ./reqfind-1.0.0-py3-none-manylinux_2_34_x86_64.whl
 ```
 
 ```python
@@ -32,14 +45,15 @@ host uses it directly.
 !!! note "`r.ok` is not HTTP success"
     `Response.ok` means "got past the bot wall". A `404` or `422` from the real site is
     `ok=True`, because the request reached the application. A `200` "Just a moment..." page is
-    `ok=False`. Check `r.status` yourself when the HTTP status matters. See
+    `ok=False`, and so is any empty body, whatever the status. Check `r.status` yourself when the
+    HTTP status matters, and pass `expect=` to make sure the page holds your data. See
     [Response and errors](reference/response-and-errors.md).
 
 ## Key features
 
 <div class="grid cards" markdown>
 
--   **Automatic discovery**
+-   :material-radar:{ .lg .middle } **Automatic discovery**
 
     ---
 
@@ -48,16 +62,17 @@ host uses it directly.
 
     [How it works](guide/how-it-works.md)
 
--   **Real browser fingerprints**
+-   :material-fingerprint:{ .lg .middle } **Real browser fingerprints**
 
     ---
 
-    Captured Chrome, Brave, Chromium and Firefox ClientHellos plus HTTP/2 settings, and
-    hundreds of ported curl_cffi, tls-client and wreq profiles, all on one native engine.
+    Captured Chrome, Brave, Chromium and Firefox ClientHellos plus HTTP/2 settings, and 357
+    ported curl_cffi, tls-client and wreq profiles, byte-identical to the originals, all on
+    one native engine.
 
     [Impersonation profiles](profiles/index.md)
 
--   **Dev: find, Prod: pin**
+-   :material-pin:{ .lg .middle } **Dev: find, Prod: pin**
 
     ---
 
@@ -66,7 +81,7 @@ host uses it directly.
 
     [Access strings](guide/access-strings.md)
 
--   **Block detection**
+-   :material-shield-search:{ .lg .middle } **Block detection**
 
     ---
 
@@ -75,7 +90,7 @@ host uses it directly.
 
     [Blocks and challenges](guide/challenges.md)
 
--   **Simple challenges solved**
+-   :material-puzzle-check:{ .lg .middle } **Simple challenges solved**
 
     ---
 
@@ -84,7 +99,7 @@ host uses it directly.
 
     [Challenges](guide/challenges.md#what-reqfind-can-solve)
 
--   **Sessions that last**
+-   :material-cookie:{ .lg .middle } **Sessions that last**
 
     ---
 
@@ -93,7 +108,7 @@ host uses it directly.
 
     [Cookies and cache](guide/cookies-and-cache.md)
 
--   **Proxies and IP family**
+-   :material-lan:{ .lg .middle } **Proxies and IP family**
 
     ---
 
@@ -102,7 +117,7 @@ host uses it directly.
 
     [Proxies](guide/proxies.md)
 
--   **Async and batches**
+-   :material-lightning-bolt:{ .lg .middle } **Async and batches**
 
     ---
 
@@ -112,6 +127,32 @@ host uses it directly.
     [Async and concurrency](guide/async.md)
 
 </div>
+
+## Proven on real sites
+
+In a test of **500 of our real scraping targets**, each client used with its defaults, reqfind
+opened more sites than any single library, and every site another client opened:
+
+| Client | Sites opened (of 500) |
+|---|---|
+| **reqfind** (discovery) | **392** (78%) |
+| curl_cffi (`impersonate="chrome"`) | 371 (74%) |
+| wreq (Chrome 154) | 365 (73%) |
+| tls-client (default `chrome_120`) | 276 (55%) |
+| httpx (plain) | 247 (49%) |
+
+reqfind alone opened 13 sites, among them eBay (US, UK, AU), Zillow, Neiman Marcus, Saks Fifth
+Avenue and Zoopla. Its engine sends **all 55 curl_cffi profiles and all 83 tls-client
+identifiers byte-for-byte** like the originals. Details:
+[500-site test](research/sites-500-test.md),
+[curl_cffi vs reqfind](research/curl-cffi-vs-engine.md),
+[tls-client vs reqfind](research/tls-client-vs-engine.md).
+
+!!! note "Measured, not guaranteed"
+    "Opened" means no block page was detected, measured once from one connection on
+    2026-12-28. About a fifth of the sites need a real browser and stay closed for every request
+    client. Known limits and their workarounds are listed in
+    [Known issues](guide/troubleshooting.md#known-issues).
 
 ## How it works
 
@@ -147,7 +188,9 @@ Discovery order, early stopping, confirmation and caching are explained in
 | Pick or build a browser fingerprint | [Impersonation profiles](profiles/index.md) |
 | Use the native engine directly (`HelloSession`, `Browser`) | [Engine](engine/index.md) |
 | Look up every function and parameter | [Python API reference](reference/python-api.md) |
-| Fix a problem | [Troubleshooting](guide/troubleshooting.md) |
+| Fix a problem | [Troubleshooting](guide/troubleshooting.md) · [Known issues](guide/troubleshooting.md#known-issues) |
+| See how reqfind compares with curl_cffi, tls-client, wreq and httpx on real sites | [Research](research/index.md): [500 sites](research/sites-500-test.md), [blocked sites](research/blocked-sites-test.md) |
+| See what will be improved next | [Fixing the request client](research/client-fixes.md) |
 
 ## Two deeper sections
 
@@ -162,5 +205,5 @@ browser-fingerprint request in production. You can also use it directly through
 [Encrypted Client Hello](engine/ech.md) and [HTTP/3 status](engine/http3.md).
 
 !!! info "License"
-    reqfind is proprietary software. Its presence on PyPI grants no licence. See
+    reqfind is proprietary software, distributed only through private GitHub releases. See
     [License](license.md).

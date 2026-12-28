@@ -77,7 +77,7 @@ data. Recipes that would put exactly the same bytes on the wire are tried only o
 | Plain clients | `requests`, `requests` with home warm-up, `niquests`. Unless `quick`: also `niquests` HTTP/3, `httpx` HTTP/1.1 and HTTP/2, `httpx2` HTTP/1.1 and HTTP/2, `niquests` HTTP/1.1, `httpx` HTTP/1.1 with warm-up, `niquests` with warm-up |
 | Custom handshakes | every [registered handshake](../profiles/custom-handshakes.md), as `tls/hs:<name>` (when tls profiles are on) and `curl/hs:<name>`, then the same with home warm-up. Your own choice, so before any built-in profile |
 | Stage A0: hello specs | `hello/<spec>` for each bundled browser spec, Chrome family first, newest first. Specs more than 6 major versions behind the current browser are left out unless you name them with `Client(hello=[...])` |
-| Stage A: curl | `curl/<profile>` for the top pick of each family (Chrome, Safari, Firefox, Safari iOS, Chrome Android ...) |
+| Stage A: curl | `curl/<profile>` for the top pick of each family: the aliases `chrome`, `safari`, `firefox`, `safari_ios` (with curl_cffi 0.17.1 data: `chrome154`, `safari270`, `firefox160`, `safari270_ios`), then `safari18_0_ios` and `chrome131` (`chrome_android` shares `chrome131`'s handshake, so it is tried once) |
 | Stage A2: tls | `tls/<identifier>`, the newest of the Chrome, Firefox, Safari iOS, Safari and okhttp4 Android families |
 | App specs | hello app specs such as `hello/okhttp5` (these replace tls-client's okhttp entries) |
 | Stage B: warm-ups | hello and curl top picks with `home` and `home+referer`; tls top picks with `home` (and `home+referer`, except app profiles) |
@@ -123,6 +123,15 @@ same browser-only JavaScript challenge (Cloudflare managed challenge, DataDome, 
 Kasada, Akamai sensor ...), no other fingerprint will pass it. The remaining direct recipes are
 skipped and only the proxy stages run. This needs `curl` or `hello` among those fingerprints,
 and `tls` too when tls recipes are on. Turn it off with `early_stop=False`.
+
+!!! note "Not every dead end stops early (yet)"
+    Early stops only fire on a **recognised** wall. A site that answers every recipe with a
+    bare `403` (no known block page), an API error, or a network error (refused connection,
+    certificate failure, connect timeout) runs through all `max_attempts` (120) recipes; each
+    network failure can cost the full 25 s timeout. In the [500-site test](../research/sites-500-test.md)
+    that was 73% of reqfind's search time. For such sites lower `max_attempts`
+    (for example `Client(max_attempts=25)`; the `reqfind find` command has no option for it
+    yet), or check the URL first. Proposed stop rules: [Fixing the request client](../research/client-fixes.md#1-discovery-stops-too-late).
 
 **IP blocks stop direct recipes at once.** When a direct recipe gets an IP-block page
 (`cloudflare-ip-block`, `datadome-ban`, `akamai-deny`), every other direct recipe is skipped,
@@ -212,8 +221,15 @@ A response is **blocked** (`ok=False`) when:
 | generic challenge wording in the `<title>`, or anywhere in a page under 15,000 characters | "Just a moment", "Checking your browser", "Access denied", "Attention required", "Verify you are human" ... |
 | the `expect` text is missing | only when you set `expect=`; `error="expect-missing"` |
 
-Any other `4xx` (`404`, `405`, `422` ...) is `ok=True`: the request reached the application,
-and the application said no.
+Any other `4xx` (`404`, `405`, `422` ...) **with a body** is `ok=True`: the request reached the
+application, and the application said no.
+
+!!! warning "Known issue: empty API errors count as blocked"
+    The empty-body rule runs before the status check, so an API that answers `404` or `405`
+    with an **empty** body is treated as blocked, and discovery tries every recipe (up to
+    `max_attempts`) before giving up. Seen on `api.judge.me` and a tcgplayer search API. Until
+    this is fixed, pin a plain recipe for such APIs (`Client.from_access("requests")`) or lower
+    `max_attempts`. See [Fixing the request client](../research/client-fixes.md#2-empty-4xx-api-responses).
 
 When a response is blocked, reqfind also names the **vendor** (`kasada`, `cloudflare`,
 `akamai`, `datadome`, `perimeterx`, `imperva`, `aws-waf`, `siteground`) and the exact

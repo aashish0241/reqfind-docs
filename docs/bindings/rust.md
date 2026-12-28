@@ -15,7 +15,7 @@ println!("{} {}", r.status, r.text());
 
 ## Build and test
 
-The crate is version 0.2.0 and is not published (`publish = false`). Add it as a path dependency:
+The crate is version 1.0.0 and is not published (`publish = false`). Add it as a path dependency:
 
 ```toml
 [dependencies]
@@ -182,7 +182,7 @@ fn main() -> Result<(), reqhello::Error> {
 - All profiles with their default headers, cookies, redirects, proxy, timeout and HTTP/1.1.
 - The Apple clients' per-request header order, redirect and cookie rules (`src/apple.rs`), for
   `tls/urlsession_ios_26_5`, `tls/alamofire_ios_26_5`, `tls/cfnetwork_ios_26_5` and the other
-  measured ones. See [Apple networking](../apple-networking.md).
+  measured ones. See [Apple networking](../profiles/apple-apps.md).
 - Browser headers for a page visit or `fetch()` (`src/browser.rs`).
 
 ## Limits

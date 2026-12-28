@@ -13,7 +13,7 @@ happens when the engine is not available. The full name list is the generated
 | Prefix | Names | Distinct handshakes | Source | Verified against | In discovery |
 |---|---|---|---|---|---|
 | `hello/<spec>` | 8 | 8 | Captured from real browsers (and one wreq emulation) | The real browser: 0 ClientHello differences, equal JA4 / Akamai / header order | Yes, first among the fingerprints |
-| `curl/<profile>` | 43 (+9 aliases) | 28 | curl_cffi 0.16.0 (curl-impersonate) | curl_cffi itself | Yes, top profile per family |
+| `curl/<profile>` | 55 (+9 aliases) | 38 | curl_cffi 0.17.1 (curl-impersonate) | curl_cffi itself | Yes, top profile per family |
 | `tls/<identifier>` | 83 | 58 | tls-client 2.0.0 | tls-client itself | Yes, top identifier per family |
 | `tls/<apple app>` | 72 | 14 | Measured iPhone/Mac apps and published captures | Own lab captures | No, by name only |
 | `wreq/<Profile>` | 139 | 96 | wreq 0.13.1 | wreq itself | No, by name only |
@@ -30,7 +30,7 @@ flowchart TB
         RA["Real iPhone / Mac apps"]
     end
     subgraph Libs["Other libraries"]
-        LC["curl_cffi 0.16.0"]
+        LC["curl_cffi 0.17.1"]
         LT["tls-client 2.0.0"]
         LW["wreq 0.13.1"]
     end
@@ -71,24 +71,32 @@ capture: those need the real device.
 
 ## `curl/`: ported from curl_cffi
 
-43 profiles of curl_cffi 0.16.0 (the Python binding of curl-impersonate, built on BoringSSL):
-Chrome 99 to 146, Chrome Android, Edge, Firefox 133 to 147, Tor 145, and Safari 15.3 to 26.0.1 on
-macOS and iOS. Use curl_cffi's names: `curl/chrome146`, `curl/safari2601`, `curl/firefox147`.
+55 profiles of curl_cffi 0.17.1 (the Python binding of curl-impersonate, built on BoringSSL):
+Chrome 99 to 154 (including `chrome151_macos` and `chrome152_macos`), Chrome Android, Edge,
+Firefox 133 to 160, Tor 145, and Safari 15.3 to 27.0 on macOS and iOS. Use curl_cffi's names:
+`curl/chrome154`, `curl/safari270`, `curl/firefox160`.
 
 The nine curl_cffi aliases resolve to a concrete profile:
 
 | Alias | Resolves to |
 |---|---|
-| `chrome` | `chrome146` |
+| `chrome` | `chrome154` |
 | `edge` | `edge101` |
-| `firefox` | `firefox147` |
-| `safari`, `safari_beta` | `safari2601` |
-| `safari_ios`, `safari_ios_beta` | `safari260_ios` |
+| `firefox` | `firefox160` |
+| `safari`, `safari_beta` | `safari270` |
+| `safari_ios`, `safari_ios_beta` | `safari270_ios` |
 | `chrome_android` | `chrome131_android` |
 | `tor` | `tor145` |
 
 Headers: curl_cffi's own measured headers, rebuilt per request kind by reqfind (curl_cffi itself
-always sends a navigation). HTTP/1.1: Chrome and Firefox family rules from reqfind's captures,
+always sends a navigation).
+
+!!! note "`Cache-Control: max-age=0` on Chrome 152 and newer"
+    curl_cffi 0.17's `chrome152`, `chrome152_macos` and `chrome154` end every request with
+    `Cache-Control: max-age=0`, which real Chrome only sends on a reload (the captured Chromium
+    and Chrome 156–159 specs do not). `curl/` recipes copy curl_cffi as it is; `tls/` identifiers
+    that borrow these headers leave it out. For a first-visit Chrome identity prefer
+    `hello/chromium159` or `hello/chrome156`. HTTP/1.1: Chrome and Firefox family rules from reqfind's captures,
 Safari's order from published real requests.
 
 ## `tls/`: ported from tls-client
@@ -105,7 +113,7 @@ the same family and aligns the User-Agent (and `sec-ch-ua`) with the identifier'
 The same `tls/` prefix also reaches the **72 Apple app profiles**: `tls/urlsession_ios_26_5`,
 `tls/alamofire_ios_18_5`, `tls/cfnetwork_macos_26_4` and so on. They imitate iPhone and Mac apps,
 not Safari. `reqfind.apple_profiles()` lists them; the details are on
-[Apple app profiles](../apple-networking.md).
+[Apple app profiles](apple-apps.md).
 
 ## `wreq/`: ported from wreq
 
@@ -149,7 +157,7 @@ offers `h3` in ALPN over TCP; reqfind's port does not.
       post-quantum key share, with padding).
 
     For Chrome and Firefox, prefer the `hello/` specs captured from real browsers. Sources:
-    `docs/clienthello-comparison.md` and `docs/tls-handshakes-firefox.md` in the repository.
+    `docs/research/clienthello-comparison.md` and `docs/research/firefox-tls-handshakes.md` in the repository.
 
 After upgrading curl_cffi or tls-client in dev, run `python tools/port_profiles.py` again. With
 wreq importable too, its profiles are re-ported; otherwise the existing ones are kept.
@@ -195,8 +203,8 @@ if you set `REQFIND_ENGINE=packages`:
 | Group | What happens |
 |---|---|
 | `hello/` | Not available. Discovery skips it; `HelloSession` / `Browser` raise `HelloError`. |
-| `curl/` | Runs on the installed curl_cffi package (`pip install "reqfind[curl]"`), with curl_cffi's own profile list. |
-| `tls/` | Runs on the installed tls-client package (`pip install "reqfind[tls]"`). It cannot pin the IP family (`ip_version`). |
+| `curl/` | Runs on the installed curl_cffi package (`pip install "<wheel>[curl]"`), with curl_cffi's own profile list. |
+| `tls/` | Runs on the installed tls-client package (`pip install "<wheel>[tls]"`). It cannot pin the IP family (`ip_version`). |
 | Apple app profiles | tls-client sends plain Safari for the `urlsession_ios_*` / `alamofire_ios_*` versions it can map; `_local`, `macos` and `cfnetwork` profiles raise an error. |
 | `wreq/` | Not available. |
 

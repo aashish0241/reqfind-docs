@@ -1,16 +1,64 @@
 # Changelog
 
-This page lists what changed in each version of reqfind, newest first. It is based on the
-Changelog section of `README.md`, reorganised by topic and corrected where the README entries
-contradict each other. The released versions are 0.2.0 (first PyPI release) and 0.1.0. Everything
-since 0.2.0 is under *Unreleased*. Release steps and versioning rules are in
-[Publishing](../publishing.md).
+This page lists what changed in each version of reqfind, newest first, grouped by topic. It is
+the project's only changelog. **1.0.0 is the first release distributed privately through GitHub
+releases**; 0.2.0 and 0.1.0 are the earlier pre-1.0 versions. Release steps and versioning rules
+are in [Releasing](publishing.md).
 
-!!! note "Two places hold the version"
-    `pyproject.toml` (`version = "0.2.0"`) and `reqfind/__init__.py` (`__version__`). Bump both
-    when releasing, and move the *Unreleased* notes under the new version.
+!!! note "Where the version lives"
+    Five places, listed in [Releasing](publishing.md#1-bump-the-version); `tools/build_release.py`
+    refuses to run when they differ. Add an *Unreleased* section at the top for new work, and move
+    it under the new version number on release day.
 
 ## Unreleased
+
+- Docs audited against the code: profile totals (357 names), discovery's stage A picks, the
+  `chrome` alias (`chrome154`), CLI help texts, environment variables, the test-file table and
+  the tools list (`bench_server/`, `gen_docs.py --fingerprints`, `build_release.py
+  --no-bindings`); user pages link the 500-site and engine-comparison results.
+- Docs: known issues from the research are documented where users meet them: empty-body
+  responses are always `ok=False` (quick start, how it works, response reference), no early stop
+  on bare 403s / API errors / network errors, missed challenge pages, large-body memory; a
+  *Known issues* table in [Troubleshooting](../guide/troubleshooting.md#known-issues).
+- Research: [Fixing the request client](../research/client-fixes.md), prototypes and measurements
+  for discovery stop rules, empty-4xx handling, detection gaps, per-request overhead, large
+  bodies, new sessions, vendor priors, platforms, WebSockets, HTTP/3 and asyncio, with a roadmap.
+- `tools/blocked_sites_test.py` also tests wreq and httpx (`--clients`) and reads any site list
+  (`--sites`). Run on 500 of our targets:
+  [500 sites: five clients compared](../research/sites-500-test.md).
+- `tools/blocked_sites_test.py`: tests blocked websites with reqfind, curl_cffi and tls-client
+  (each with its defaults, same block detection, resumable). First run, 200 sites:
+  [Blocked sites: reqfind vs curl_cffi vs tls-client](../research/blocked-sites-test.md).
+- **12 new `curl/` profiles from curl_cffi 0.17.1**, all byte-identical on reqfind's engine:
+  `chrome150`, `chrome151`, `chrome151_macos`, `chrome152`, `chrome152_macos`, `chrome154`,
+  `safari270`, `safari270_ios`, `firefox153`, `firefox154`, `firefox155`, `firefox160` (55 in
+  total). The aliases follow curl_cffi: `chrome` → `chrome154`, `safari` → `safari270`,
+  `safari_ios` → `safari270_ios`, `firefox` → `firefox160`; discovery tries these first.
+  `reqfind/data/profiles.json` and `engine_specs.json` are re-measured; the Go package and both C
+  libraries embed the new data.
+- `tls/` identifiers no longer inherit the `Cache-Control: max-age=0` that curl_cffi 0.17's
+  `chrome152`+ append to every request (real Chrome sends it only on a reload). `curl/` recipes
+  still copy curl_cffi exactly.
+- `tools/engine_compare.py` and `tools/bench_server/`: compare curl_cffi or tls-client
+  (`--library curl|tls`) with reqfind's engine (handshake bytes of every profile, speed and
+  memory). Results: [curl_cffi vs reqfind's engine](../research/curl-cffi-vs-engine.md) and
+  [tls-client vs reqfind's engine](../research/tls-client-vs-engine.md).
+
+## 1.0.0 (2026-12-28)
+
+First private release, installed from the GitHub release (see
+[Installation](../getting-started/installation.md)). Everything since 0.2.0 is below.
+
+### Packaging
+
+- Version 1.0.0, distributed as a wheel and source archive attached to a private GitHub release.
+  The wheel contains the native engine `libreqhello` built for Linux x86-64.
+- Fix: `reqfind[all]` and `reqfind[httpx2]` could not be installed on Python 3.10 (httpx2 needs
+  3.11). On 3.10 those extras now skip httpx2; discovery skips clients whose package is missing.
+- The `dev` extra includes `cryptography`, which the QUIC tests need.
+- The all-in-one C libraries are versioned with the package: `libreqfind.so` (Rust,
+  `reqfind-so/1.0.0`) and `libreqfind-go.so` (Go, `reqfind-go/1.0.0`), rebuilt on the 1.0.0
+  engine and attached to the release with `reqfind.h`. The Rust crate `reqhello` is 1.0.0 too.
 
 ### Code quality
 
@@ -27,7 +75,7 @@ since 0.2.0 is under *Unreleased*. Release steps and versioning rules are in
 - New: profile search page on the docs site, with JA3 / JA3N / JA4 measured from the engine
   (`tools/gen_docs.py --fingerprints`).
 
-### Latest work (working tree, December 2026)
+### New features
 
 - **HTTP/3 groundwork.** `tools/quic_capture.py` captures and decodes the QUIC Initial packets of
   any client on a local UDP socket (Initial keys per RFC 9001, QUIC v1 and v2): packet layout,
@@ -126,7 +174,7 @@ since 0.2.0 is under *Unreleased*. Release steps and versioning rules are in
   browser, including stock Firefox (geckodriver).
 - `reqfind specs [--online]`: spec drift and consistency.
 - Apple clients measured on an iPhone, the Simulator and a Mac
-  ([Apple app profiles](../apple-networking.md)): new profiles `urlsession_macos_26_4`,
+  ([Apple app profiles](../profiles/apple-apps.md)): new profiles `urlsession_macos_26_4`,
   `alamofire_macos_26_4`, `cfnetwork_ios_26_5`, `cfnetwork_macos_26_4` and four `*_local`;
   `reqfind.apple_profiles()` lists all Apple names. By name only. Rust has the same header order,
   redirect and cookie rules.
@@ -170,11 +218,11 @@ since 0.2.0 is under *Unreleased*. Release steps and versioning rules are in
 - Fix: Kasada pages behind Akamai's CDN were labelled `akamai`; DataDome behind Cloudflare's CDN
   (g2.com) was labelled `cloudflare` in the attempts list.
 
-## 0.2.0: first PyPI release
+## 0.2.0
 
 TLS handshakes, JS challenges, geoip.
 
-- **Packaging:** published on PyPI; the JS sandbox (`reqfind/js/sandbox.js`) now ships in the
+- **Packaging:** the JS sandbox (`reqfind/js/sandbox.js`) now ships in the
   wheel (installed copies could not run it before); `geoip` and `all` extras; proprietary licence.
 - **geoip:** the IP echo matches the IP family (`api64` / `api` / `api6`); country time zone
   fallback when GeoLite2 has no city. Firefox `Accept-Language` keeps each version's own `q`

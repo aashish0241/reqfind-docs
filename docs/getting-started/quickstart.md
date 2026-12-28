@@ -67,9 +67,9 @@ r.elapsed       # seconds
     | Response | `r.ok` |
     |---|---|
     | 2xx / 3xx with real content | `True` |
-    | 404, 405, 422 and other 4xx from the real site | `True`: check `r.status` yourself |
+    | 404, 405, 422 and other 4xx from the real site, with a body | `True`: check `r.status` yourself |
     | 401, 403, 407, 429, 451, any 5xx | `False` |
-    | empty body (except 204) | `False` |
+    | empty body (except 204), **whatever the status** | `False`, even an empty 404 or 405 from an API |
     | 200 with a challenge or captcha page | `False` |
 
     `r.raise_for_status()` raises a `RuntimeError` for status 400 and above (or no status), so

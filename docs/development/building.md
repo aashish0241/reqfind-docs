@@ -8,9 +8,8 @@ to rebuild after a change. The built files are not in git, so every fresh checko
 the first build below.
 
 !!! info "Requirements"
-    Go 1.27.5 or newer (the engine's `go.mod` declares `go 1.27.5`; the `build_hello.py`
-    docstring still says 1.24, which is out of date), cgo with a C compiler, and network access
-    for Go module downloads on the first build. For the Rust library: cargo.
+    Go 1.27.5 or newer (the engine's `go.mod` declares `go 1.27.5`), cgo with a C compiler, and
+    network access for Go module downloads on the first build. For the Rust library: cargo.
 
 ## Overview
 
@@ -177,22 +176,16 @@ the library is git-ignored, a wheel built from a fresh clone without running
 `tools/build_hello.py` silently has **no engine**: curl and tls recipes then need curl_cffi or
 tls-client, and hello recipes are unavailable.
 
-!!! danger "Wheel tag concern"
-    The wheel is currently tagged `py3-none-any` and the package claims
-    `Operating System :: OS Independent`. With a Linux x86-64 `.so` inside, such a wheel installs
-    on macOS, Windows and ARM machines where the bundled engine cannot load. Nothing in the
-    repository (no `setup.py` override, no cibuildwheel, no manylinux build) makes the wheel
-    platform-specific yet.
+`tools/build_release.py` makes the release wheel platform-specific: it rebuilds the library,
+builds the wheel, and retags it from `py3-none-any` to `py3-none-manylinux_<glibc>_<arch>`
+(today `manylinux_2_34_x86_64`), with the glibc level read from the library. The package
+classifier is `Operating System :: POSIX :: Linux`. pip therefore refuses the wheel on macOS,
+Windows, ARM and Linux older than glibc 2.34. See [Releasing](publishing.md).
 
-Recommended direction (not implemented):
+Possible next steps (not implemented):
 
-- Build **platform wheels**, one per OS and architecture (for example
-  `manylinux_x86_64`, `manylinux_aarch64`, `macosx_arm64`, `macosx_x86_64`, `win_amd64`),
-  each with the matching library, for instance with
+- Build wheels for more platforms (for example `manylinux_aarch64`, `macosx_arm64`,
+  `win_amd64`), each with the matching library, for instance with
   [cibuildwheel](https://cibuildwheel.pypa.io/) and a Go toolchain in the build image.
-- Mark the wheel as non-pure so the tag reflects the platform, and drop the
-  "OS Independent" classifier.
-- Add a "build libreqhello" step and a check that the library is inside the wheel
-  (`unzip -l dist/*.whl | grep libreqhello`) to the [release checklist](../publishing.md).
-- Optionally keep a pure `py3-none-any` fallback wheel without the engine, for platforms
-  without a build.
+- Build the Linux library on an older glibc (a manylinux image) so the wheel installs on more
+  distributions.

@@ -223,6 +223,6 @@ The Go tests are `TestECHWithGivenConfig`, `TestECHFromDNS`, `TestECHRetryConfig
 
 ## See also
 
-- [Engine internals: HTTP/3, ECH, TLS resumption](../hello-engine.md#http3-ech-tls-resumption)
+- [Engine internals: HTTP/3, ECH, TLS resumption](internals.md#http3-ech-tls-resumption)
 - [HelloSession and Browser](sessions.md)
 - [Environment variables](../reference/environment.md)

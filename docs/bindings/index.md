@@ -41,7 +41,7 @@ The two shared libraries export the same functions declared in `reqfind.h`.
     The Apple header orders, redirect limits and cookie rules exist three times: in Python
     (`reqfind/native/apple.py`), in Rust (`bindings/rust/src/apple.rs`) and in Go
     (`native-src/hello/client.go`, used by the Go package and `libreqfind-go.so`). A change must
-    be made in all three. See [Apple networking](../apple-networking.md).
+    be made in all three. See [Apple networking](../profiles/apple-apps.md).
 
 !!! warning "Real ECH only in the Python build"
     Real ECH needs the patched uTLS and the build tag `reqfind_utls`. Only

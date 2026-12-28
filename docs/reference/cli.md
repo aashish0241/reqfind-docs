@@ -68,12 +68,8 @@ Find the request recipe that works for a URL.
 | `--hs-base HS_BASE` | `chrome` | Profile whose headers the custom handshake sends |
 | `--reference ECHO_JSON` | - | With `--fingerprint`: list every field that differs from this captured browser |
 | `--handshake ECHO_JSON` | - | Register a custom handshake `cap` from a captured browser (recipes `curl/hs:cap`, `tls/hs:cap`) |
-| `--ip {4,6}` | any | Use only IPv4 or IPv6 |
+| `--ip {4,6}` | any | Use only IPv4 or IPv6 (without the native engine, `tls/` recipes are skipped) |
 | `--fingerprint RECIPE [RECIPE ...]` | - | Send each recipe to `https://tls.peet.ws/api/all` and show JA4 and the Akamai hash (needs network) |
-
-!!! note "Stale help text"
-    The `--ip` help says it "skips tls-client recipes". On the native engine `tls/` recipes can pin
-    the IP family; they are skipped only when the engine is unavailable.
 
 Output:
 
@@ -232,8 +228,9 @@ usage: reqfind replay [-h] [-i INDEX [INDEX ...]] [--match MATCH]
                       [--json]
                       capture
 
-Replay recorded browser requests with curl_cffi (matching TLS profile, exact
-headers). --emit python prints prod code.
+Replay recorded browser requests on reqfind's engine (matching TLS profile,
+exact headers; curl_cffi when the engine lacks the profile). --emit python
+prints standalone curl_cffi code.
 ```
 
 | Option | Default | Meaning |
@@ -250,10 +247,9 @@ headers). --emit python prints prod code.
 | `--keep-cookies` | off | With `--emit`: hard-code Cookie and auth headers |
 | `--json` | off | JSON output |
 
-!!! note "Stale help text"
-    The help says requests are replayed "with curl_cffi". They are sent on reqfind's own engine
-    (curl_cffi only when the engine lacks the profile). The code printed by `--emit python` does
-    use curl_cffi and needs only `pip install curl_cffi`.
+!!! note "`--emit python` needs curl_cffi"
+    Replay itself runs on reqfind's own engine. The code printed by `--emit python` uses
+    curl_cffi and needs only `pip install curl_cffi`.
 
 The output table has the columns `#  browser replay match bytes  method url`, then
 `replayed OK: g/n  profile=...`.

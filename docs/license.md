@@ -2,23 +2,23 @@
 
 reqfind is proprietary software. Copyright © 2026 GetDataForMe, all rights reserved. You may not
 use, copy, modify or redistribute it, in whole or in part, without a written agreement with
-GetDataForMe. The package being installable from a public index, or this documentation being
-public, does not change that.
+GetDataForMe. reqfind is distributed only through private GitHub releases to people with access
+to the repository; having access to a release does not change that.
 
 ## What this means
 
 | Question | Answer |
 |---|---|
 | Is reqfind open source? | No. The licence is proprietary (`LicenseRef-Proprietary` in `pyproject.toml`). |
-| Does `pip install reqfind` give me a licence? | No. Publication on PyPI "does not grant any licence". |
+| Does downloading or installing a release give me a licence? | No. Access to the repository or a release wheel "does not grant any licence". |
 | Can I use it in my own or my company's projects? | Only under a written agreement with GetDataForMe. |
 | Can I copy, modify, fork or redistribute the code? | No, not without a written agreement. That includes parts of it, such as specs, profiles or the native engine. |
 | Is there a warranty? | No. The software is provided "as is", without warranty of any kind, and the authors are not liable for damages. |
 | Who do I ask? | GetDataForMe, for a written agreement. |
 
-!!! info "This documentation site is public"
-    These pages are published so that people working with reqfind can read them easily. Reading
-    the documentation is not a licence to use the software. The documentation describes the
+!!! info "This documentation is private"
+    These pages live in the private repository, for people working with reqfind. Reading the
+    documentation is not a licence to use the software. The documentation describes the
     software; it does not grant rights to it.
 
 !!! note "Third-party components"
@@ -49,4 +49,4 @@ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION 
 SOFTWARE OR THE USE OF IT.
 ```
 
-See also [Publishing](publishing.md) for how the licence is declared in the package metadata.
+See also [Releasing](development/publishing.md) for how the licence is declared in the package metadata.

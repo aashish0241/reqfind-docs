@@ -89,7 +89,7 @@ r = x.get("https://example.com/account", cookies={"session": "..."})
 !!! tip "App APIs"
     For Android or iPhone app profiles (`hello/okhttp5`, `tls/urlsession_ios_*` ...), pass the
     target app's own `User-Agent` in `headers`. The defaults are placeholders. See
-    [Apple app profiles](../apple-networking.md).
+    [Apple app profiles](../profiles/apple-apps.md).
 
 ### Request kinds
 

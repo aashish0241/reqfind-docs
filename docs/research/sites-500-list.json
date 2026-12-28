@@ -1,0 +1,4002 @@
+[
+ {
+  "source": "blockage",
+  "ticket": "Acmetools Discovery",
+  "list": "Blockage",
+  "url": "https://www.acmetools.com/all/?q=grills",
+  "host": "acmetools.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Adidas product urls ec",
+  "list": "Blockage",
+  "url": "https://www.adidas.com/us/search?q=sport+shoes&sitePath=us",
+  "host": "adidas.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "aerosoles_product_urls Spider",
+  "list": "Blockage",
+  "url": "https://www.aerosoles.com/search?q=shoes+wipes&options%5Bprefix%5D=last&type=product",
+  "host": "aerosoles.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Amazon Product Info",
+  "list": "Blockage",
+  "url": "https://www.amazon.fr/-/en/Lenovo-Laptop-i5-13420H-1000GB-Windows/dp/B0DT7532C9/",
+  "host": "amazon.fr",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "apartments_property_urls_re",
+  "list": "Blockage",
+  "url": "https://www.apartments.com/houston-tx/",
+  "host": "apartments.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "api-docs E-commerce Scraper",
+  "list": "Blockage",
+  "url": "https://api-docs.getmeadow.com/introduction",
+  "host": "api-docs.getmeadow.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Avis RentalCar Sales Scraper",
+  "list": "Blockage",
+  "url": "https://www.avis.com/en/offers/us-offers/rental-car-flash-sale",
+  "host": "avis.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Belmont Event scraper",
+  "list": "Blockage",
+  "url": "https://www.belmont.gov/departments/city-news/city-calendar-events",
+  "host": "belmont.gov",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "borsaitaliana_stock_detail_fi[3]",
+  "list": "Blockage",
+  "url": "https://www.borsaitaliana.it/borsa/azioni/scheda/IT0001233417-MTAA.html?lang=en",
+  "host": "borsaitaliana.it",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "canadagoose_product_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.canadagoose.com/us/en/pr/chilliwack-puffer-2088WT.html",
+  "host": "canadagoose.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "cashmere-company.it_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.cashmere-company.it/en/search?page=2&q=man&type=product",
+  "host": "cashmere-company.it",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "chesscheatsheets E-commerce Scraper",
+  "list": "Blockage",
+  "url": "https://chesscheatsheets.com/products/1-5-million-chess-openings-puzzles-pack",
+  "host": "chesscheatsheets.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "computrabajo_job_urls_jb",
+  "list": "Blockage",
+  "url": "https://mx.computrabajo.com/trabajo-de-ventas",
+  "host": "mx.computrabajo.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "cosme_product-review_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.cosme.net/products/10289869/review/",
+  "host": "cosme.net",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Daly City Event scraper",
+  "list": "Blockage",
+  "url": "https://dalycity.org/335/Special-Events",
+  "host": "dalycity.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Daytranslations Blogs Scraper",
+  "list": "Blockage",
+  "url": "https://www.daytranslations.com/blog/category/business/",
+  "host": "daytranslations.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Dibdaa E-commerce Scraper",
+  "list": "Blockage",
+  "url": "https://dibdaa.ae/productslist/detail/10/test-cosmetic-cream-in-round-jar-with-gold-lid-open",
+  "host": "dibdaa.ae",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Discoverityourself TravelInfo Scraper",
+  "list": "Blockage",
+  "url": "https://discoverityourself.com/?s=movie+night",
+  "host": "discoverityourself.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "eBay Smart Scraper",
+  "list": "Blockage",
+  "url": "https://www.ebay.com/sch/i.html?_nkw=baby+oil&_sacat=2984&_from=R40&rt=nc&LH_Auction=1",
+  "host": "ebay.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Finance MostActiveStocks Scraper",
+  "list": "Blockage",
+  "url": "https://finance.yahoo.com/markets/stocks/most-active/",
+  "host": "finance.yahoo.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "funda_property_detail_re",
+  "list": "Blockage",
+  "url": "https://www.funda.nl/detail/koop/almere/appartement-gigantenstraat-69/44609862/",
+  "host": "funda.nl",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Glassdoor CEORating Scraper",
+  "list": "Blockage",
+  "url": "https://www.glassdoor.com/Job/jobs.htm?sc.occupationParam=database+engineer+-+Entry+level&sc.locationSeoString=Annapolis+Junction&locId=1153524&locT=C",
+  "host": "glassdoor.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "guess_product_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.guess.com/en-us/guess/women/bags/handbags/gilda-hobo-bag-pink/ZG974701-LTR.html",
+  "host": "guess.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Guestpostlinks Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://guestpostlinks.net/premium-guest-posting-sites-list/?685278_results_per_page=25&685278_filtered=true&685278_search_1=banking+finance&685278_orderby=relevance",
+  "host": "guestpostlinks.net",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "immowelt_property_urls_re",
+  "list": "Blockage",
+  "url": "https://www.immowelt.de/suche/mieten/wohnung/deutschland/ad02de1",
+  "host": "immowelt.de",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Instacart Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.instacart.com/store/s?k=fresh+juice&search_source=logged_out_home_cross_retailer_search&search_id=0fbf6be8-0cbc-4f1e-8372-09f4b8f9567d",
+  "host": "instacart.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Justdial Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.justdial.com/Mumbai/Interior-Designers/nct-10272436?trkid=6012-mumbai&term=&cbflg=",
+  "host": "justdial.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Kobotoolbox Blogs Scraper",
+  "list": "Blockage",
+  "url": "https://www.kobotoolbox.org/blog/",
+  "host": "kobotoolbox.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "lids_product_category_ec",
+  "list": "Blockage",
+  "url": "https://www.lids.com/nfl-arizona-cardinals/women/o-2416+t-25717831+ga-91+z-9333-1581980407",
+  "host": "lids.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "lumens_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.lumens.com/bathroom-furnishings/",
+  "host": "lumens.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Pearsonvue Program Scraper",
+  "list": "Blockage",
+  "url": "https://www.pearsonvue.com/us/en/abwmfoundationspracticetest.html",
+  "host": "pearsonvue.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "petco_product_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.petco.com/product/purina-friskies-surfin-and-turfin-favorites-wet-cat-food-variety-pack",
+  "host": "petco.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Redbubble ProductInfo Scraper",
+  "list": "Blockage",
+  "url": "https://www.redbubble.com/i/sticker/Silly-Goose-Juice-by-VaguelyOriginal/142902508/7sgk",
+  "host": "redbubble.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Redwood City Event scraper",
+  "list": "Blockage",
+  "url": "https://www.redwoodcity.org/departments/parks-recreation-and-community-services/calendar",
+  "host": "redwoodcity.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Remax Scraper",
+  "list": "Blockage",
+  "url": "https://www.remax.com/tx/san-antonio/home-details/10019-mill-path-san-antonio-tx-78254/13541704979831760611/M00000616/2032078",
+  "host": "remax.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Sendfox Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://sendfox.com/gallery?category=education",
+  "host": "sendfox.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "sprocket ProductInfo Scraper",
+  "list": "Blockage",
+  "url": "https://sprocket.com.au/shop/wall-mounts/x-wall/",
+  "host": "sprocket.com.au",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Theknot marketplace Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.theknot.com/marketplace/catering",
+  "host": "theknot.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Themoviedb Parser Spider",
+  "list": "Blockage",
+  "url": "https://www.themoviedb.org/movie/1327819-hoppers",
+  "host": "themoviedb.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Theyachtweek Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.theyachtweek.com/croatia-original",
+  "host": "theyachtweek.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Thryv CourseInfo Scraper",
+  "list": "Blockage",
+  "url": "https://academy.thryv.com/courses/build-a-play-webinar-registration",
+  "host": "academy.thryv.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "UFCSTORE Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.ufcstore.eu/en/?query=shorts&_ref=p-PDP:m-TYPEAHEAD:i-r-0c-0:po-0&tarol=tag%3Ad-16137%3B",
+  "host": "ufcstore.eu",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "uline Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.uline.com/Cls_30/Gloves?keywords=glove&SearchKeyword=gloves",
+  "host": "uline.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "us.ccmhockey_product_detail_ec",
+  "list": "Blockage",
+  "url": "https://us.ccmhockey.com/Accessories/ACCSTKFTWB-NA.html",
+  "host": "us.ccmhockey.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Walmart Customer Images Scraper",
+  "list": "Blockage",
+  "url": "https://www.walmart.com/ip/H2OGO-Jump-Joy-Kids-Inflatable-Mega-Bounce-House/11052773114?athAsset=eyJhdGhjcGlkIjoiMTEwNTI3NzMxMTQiLCJhdGhzdGlkIjoiQ1MwMjAiLCJhdGhhbmNpZCI6Ikl0ZW1DYXJvdXNlbCIsImF0aHJrIjowLjB9&athena=true&athbdg=L1800",
+  "host": "walmart.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Webtoonempire Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://webtoonempire-bl.com/?s=love&post_type=wp-manga&op=&author=&artist=&release=&adult=",
+  "host": "webtoonempire-bl.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Willahben CarEngine Scraper",
+  "list": "Blockage",
+  "url": "https://www.willhaben.at/iad/gebrauchtwagen/auto/gebrauchtwagenboerse?CAR_MODEL/MAKE=1005&sfId=226054b6-7be7-4fa5-90b5-cefce5a2cfcf&rows=30&isNavigation=true&page=1&YEAR_MODEL_FROM=2025&MILEAGE_TO=50000",
+  "host": "willhaben.at",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "World.openfoodfacts Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://world.openfoodfacts.org/cgi/search.pl?search_terms=perly&search_simple=1&action=process",
+  "host": "world.openfoodfacts.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "yoox_product_detail_ec",
+  "list": "Blockage",
+  "url": "http://yoox.com/us/15285613XD/item",
+  "host": "yoox.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "youtube profile info",
+  "list": "Blockage",
+  "url": "http://www.youtube.com/@MrBeast",
+  "host": "youtube.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Zillow Real State Agents Scraper[parsing]",
+  "list": "Blockage",
+  "url": "https://www.zillow.com/profile/Monument%20Realty%20Star#reviews",
+  "host": "zillow.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "reddit_user-post_detail_sm",
+  "list": "Blockage",
+  "url": "https://www.reddit.com/user/tatasz/",
+  "host": "reddit.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "tiktok[public profile]",
+  "list": "Blockage",
+  "url": "https://www.tiktok.com/@nasa",
+  "host": "tiktok.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "agoda_hotel_urls_tr",
+  "list": "Blockage",
+  "url": "https://www.agoda.com/search?guid=61cc9dce-e118-4788-b73e-44194157d5b0&lastSearchedCity=16964&asq=pf9xRn6pOoSSbgWeJBmzHpufa9Vwpz6XltTHq4n%2B9gNkuejfoHh9TJwc6GxspLuRKHzJB%2B26vmjjHaubpTV9kh2B5V%2BKBIzkLdGQPh86aoSqwx3g%2BJQxqVjZCyTByfLmMa5VyeMLv1%2BxTcVqpD4iYtX%2BLTLQpFDnBugEEhZpLmIPq5QPt07IP6m%2BXBQf9MNW0sr1ok0e2rtFrE7ByDF9%2BUA9ZvKqYuIH382Z5Xz4lVY%3D&city=14524&tick=639228405111&locale=en-us&ckuid=d4392717-d7c7-42a5-827b-0b6716a9efa9&prid=0&gclid=CjwKCAjwy5rUBhB5EiwAIoAtCrlFwQNBfj2ANZVIgOXxDdx39xrgNjYks7CUSVBxa72JOT6lG2UABhoCWZAQAvD_BwE&currency=USD&correlationId=c4b46fad-b815-4b1a-afe1-5312dd9d2976&analyticsSessionId=8515852772072431867&pageTypeId=1&realLanguageId=1&languageId=1&origin=NP&stateCode=P4&cid=1922893&tag=e8270226-244d-4884-85d9-8fe4141dae0b&userId=d4392717-d7c7-42a5-827b-0b6716a9efa9&whitelabelid=1&loginLvl=0&storefrontId=3&currencyId=7&currencyCode=USD&htmlLanguage=en-us&cultureInfoName=en-us&machineName=my-pc-9h-cronos-spa-acm-web-798c8cc966-gglgw&trafficGroupId=5&trafficSubGroupId=122&aid=82361&useFullPageLogin=true&cttp=4&isRealUser=true&mode=production&browserFamily=Chrome&cdnDomain=agoda.net&checkIn=2026-09-10&checkOut=2026-09-13&rooms=1&adults=2&children=0&priceCur=USD&los=3&textToSearch=Kuala+Lumpur&productType=-1&travellerType=1&familyMode=off&ds=VgQoqwFqzEIz2r0B",
+  "host": "agoda.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "aiupstart AI Scraper",
+  "list": "Blockage",
+  "url": "https://aiupstart.com",
+  "host": "aiupstart.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "app AI Scraper",
+  "list": "Blockage",
+  "url": "https://app.cofilm.ai/login",
+  "host": "app.cofilm.ai",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Canadiantire Product Url Parser Spider",
+  "list": "Blockage",
+  "url": "https://www.canadiantire.ca/en/pdp/cosco-scenera-next-convertible-car-seat-boulder-0468824p.html",
+  "host": "canadiantire.ca",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "conair_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.conair.com/search?q=mirrors&lang=en_US&search-button=",
+  "host": "conair.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Developer.nvidia Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://developer.nvidia.com/search?q=tokens&page=1",
+  "host": "developer.nvidia.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "douyin",
+  "list": "Blockage",
+  "url": "https://www.douyin.com/?recommend=1",
+  "host": "douyin.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "G2 Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.g2.com/search?utf8=%E2%9C%93&button=&query=Hubspot",
+  "host": "g2.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "goofish_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.goofish.com/",
+  "host": "goofish.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Klingai ProductInfo Scraper",
+  "list": "Blockage",
+  "url": "https://app.klingai.com/global/dev/document-api/quickStart/productIntroduction/effectsCenter",
+  "host": "app.klingai.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "pinterest_pin-comment_detail_sm",
+  "list": "Blockage",
+  "url": "https://www.pinterest.com/nasa/learn-with-nasa/",
+  "host": "pinterest.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "spotify_search Scraper",
+  "list": "Blockage",
+  "url": "https://open.spotify.com/search/blackpink",
+  "host": "open.spotify.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "swyft_hotel_search Scraper",
+  "list": "Blockage",
+  "url": "https://swyftbooking.com/hotels/search?query=1775979174055",
+  "host": "swyftbooking.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Temu Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.temu.com/search_result.html?search_key=fidgets&search_method=recent&refer_page_el_sn=200254&srch_enter_source=top_search_entrance_10005&refer_page_name=home&refer_page_id=10005_1780303189067_yq8coywslh&refer_page_sn=10005&_x_sessn_id=f53olmw1cs",
+  "host": "temu.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "trends SEO tools Scraper",
+  "list": "Blockage",
+  "url": "https://trends.google.com/explore?q=nepal&date=now%207-d&geo=NP",
+  "host": "trends.google.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "wearcommando_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.wearcommando.com/pages/search-results?q=tops",
+  "host": "wearcommando.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "crexi_property_urls_re",
+  "list": "Blockage",
+  "url": "http://crexi.com/properties?placeIds%5B%5D=ChIJPwN3UzY0joARpox0rAFTZ-8",
+  "host": "crexi.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Jobplus Job Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://jobsplus.gov.mt/vacancy?searchText=Labourer",
+  "host": "jobsplus.gov.mt",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "a4pcorg_compounding_pharmacy_urls_hp",
+  "list": "Blockage",
+  "url": "https://a4pc.org/find-a-compounder",
+  "host": "a4pc.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Guatecompras Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.guatecompras.gt/concursos/consultaConAvanz.aspx",
+  "host": "guatecompras.gt",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "knyr-mkik-hu_detail_gov",
+  "list": "Blockage",
+  "url": "https://knyr.mkik.hu/kivreg/nyilvantarto/kereses",
+  "host": "knyr.mkik.hu",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "amazon_book-review_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.amazon.com/dp/0143127748",
+  "host": "amazon.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "chi_product_review_detail_ec",
+  "list": "Blockage",
+  "url": "https://chi.com/s/CHIFaroukUS/categories/hair-care/shampoo-conditioner/shampoo/infra-moisture-therapy-shampoo---12-ounces/CHI0012.html",
+  "host": "chi.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "belkin_product_review-test",
+  "list": "Blockage",
+  "url": "https://www.belkin.com/p/3-in-1-magnetic-charging-dock-with-qi2-25w/WIZ040ttCH.html",
+  "host": "belkin.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "dream-product-review",
+  "list": "Blockage",
+  "url": "https://dreamline.com/product/dreamline-aqua-fold-29-1-2-inch-w-x-72-inch-h-frameless-bi-fold-shower-door/shdr-3630720/shdr-3630720-01",
+  "host": "dreamline.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Siafleather Reviews Scraper",
+  "list": "Blockage",
+  "url": "https://saifleather.com/products/mens-vertical-leather-wallet?pr_prod_strat=e5_desc&pr_rec_id=a070ac506&pr_rec_pid=8562865111353&pr_ref_pid=8984711037241&pr_seq=uniform",
+  "host": "saifleather.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Emiratesdraw Winners Scraper",
+  "list": "Blockage",
+  "url": "https://emiratesdraw.com/en/games/EASY6/results/winners?vpage=1",
+  "host": "emiratesdraw.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Dxbinteract Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://dxbinteract.com/dubai-house-prices/valuation/17830334",
+  "host": "dxbinteract.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Builtwith FrameworkInfo Scraper",
+  "list": "Blockage",
+  "url": "https://trends.builtwith.com/framework/E-Commerce",
+  "host": "trends.builtwith.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Google.de Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.google.de/search?q=laptop&sca_esv=78ed2d1ec9f8904c&udm=28&shopmd=1&ei=PFwAatLJCcfsptQPqdTK-A0&biw=1280&bih=665&ved=0ahUKEwjS15P7v66UAxVHtokEHSmqEt8Q4dUDCCE&uact=5&oq=laptop&gs_lp=Ehlnd3Mtd2l6LW1vZGVsZXNzLXNob3BwaW5nIgZsYXB0b3AyChAAGEcY1gQYsAMyChAAGEcY1gQYsAMyChAAGEcY1gQYsAMyChAAGEcY1gQYsAMyChAAGEcY1gQYsAMyChAAGEcY1gQYsAMyChAAGEcY1gQYsAMyChAAGEcY1gQYsANI7ANQAFgAcAF4AZABAJgBAKABAKoBALgBA8gBAJgCAaACCpgDAIgGAZAGCJIHATGgBwCyBwC4BwDCBwM5LTHIB79SgAgB&sclient=gws-wiz-modeless-shopping",
+  "host": "google.de",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Resimpli Reviews Scraper",
+  "list": "Blockage",
+  "url": "https://www.google.com/search?q=resimpli&num=10&sca_esv=8163c2af6eb88bc3&sxsrf=ADLYWILt8Gu_kZzXfNBrjkTnTVUdbIMYuw:1736520966588&ei=BjWBZ4TPI86XnesPg7HzmAk&oq=res&gs_lp=Egxnd3Mtd2l6LXNlcnAiA3JlcyoCCAEyChAjGIAEGCcYigUyChAjGIAEGCcYigUyBBAjGCcyCxAAGIAEGJECGIoFMgsQABiABBiSAxiKBTILEAAYgAQYkgMYigUyDRAAGIAEGLEDGEMYigUyDRAAGIAEGEMYyQMYigUyChAAGIAEGEMYigUyCBAAGIAEGLEDSJsUUOMFWO0HcAN4AZABAJgBzQGgAdQEqgEFMC4yLjG4AQHIAQD4AQGYAgagApgFwgIKEAAYsAMY1gQYR8ICCxAuGIAEGLEDGIMBwgILEAAYgAQYsQMYgwHCAg4QABiABBixAxiDARiKBZgDAIgGAZAGCJIHBTMuMC4zoAe3Hg&sclient=gws-wiz-serp",
+  "host": "google.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Bidspotter Details Spider",
+  "list": "Blockage",
+  "url": "https://www.bidspotter.com/en-us/auction-catalogues/capitalfood/catalogue-id-capitalfood10017/lot-f67c8429-d9d5-49aa-8f19-b458009e0803",
+  "host": "bidspotter.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Spitogatos Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.spitogatos.gr/pwliseis-katoikies/dafni",
+  "host": "spitogatos.gr",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "lazada-product-review-scraper-pro",
+  "list": "Blockage",
+  "url": "https://www.lazada.vn/products/pdp-i888770688-s2560802526.html",
+  "host": "lazada.vn",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "ozon_product_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.ozon.ru/product/ryukzak-zhenskiy-naturalnaya-kozha-1765094704/?at=1gGl1QjlP84bj7bCNx2zBO8ltRIpORAo&sh=56WyuGLAkA",
+  "host": "ozon.ru",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "au-shein_product_review_detail_ec",
+  "list": "Blockage",
+  "url": "https://au.shein.com/1pc-550ml-Wavy-Christmas-Glass-Coffee-Cup-With-Lid-And-Straw-Heat-Resistant-Glass-Mug-Christmas-Gift-Iced-Coffee-Milk-Tea-Multipurpose-Glass-Cup-Christmas-Decor-Holiday-Drinkware-Christmas-Mug-Glass-Cup-p-210093488.html?mallCode=1&detailBusinessFrom=0-2&imgRatio=3-4&detailBusinessFrom=0-2",
+  "host": "au.shein.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Bjs Product Parser Spider",
+  "list": "Blockage",
+  "url": "https://www.bjs.com/product/little-debbie-christmas-tree-cakes-6-ct/3000000000002657750/",
+  "host": "bjs.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Rh ProductInfo Scraper",
+  "list": "Blockage",
+  "url": "https://rh.com/us/en/catalog/category/products.jsp/cat18660078/category:cat18660078?fromCG=true&sale=true",
+  "host": "rh.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Immobilienscout24 Caterories Property Scraper",
+  "list": "Blockage",
+  "url": "https://www.immobilienscout24.de/",
+  "host": "immobilienscout24.de",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Apodiscounter Reviews Scraper",
+  "list": "Blockage",
+  "url": "https://www.apodiscounter.de/nurexan-ad-usvettabletten-500stk-pzn-17259541?objectID=17259541&queryID=014bdb7c8cd591d1b38f21ad40ce18ea",
+  "host": "apodiscounter.de",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "comfortiva_product_review_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.comfortiva.com/en/neacy-20471.html?dwvar_20471_color=Pietra%20Grey",
+  "host": "comfortiva.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "doordash Food Delivery Scraper",
+  "list": "Blockage",
+  "url": "https://www.doordash.com/convenience/store/22996704/?pickup=false&product_id=19659222536",
+  "host": "doordash.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "elitemeat_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.elite-meat.co.uk/?s=lamb&post_type=product",
+  "host": "elite-meat.co.uk",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Goconqr LearnerInfo Scraper",
+  "list": "Blockage",
+  "url": "https://www.goconqr.com/en-US/profiles/204916",
+  "host": "goconqr.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "himalayas_jobs_detail_jb",
+  "list": "Blockage",
+  "url": "https://himalayas.app/companies/helix-workforce/jobs/project-manager-consulting-implementation",
+  "host": "himalayas.app",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Legislation Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://legiscan.com/AL/legislation",
+  "host": "legiscan.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "namepros Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.namepros.com/search/1285049/?q=.ai&t=post&c%5Bcontent%5D=thread&c%5Btitle_only%5D=1&o=relevance",
+  "host": "namepros.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "sunbiz Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?inquiryType=ZipCode&searchTerm=12345",
+  "host": "search.sunbiz.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "toasttab Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.toasttab.com/local/search?filters=eyJjdWlzaW5lIjoiYW1lcmljYW4iLCJ1c2VyU3RyZWV0IjoiIiwidXNlck5laWdoYm9yaG9vZCI6IiIsInVzZXJDaXR5IjoiTmV3IFlvcmsiLCJ1c2VyU3RhdGUiOiJOWSIsInVzZXJMYXQiOjQwLjcxMjc3NTMsInVzZXJMb25nIjotNzQuMDA1OTcyOH0%3D",
+  "host": "toasttab.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "unbiased Adviser Profile Scraper",
+  "list": "Blockage",
+  "url": "https://www.unbiased.co.uk/profile/financial-adviser/paul-nathan-sandringham-financial-partners-724497?hash=36731515&selectedPrimaryArea=Pensions+%26+retirement",
+  "host": "unbiased.co.uk",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Visitarizona ArticleInfo Scraper",
+  "list": "Blockage",
+  "url": "https://www.visitarizona.com/like-a-local/another-side-of-arizona-art-history-and-culture",
+  "host": "visitarizona.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Atlashomewares Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.atlashomewares.com/catalogsearch/result/?q=pulls",
+  "host": "atlashomewares.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Etsy B2B ShopOwner Email Scraper",
+  "list": "Blockage",
+  "url": "https://www.etsy.com/shop/PBJewelryGift?ref=shop_profile&listing_id=4306368113",
+  "host": "etsy.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "tripadvisor_place_detail_tr",
+  "list": "Blockage",
+  "url": "https://www.tripadvisor.com/Hotel_Review-g293916-d304494-Reviews-Sheraton_Grande_Sukhumvit_a_Luxury_Collection_Hotel_Bangkok-Bangkok.html",
+  "host": "tripadvisor.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Yelp Search Results Scraper",
+  "list": "Blockage",
+  "url": "https://www.yelp.com/search?find_desc=Pizza&find_loc=San+Francisco%2C+CA",
+  "host": "yelp.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "gov_planet_auction_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.govplanet.com/for-sale/Construction-and-Machinery-Trailers-2006-PowerSystems-International-DRASH-Shelter-Transport-Trailer-North-Carolina/15008115?h=5000%2Cc",
+  "host": "govplanet.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "kununu_review_detail",
+  "list": "Blockage",
+  "url": "https://www.kununu.com/de/malteser-deutschland-ggmbh/kommentare",
+  "host": "kununu.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "thumbtack Reviews Scraper",
+  "list": "Blockage",
+  "url": "https://www.thumbtack.com/",
+  "host": "thumbtack.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "divatress product info",
+  "list": "Blockage",
+  "url": "https://www.divatress.com/",
+  "host": "divatress.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Opr.fscmauritius Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://opr.fscmauritius.org/ords/opr/r/fsc-opr/fsc-online-public-register-opr",
+  "host": "opr.fscmauritius.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "safeway(product info)",
+  "list": "Blockage",
+  "url": "https://www.safeway.com/shop/product-details.970367430.html",
+  "host": "safeway.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "realstate.com.au[agent reviews]",
+  "list": "Blockage",
+  "url": "https://www.realestate.com.au/agent/nina-sokolov-1468170?cid=agent-profile-page",
+  "host": "realestate.com.au",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "realtor_property_detail_re",
+  "list": "Blockage",
+  "url": "https://www.realtor.com/",
+  "host": "realtor.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "totalwine_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.totalwine.com/search/all?text=beer",
+  "host": "totalwine.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "San Carlos Event scraper",
+  "list": "Blockage",
+  "url": "https://cityofsancarlos.org/city_hall/departments_and_divisions/parks_and_recreation/community_events.php",
+  "host": "cityofsancarlos.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "prom_product-review_detail_ec",
+  "list": "Blockage",
+  "url": "https://prom.ua/ua/product-opinions/list/1819781969",
+  "host": "prom.ua",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Acorn EpisodeInfo Scraper",
+  "list": "Blockage",
+  "url": "https://acorn.tv/theisland/series1/episode-2/",
+  "host": "acorn.tv",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "ads SEO tools Scraper",
+  "list": "Blockage",
+  "url": "https://ads.google.com/home/tools/keyword-planner/",
+  "host": "ads.google.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "amazon_product_review_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.amazon.in/portal/customer-reviews/B0C9ZJVVYY",
+  "host": "amazon.in",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "autotask Automation Scraper",
+  "list": "Blockage",
+  "url": "https://autotask.net",
+  "host": "autotask.net",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "business Social media Scraper",
+  "list": "Blockage",
+  "url": "https://business.facebook.com",
+  "host": "business.facebook.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Instagram User Post scraper",
+  "list": "Blockage",
+  "url": "https://www.instagram.com/",
+  "host": "instagram.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "opendatacommunities",
+  "list": "Blockage",
+  "url": "https://epc.opendatacommunities.org/login",
+  "host": "epc.opendatacommunities.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "torontomls Scraper",
+  "list": "Blockage",
+  "url": "https://www.torontomls.net",
+  "host": "torontomls.net",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "twitter(x)_follower_detail_sm",
+  "list": "Blockage",
+  "url": "https://x.com/NASA/followers",
+  "host": "x.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "whatsapp_profile_detail_sm",
+  "list": "Blockage",
+  "url": "https://wa.me/61400000000",
+  "host": "wa.me",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Annsummers Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.annsummers.com/search?q=lingerie&search-button=&lang=en_GB",
+  "host": "annsummers.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Market-qx ArticleInfo Scraper",
+  "list": "Blockage",
+  "url": "https://blog.qxbroker.com/updates/risk-management-in-volatile-markets/",
+  "host": "blog.qxbroker.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Okx Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.okx.com/",
+  "host": "okx.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Polymarket Discover",
+  "list": "Blockage",
+  "url": "https://polymarket.com/",
+  "host": "polymarket.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Dxbinteract Property Scraper",
+  "list": "Blockage",
+  "url": "https://dxb.is/wx9p63e",
+  "host": "dxb.is",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "rowme urls scraper",
+  "list": "Blockage",
+  "url": "https://rowme.com",
+  "host": "rowme.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "cantai AI Scraper",
+  "list": "Blockage",
+  "url": "https://cantai.com",
+  "host": "cantai.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Alachuacler Parser Spider[crawling]",
+  "list": "Blockage",
+  "url": "https://www.alachuaclerk.org/",
+  "host": "alachuaclerk.org",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "catch_product_detail_ec",
+  "list": "Blockage",
+  "url": "https://www.catch.com.au/",
+  "host": "catch.com.au",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "int-balmain_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://int.balmain.com/en/search/show?q=bags&lang=null&sz=96",
+  "host": "int.balmain.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Saksfifthavenue Actor",
+  "list": "Blockage",
+  "url": "https://www.saksfifthavenue.com/product/valentino-garavani-medium-grainy-calfskin-rockstud-bag-0400021604543.html?dwvar_0400021604543_color=BLACK",
+  "host": "saksfifthavenue.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "target[Q&A]",
+  "list": "Blockage",
+  "url": "https://www.target.com/p/babyganics-sheer-blend-spf-50-mineral-sunscreen-3-fl-oz/-/A-89604798",
+  "host": "target.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Voiceflow Discovery Scraper",
+  "list": "Blockage",
+  "url": "https://www.voiceflow.com/templates?*_contain=agent",
+  "host": "voiceflow.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "poshmark_product_detail_ec",
+  "list": "Blockage",
+  "url": "https://poshmark.com/listing/Nike-Air-Jordan-1-Mid-Sneakers-6b03d98231f0f6c1c186f742",
+  "host": "poshmark.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "castelli-cycling_product_urls_ec",
+  "list": "Blockage",
+  "url": "https://www.castelli-cycling.com/AU/en/search/?text=jersey",
+  "host": "castelli-cycling.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "1101 error dalma.co",
+  "list": "Blockage",
+  "url": "https://dalma.co/",
+  "host": "dalma.co",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "acvauctions E-commerce scraper",
+  "list": "Blockage",
+  "url": "https://www.acvauctions.com/",
+  "host": "acvauctions.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Aliexpress Product Spider[crawling]",
+  "list": "Blockage",
+  "url": "https://www.aliexpress.com/",
+  "host": "aliexpress.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "discord user profile info",
+  "list": "Blockage",
+  "url": "https://discord.com/",
+  "host": "discord.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Duckduckgo Search[parsing]",
+  "list": "Blockage",
+  "url": "https://duckduckgo.com/",
+  "host": "duckduckgo.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "facebook comments",
+  "list": "Blockage",
+  "url": "https://www.facebook.com/",
+  "host": "facebook.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Indeed Job Scraper [POC]",
+  "list": "Blockage",
+  "url": "https://www.indeed.com/",
+  "host": "indeed.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Lazada Product Detail Scraper[crawling]",
+  "list": "Blockage",
+  "url": "https://www.lazada.com.my/",
+  "host": "lazada.com.my",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Linkedin hastag Scraper",
+  "list": "Blockage",
+  "url": "https://www.linkedin.com/",
+  "host": "linkedin.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "PostJobFree Resume Downloader",
+  "list": "Blockage",
+  "url": "https://www.postjobfree.com/",
+  "host": "postjobfree.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "techmahindra [jobs]",
+  "list": "Blockage",
+  "url": "https://careers.techmahindra.com/",
+  "host": "careers.techmahindra.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Upwork Job Scraper",
+  "list": "Blockage",
+  "url": "https://www.upwork.com/",
+  "host": "upwork.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Virginvoyages Parser Spider[401]",
+  "list": "Blockage",
+  "url": "https://www.virginvoyages.com/",
+  "host": "virginvoyages.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "bitget Scraper",
+  "list": "Blockage",
+  "url": "https://www.bitget.com",
+  "host": "bitget.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "chicos_category scraper",
+  "list": "Blockage",
+  "url": "https://chicos.com",
+  "host": "chicos.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "fabletics_category scraper",
+  "list": "Blockage",
+  "url": "https://fabletics.com",
+  "host": "fabletics.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "first_club_product_urls",
+  "list": "Blockage",
+  "url": "https://www.firstclub.site/",
+  "host": "firstclub.site",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "ingatlan sale discovery scraper",
+  "list": "Blockage",
+  "url": "https://ingatlan.com",
+  "host": "ingatlan.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "sweatybetty urls scraper",
+  "list": "Blockage",
+  "url": "https://sweatybetty.com",
+  "host": "sweatybetty.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "Themediterranean Blog profile Scraper",
+  "list": "Blockage",
+  "url": "http://the-mediterranean-diet.com",
+  "host": "the-mediterranean-diet.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "adobe Lead generation Scraper",
+  "list": "Blockage",
+  "url": "https://adobe.com",
+  "host": "adobe.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "africastalking Automation Scraper",
+  "list": "Blockage",
+  "url": "https://africastalking.com",
+  "host": "africastalking.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "agvsport E-commerce Scraper",
+  "list": "Blockage",
+  "url": "https://agvsport.com",
+  "host": "agvsport.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "alpaca Automation Scraper",
+  "list": "Blockage",
+  "url": "https://alpaca.markets",
+  "host": "alpaca.markets",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "amadeus Travel Scraper",
+  "list": "Blockage",
+  "url": "https://amadeus.com",
+  "host": "amadeus.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "argaam Other Scraper",
+  "list": "Blockage",
+  "url": "https://argaam.com",
+  "host": "argaam.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "builtwith Lead generation Scraper",
+  "list": "Blockage",
+  "url": "https://builtwith.com",
+  "host": "builtwith.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "carsales E-commerce Scraper",
+  "list": "Blockage",
+  "url": "https://carsales.com.au",
+  "host": "carsales.com.au",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "circle Community Platform Scraper",
+  "list": "Blockage",
+  "url": "https://circle.so",
+  "host": "circle.so",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "clcworldwide Travel Scraper",
+  "list": "Blockage",
+  "url": "https://clcworldwide.com",
+  "host": "clcworldwide.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "clinichq Automation Scraper",
+  "list": "Blockage",
+  "url": "https://clinichq.com",
+  "host": "clinichq.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "swisstopo Other Scraper",
+  "list": "Blockage",
+  "url": "https://swisstopo.admin.ch",
+  "host": "swisstopo.admin.ch",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "vimeo Video Hosting Scraper",
+  "list": "Blockage",
+  "url": "https://vimeo.com",
+  "host": "vimeo.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "blockage",
+  "ticket": "youraspire Lead generation Scraper",
+  "list": "Blockage",
+  "url": "https://youraspire.com",
+  "host": "youraspire.com",
+  "group": "blockage report"
+ },
+ {
+  "source": "trello",
+  "ticket": "ZODOC DOCTOR REVIEWS",
+  "list": "Blockage",
+  "url": "https://www.zocdoc.com/doctor/tasha-grissett-pa-466946?LocIdent=242780&reason_visit=114&insuranceCarrier=-1&insurancePlan=-1&dr_specialty=346&isNewPatient=true&spoAdDecisionId=862372011&ad_decision_token=69cdd497-f413-4fb0-ba9c-32943c0d5e13&searchType=specialty",
+  "host": "zocdoc.com",
+  "group": "Trello Blockage"
+ },
+ {
+  "source": "trello",
+  "ticket": "ingatlan sale discovery scraper",
+  "list": "Blockage",
+  "url": "https://ingatlan..com",
+  "host": "ingatlan..com",
+  "group": "Trello Blockage"
+ },
+ {
+  "source": "trello",
+  "ticket": "99property Spider",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.99.co/id",
+  "host": "99.co",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "Kaufland Products Search Spider",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.kaufland.de/product/367825763/",
+  "host": "kaufland.de",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "stepstone_job_urls_jb",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.stepstone.de/jobs/pflege",
+  "host": "stepstone.de",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "Docusign Discovery Scraper",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.docusign.com/search?query=Sales&search-submit=Submit",
+  "host": "docusign.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "fotmob_player_detail_sp",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.fotmob.com/players/303919/jordan-pickford",
+  "host": "fotmob.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "jobware_job_urls_jb",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.jobware.de/jobs--fuer-pflege",
+  "host": "jobware.de",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "vetsupply_product_urls_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.vetsupply.com.au/sitemap.xml",
+  "host": "vetsupply.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "countryroad_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.countryroad.com.au/",
+  "host": "countryroad.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "cargurus details scraper",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.cargurus.com/details/430720000",
+  "host": "cargurus.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "lululemon_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.lululemon.com.au/en-au/p/ease-the-day-hoodie/prod20009295.html?dwvar\\_prod20009295\\_color=038068",
+  "host": "lululemon.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "hamro_browser_integration_test",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+  "host": "books.toscrape.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "kookai_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.kookai.com.au/products/heavy-phoenix-core-jacket-dark-chocolate",
+  "host": "kookai.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "amartfurniture_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.amartfurniture.com.au/products/graham-3-seater-sofa-grey-sofa-chaise-soft-cover-109509-0046-001-01",
+  "host": "amartfurniture.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "adairs_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.adairs.com.au/adairs-kids/home-gifts/plush-toys/adairs-kids/keepsake-golden-lion-toy/",
+  "host": "adairs.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "zippo_product_urls_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.zippo.com.au/sitemap.xml",
+  "host": "zippo.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "occ_job_urls_jb",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.occ.com.mx/empleos/de-desarrollador/",
+  "host": "occ.com.mx",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "paginegialle_place_urls_lc",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.paginegialle.it/ricerca/ristoranti/roma",
+  "host": "paginegialle.it",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "imovirtual_property_urls_re",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.imovirtual.com/pt/resultados/comprar/apartamento/lisboa",
+  "host": "imovirtual.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "chewy_product_urls_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.chewy.com/s?query=dog+food",
+  "host": "chewy.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "telegram_post_urls_sm",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://t.me/s/telegram",
+  "host": "t.me",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "acquire_startup_detail_jb",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://app.acquire.com/public/oa2pfifwmk-b2c-speech-therapy-app-for-kids-5-000-customers-300k-arr-974-growth",
+  "host": "app.acquire.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "resy_restaurant_urls_tr",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://resy.com/cities/new-york-ny/search?date=2026-12-07&seats=2",
+  "host": "resy.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "Floward Discovery Scraper",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://floward.co.uk/search?q=bouquet&&page_source=Search&landing_source=search_home&source_value=bouquet",
+  "host": "floward.co.uk",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "Westwolfmedicinals Discovery Scraper",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://westwolfmedicinals.com/search?q=energy",
+  "host": "westwolfmedicinals.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "ifood_restaurant_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.ifood.com.br/delivery/sao-paulo-sp/burguer-express-vila-mariana/97408ea6-9ed1-4ee3-ab38-db0484364b0d",
+  "host": "ifood.com.br",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "Lowes Product Scraper",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.lowes.com/pd/EGO-POWER-56-volt-21-in-Self-propelled-Lawn-Mower-Cordless-Lawn-Mower-6-Ah-Battery-Charger-Included/5013742993",
+  "host": "lowes.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "pistonheads_vehicle_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.pistonheads.com/buy/listing/21454402",
+  "host": "pistonheads.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "workopolis_job_detail_jb",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.workopolis.com/jobsearch/viewjob/qIybIvK5mgioGos1Xsx1lRW8suAfz0DtYXYY9Re_QElUm825h9PlEP4mMJ1KFlW4",
+  "host": "workopolis.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "Data.gouv Discovery Scraper",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.data.gouv.fr/datasets/search?q=education",
+  "host": "data.gouv.fr",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "alibaba_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.alibaba.com/product-detail/Yoga-Set-3-Piece-Crop-Top_1601946790751.html",
+  "host": "alibaba.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "jobscz_job_urls_jb",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.jobs.cz/prace/praha/",
+  "host": "jobs.cz",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "carnival_cruise_urls_tr",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.carnival.com/cruise-search?dest=C",
+  "host": "carnival.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "thewarehouse_parser",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.thewarehouse.co.nz/p/living-co-pillow-cotton-cover-2-pack-firm-white-2-pack/R3000287.html",
+  "host": "thewarehouse.co.nz",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "bcf_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.bcf.com.au/p/macpac-merino-hiking-socks/M70670101.html?dwvar\\_M70670101\\_color=Royal",
+  "host": "bcf.com.au",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "blingkinglondon_product_urls_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://blingkinglondon.com/search?q=rings&type=product&options%5Bprefix%5D=last",
+  "host": "blingkinglondon.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "futurelean_courseinfo",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.futurelearn.com/courses/medical-peace-work-global-health",
+  "host": "futurelearn.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "paulsmith_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.paulsmith.com/green-nubuck-lee-trainers",
+  "host": "paulsmith.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "marcanthony_product_review_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://marcanthony.com/collections/shampoos/products/hair-scalp-detox-purify-refresh-shampoo",
+  "host": "marcanthony.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "marni_product_urls_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.marni.com/en-us/search?q=shoes&lang=en_US",
+  "host": "marni.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "demarini_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.demarini.com/en-us/product/omega-3-bbcor-2026-wbd2586",
+  "host": "demarini.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "kohls_product_detail_ec",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.kohls.com/product/prd-7600557/comfortview-womens-the-dawn-pump.jsp?color=Black",
+  "host": "kohls.com",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "trello",
+  "ticket": "skyscanner_flight_urls_tr",
+  "list": "\ud83d\udd27 In Maintenance",
+  "url": "https://www.skyscanner.net/transport/flights/pkra/dxba/260920/260927/?adultsv2=1&cabinclass=economy&childrenv2=&ref=home&rtn=1&preferdirects=false&outboundaltsenabled=false&inboundaltsenabled=false",
+  "host": "skyscanner.net",
+  "group": "In Maintenance"
+ },
+ {
+  "source": "spider",
+  "ticket": "forexfactory_profile_parser_spider",
+  "list": "",
+  "url": "https://www.forexfactory.com/bloodwish",
+  "host": "forexfactory.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "addonetworks_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.addonnetworks.com/products/transceivers/industry-standard/osfp224/1600gbase/osfp224-1600gb-2xdr4-ao",
+  "host": "addonnetworks.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "adorebeauty_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.adorebeauty.com.au",
+  "host": "adorebeauty.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "aftershockpc_product_urls_ec_spider",
+  "list": "",
+  "url": "https://aftershockpc.com.au/sitemap.xml",
+  "host": "aftershockpc.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "agcequipment_product_detail_ec_spider",
+  "list": "",
+  "url": "https://api.reviews.io/product/rating-batch",
+  "host": "api.reviews.io",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "agcequipment_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.agcequipment.com.au/sitemap_index.xml.gz",
+  "host": "agcequipment.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "allabolag_job_urls_jb_spider",
+  "list": "",
+  "url": "https://www.allabolag.se/bransch-s%C3%B6k?q=accounting",
+  "host": "allabolag.se",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "allhomes_property_urls_re_spider",
+  "list": "",
+  "url": "https://www.allhomes.com.au/",
+  "host": "allhomes.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "altrarunning_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.altrarunning.com/en-us/products/womens-torin-9-al0a85uh?variant=50902397092007",
+  "host": "altrarunning.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "amazon_au_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.amazon.com.au/dp/B07WQTHL3J",
+  "host": "amazon.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "apify_actor_urls_mp_spider",
+  "list": "",
+  "url": "https://ow0o5i3qo7-1.algolianet.com/1/indexes/prod_PUBLIC_STORE/query",
+  "host": "ow0o5i3qo7-1.algolianet.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "aureninstitute_blogs_detail_opp_spider",
+  "list": "",
+  "url": "https://www.aureninstitute.com/blog/renters-rights-act-2025-one-month-in",
+  "host": "aureninstitute.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "autoportal_carinfo_spider",
+  "list": "",
+  "url": "https://autoportaal.ee/et/kasutatud-autod/96307",
+  "host": "autoportaal.ee",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "babybunting_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.babybunting.com.au",
+  "host": "babybunting.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "bayut_property_detail_re_spider",
+  "list": "",
+  "url": "https://www.bayut.com/",
+  "host": "bayut.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "bcf_product_detail_ec_spider",
+  "list": "",
+  "url": "https://api.bazaarvoice.com/data/reviews.json",
+  "host": "api.bazaarvoice.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "beautyamora_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.beautyamora.com.au/media/sitemap/bwamaua-en/sitemap.xml",
+  "host": "beautyamora.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "bedbathntable_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.bedbathntable.com.au/ikura-smoke-blue-010101",
+  "host": "bedbathntable.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "bigagnes_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.bigagnes.com",
+  "host": "bigagnes.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "bikkembergs_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.bikkembergs.com/id-en/men%E2%80%99s-joggers/261BMF14847010.html",
+  "host": "bikkembergs.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "blackwoods_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.blackwoods.com.au/workplace-safety/lockout-tagout/safety-lockout-hasps/lock-safe-lockout-stainless-steel-raw-satin-finish-6-holes-8mm-diameter-5-3mm-extra-long-shackle-ls10008/p/01146110",
+  "host": "blackwoods.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "blinkit_product_detail_ec_spider",
+  "list": "",
+  "url": "https://blinkit.com/prn/nutrich-fresh-chicken-curry-cut/prid/748210",
+  "host": "blinkit.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "booktopia_product_reviews_detail_ec_spider",
+  "list": "",
+  "url": "https://stamped.io/api/widget",
+  "host": "stamped.io",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "boundarysupply_urls_spider",
+  "list": "",
+  "url": "https://www.boundarysupply.com/products/errant-pro-x-pac",
+  "host": "boundarysupply.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "canada_profileinfo_parser_spider",
+  "list": "",
+  "url": "https://www.canada.ca/en/services/health/food-nutrition.html",
+  "host": "canada.ca",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "capelstore_fr_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.capelstore.fr/",
+  "host": "capelstore.fr",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "capterra_reviews_spider",
+  "list": "",
+  "url": "https://www.capterra.com",
+  "host": "capterra.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "careerjet_company_detail_jb_spider",
+  "list": "",
+  "url": "https://www.careerjet.com/jobs",
+  "host": "careerjet.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "casio_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.casio.com/us/basic-calculators/product.HR-170RC/",
+  "host": "casio.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "catrustpilot_reviews_spider",
+  "list": "",
+  "url": "https://uk.trustpilot.com/review/www.trailfinders.com",
+  "host": "uk.trustpilot.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "cature_product_detail_ec_spider",
+  "list": "",
+  "url": "https://cature.au/wp-json/wc/store/v1/products",
+  "host": "cature.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "cerave_product_reviews_detail_ec_spider",
+  "list": "",
+  "url": "https://apps.bazaarvoice.com/bfd/v1/clients/cerave-au",
+  "host": "apps.bazaarvoice.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "checkatrade_tradesperson_detail_jb_spider",
+  "list": "",
+  "url": "https://www.checkatrade.com/trades/belleroseplumbing",
+  "host": "checkatrade.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "cnw_product_detail_ec_spider",
+  "list": "",
+  "url": "https://shop.cnw.com.au/p/CLIWSC227=2RGH13",
+  "host": "shop.cnw.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "coingecko_coin_detail_fi_spider",
+  "list": "",
+  "url": "https://api.coingecko.com/api/v3",
+  "host": "api.coingecko.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "coingecko_coin_urls_fi_spider",
+  "list": "",
+  "url": "https://www.coingecko.com/sitemaps/coins-en.xml",
+  "host": "coingecko.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "costway_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.costway.com/api/product/",
+  "host": "costway.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "craigslist_community_detail_mp_spider",
+  "list": "",
+  "url": "https://springfieldil.craigslist.org/pet/d/springfield-year-old-husky-rehoming-fee/7949606589.html",
+  "host": "springfieldil.craigslist.org",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "cultbeauty_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.cultbeauty.com/p/the-ordinary-niacinamide-10-zinc-1-serum-30ml/13187076/",
+  "host": "cultbeauty.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "danmurphys_product_detail_ec_spider",
+  "list": "",
+  "url": "https://api.danmurphys.com.au/apis/ui/Product/",
+  "host": "api.danmurphys.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "danmurphys_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.danmurphys.com.au/sitemap/sitemap-index.xml",
+  "host": "danmurphys.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "decathlon_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.decathlon.com.au/p/500-bike-bottle-cage-black-van-rysel-8826618.html",
+  "host": "decathlon.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "decatur_service_detail_mp_spider",
+  "list": "",
+  "url": "https://www.craigslist.org/view/d/lake-saint-louis-journeyman-plumber/rkF2UydWxE135CUoxGiqff",
+  "host": "craigslist.org",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "demeter_product_review_detail_ec_spider",
+  "list": "",
+  "url": "https://demeterfragrance.com",
+  "host": "demeterfragrance.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "developerearthengine_datainfo_spider",
+  "list": "",
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/BLM_AIM_v1_TerrADat_TerrestrialAIM",
+  "host": "developers.google.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "diadora_product_review_details_ec_spider",
+  "list": "",
+  "url": "https://www.diadora.com/fetchFeedatyReviews",
+  "host": "diadora.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "dicefm_event_detail_tr_spider",
+  "list": "",
+  "url": "https://dice.fm",
+  "host": "dice.fm",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "dickies_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.dickies.com/",
+  "host": "dickies.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "dymocks_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.dymocks.com.au/atomic-habits-by-james-clear-9781847941831",
+  "host": "dymocks.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "earlysettler_product_detail_ec_spider",
+  "list": "",
+  "url": "https://earlysettler.com.au/products/arlo-wooden-side-table-43x43x53-5cm",
+  "host": "earlysettler.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ebayau_listing_detail_ec_spider",
+  "list": "",
+  "url": "https://www.ebay.com.au/itm/327037100919",
+  "host": "ebay.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ebayuk_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.ebay.co.uk/itm/257877458249",
+  "host": "ebay.co.uk",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ebgames_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.ebgames.com.au/product/nintendo-switch-2/354378-the-legend-of-zelda-ocarina-of-time",
+  "host": "ebgames.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ecosa_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.ecosa.com.au/ecosa-mattress",
+  "host": "ecosa.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "elkay_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.elkay.com",
+  "host": "elkay.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "espn_game_detail_sp_spider",
+  "list": "",
+  "url": "https://www.espn.com/nba/game/_/gameId/401909452/celtics-pistons",
+  "host": "espn.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "evercommerce_historicalprice_parser_spider",
+  "list": "",
+  "url": "https://investors.evercommerce.com/stock-information/historic-price-lookup",
+  "host": "investors.evercommerce.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "exclusivebrands_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.exclusivebrands.com.au",
+  "host": "exclusivebrands.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "fantasticfurniture_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.fantasticfurniture.com.au",
+  "host": "fantasticfurniture.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "fema_discovery_parser_spider",
+  "list": "",
+  "url": "https://search.usa.gov/search?",
+  "host": "search.usa.gov",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "finviz_stock_detail_fi_spider",
+  "list": "",
+  "url": "https://finviz.com/stock?t=AAPL&p=d",
+  "host": "finviz.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "flashscore_player_detail_sp_spider",
+  "list": "",
+  "url": "https://www.flashscore.com/player/ronaldo-cristiano/WGOY4FSt/",
+  "host": "flashscore.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "flipkartminutes_product-listing_detail_ec_spider",
+  "list": "",
+  "url": "https://www.flipkart.com",
+  "host": "flipkart.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "fresha_venue_detail_ec_spider",
+  "list": "",
+  "url": "https://www.fresha.com/a/marhaba-beauty-aesthetics-london-5-kensington-high-street-greater-i4qe5uo4",
+  "host": "fresha.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "futbin_category_details_ec_spider",
+  "list": "",
+  "url": "https://www.futbin.com",
+  "host": "futbin.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "g2_product_info_ec_spider",
+  "list": "",
+  "url": "https://www\\.g2\\.com/discussions/([^/",
+  "host": "www\\.g2\\.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "goodfirms_company-review_detail_rp_spider",
+  "list": "",
+  "url": "https://www.goodfirms.co/company/konstant-infosolutions",
+  "host": "goodfirms.co",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "gumtree_seller_detail_ec_spider",
+  "list": "",
+  "url": "https://www.gumtree.com/p/other-womens-coats-jackets/fashion-nova-night-coat-rrp59-/1511310448",
+  "host": "gumtree.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "habitaclia_property_detail_re_spider",
+  "list": "",
+  "url": "https://www.habitaclia.com/comprar/planta-intermedia/carrer-de-casp/eixample/barcelona-capital/3f773f54-c1e0-434d-b18c-90db74f84c58/d",
+  "host": "habitaclia.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "harveynorman_product_sitemaps_ec_spider",
+  "list": "",
+  "url": "https://www.harveynorman.com.au/media/sitemap.xml",
+  "host": "harveynorman.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "hellowork_job_detail_jb_spider",
+  "list": "",
+  "url": "https://www.hellowork.com/fr-fr/emplois/86489048.html",
+  "host": "hellowork.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "hertz_car_sales_urls_tr_spider",
+  "list": "",
+  "url": "https://www.hertzcarsales.com/api/widget/ws-inv-data/getInventoryAndFacets",
+  "host": "hertzcarsales.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "honeypotcat_product_detail_ec_spider",
+  "list": "",
+  "url": "https://honeypotcat.com.au/products/honeypotcat-arctic-snug-double-sisal-barrel-75cm",
+  "host": "honeypotcat.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "horseracingnation_horse_detail_sp_spider",
+  "list": "",
+  "url": "https://www.horseracingnation.com/horse/Nitrogen_1",
+  "host": "horseracingnation.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "horseracingnation_race_detail_sp_spider",
+  "list": "",
+  "url": "https://entries.horseracingnation.com/entries-results/belmont-park/2026-12-05",
+  "host": "entries.horseracingnation.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "hostelworld_hostel_detail_tr_spider",
+  "list": "",
+  "url": "https://www.hostelworld.com/hostels/p/93925/white-house-of-tanzania/",
+  "host": "hostelworld.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "immoweb_property_detail_re_spider",
+  "list": "",
+  "url": "https://www.immoweb.be/en/classified/apartment-block/for-sale/huy/4500/22042836",
+  "host": "immoweb.be",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "inc_article_urls_opp_spider",
+  "list": "",
+  "url": "https://api.queryly.com/v4/search.aspx",
+  "host": "api.queryly.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "instahyre_job_detail_jb_spider",
+  "list": "",
+  "url": "https://www.instahyre.com/job-424232-senior-data-scientist-at-kaleidofin-bangalore-chennai/",
+  "host": "instahyre.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "instamart_product-listing_detail_ec_spider",
+  "list": "",
+  "url": "https://instamart.in",
+  "host": "instamart.in",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "instamart_product_detail_ec_spider",
+  "list": "",
+  "url": "https://instamart-media-assets.swiggy.com/swiggy/image/upload/",
+  "host": "instamart-media-assets.swiggy.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "interiorsecrets_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.interiorsecrets.com.au/products/set-of-2-elena-dining-chair-natural-rattan",
+  "host": "interiorsecrets.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "jampaper_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.jampaper.com/red-colored-staples-box-of-5000-item-335re",
+  "host": "jampaper.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "jbhifi_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.jbhifi.com.au/products/hp-laptop-15-fc0816au-15-6-full-hd-laptop-ryzen-7512gb",
+  "host": "jbhifi.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "job_hai_job_details_jb",
+  "list": "",
+  "url": "https://www.jobhai.com/back-office-data-entry-office-assistant-job-in-cakezone-foodtech-private-limited-malviya-nagar-delhi-0-to-3-years-1782118738-7843510-jid",
+  "host": "jobhai.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "jobroom_job_urls_jb_spider",
+  "list": "",
+  "url": "https://www.job-room.ch/jobadservice/api/jobAdvertisements/_search",
+  "host": "job-room.ch",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "jobstreet_job_urls_jb_spider",
+  "list": "",
+  "url": "https://my.jobstreet.com",
+  "host": "my.jobstreet.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "johnlewis_parser_spider",
+  "list": "",
+  "url": "https://www.johnlewis.com",
+  "host": "johnlewis.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "justeat_restaurant_detail_ec_spider",
+  "list": "",
+  "url": "https://menu-globalmenucdn.je-apis.com",
+  "host": "menu-globalmenucdn.je-apis.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "justeat_restaurant_urls_ec_spider",
+  "list": "",
+  "url": "https://www.just-eat.co.uk",
+  "host": "just-eat.co.uk",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "justforpets_product_detail_ec_spider",
+  "list": "",
+  "url": "https://api.reviews.co.uk/product/rating-batch?store=www.justforpets.com.au&sku=",
+  "host": "api.reviews.co.uk",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "jworldstore_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.jworldstore.com/products/oz-daypack-backpack-in-denim-heart",
+  "host": "jworldstore.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "jworldstore_product_review_detail_ec_spider",
+  "list": "",
+  "url": "https://api.judge.me/reviews/reviews_for_widget",
+  "host": "api.judge.me",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "kasper_product_review_detail_ec_spider",
+  "list": "",
+  "url": "https://www.kasper.com/",
+  "host": "kasper.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "kennards_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.kennards.com.au/api/data/products/",
+  "host": "kennards.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "kennethjaylane_product_detail_ec_spider",
+  "list": "",
+  "url": "https://kennethjaylane.com/products/gunmetal-crystal-setting-faceted-aqua-top-peridot-drop-clip-earring?variant=13499486896163",
+  "host": "kennethjaylane.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "khanacademy_courseinfo_parser_spider",
+  "list": "",
+  "url": "https://www.khanacademy.org/computing/computer-programming",
+  "host": "khanacademy.org",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "koalaliving_product_detail_ec_spider",
+  "list": "",
+  "url": "https://koalaliving.com.au",
+  "host": "koalaliving.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "kogan_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.kogan.com/au/buy/kogan-smarterhometm-20kw-portable-air-conditioner-7000-btu-white-kogan/?grt=",
+  "host": "kogan.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "lardini_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.lardini.com/en-eu/search",
+  "host": "lardini.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "letsmakeaplan_blog_detail_opp_spider",
+  "list": "",
+  "url": "https://www.letsmakeaplan.org/financial-topics/articles/family-finances/how-to-manage-the-effects-of-inflation-on-your-family",
+  "host": "letsmakeaplan.org",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "lg_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.lg.com/au/washer-dryers/dryers/dvh9-10b/",
+  "host": "lg.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "logitech_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.logitech.com/en-au/products/mice/mx-master-3s.html",
+  "host": "logitech.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "logitech_product_review_detail_ec_spider",
+  "list": "",
+  "url": "https://display.ugc.bazaarvoice.com/static/logitech-au/main_site/en_AU/bvapi.js",
+  "host": "display.ugc.bazaarvoice.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "loungelovers_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.loungelovers.com.au",
+  "host": "loungelovers.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "lovisa_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.lovisa.com/products/rt5f-as-tiny-flower-rg",
+  "host": "lovisa.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "maccosmeticsau_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.maccosmetics.com.au/product/13802/53989/products/brushes-tools/brushes/all-brushes/127s-split-fibre-face",
+  "host": "maccosmetics.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "maisonkitsune_product_detail_ec_spider",
+  "list": "",
+  "url": "https://maisonkitsune.com/ww/maison-kitsune-x-kuro-denim-shirt-indigo-wash-6a4851b5e0164.html",
+  "host": "maisonkitsune.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "malouf_product_detail_ec_spider",
+  "list": "",
+  "url": "https://maloufhome.com",
+  "host": "maloufhome.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "momoshoptw_review_parser_spider",
+  "list": "",
+  "url": "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=10865602",
+  "host": "momoshop.com.tw",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "mwave_product_detail_ec_spider",
+  "list": "",
+  "url": "https://js.testfreaks.com/onpage/mwave.com.au/reviews.json",
+  "host": "js.testfreaks.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "mydealsonline_product-review_detail_ec_spider",
+  "list": "",
+  "url": "https://mydealsonline.com.au/womens-workout-biker-shorts-gym-au/",
+  "host": "mydealsonline.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "myplayroom_product_detail_ec_spider",
+  "list": "",
+  "url": "https://myplayroom.com.au/products/tara-treasures-gingerbread-house-with-green-door",
+  "host": "myplayroom.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "myprotein_product_detail_ec_spider",
+  "list": "",
+  "url": "https://au.myprotein.com",
+  "host": "au.myprotein.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "naukri_jobinfo_parser_spider",
+  "list": "",
+  "url": "https://www.naukri.com/job-listings-qa-executive-bms-ems-monitoring-ng-electro-products-greater-noida-3-to-5-years-190626016825?src=directSearch&sid=1782980925566611&xp=1&px=1",
+  "host": "naukri.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "neighborhoodscout_neighborhood_detail_re_spider",
+  "list": "",
+  "url": "https://www.neighborhoodscout.com",
+  "host": "neighborhoodscout.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "neimanmarcus_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.neimanmarcus.com",
+  "host": "neimanmarcus.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "nicetribe_product_detail_ec_spider",
+  "list": "",
+  "url": "https://nicetribe.com.au/shop/tablewares/b-box-lunchbox-electric-jungle/",
+  "host": "nicetribe.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "nofluffjobs_job_detail_jb_spider",
+  "list": "",
+  "url": "https://nofluffjobs.com",
+  "host": "nofluffjobs.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "noon_product-review_detail_ec_spider",
+  "list": "",
+  "url": "https://api-app.noon.com/_svc/mp-trust-api/product-reviews/sku/list",
+  "host": "api-app.noon.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "noon_product_details_ec",
+  "list": "",
+  "url": "https://www.noon.com/uae-en/8-4-2pcs-premium-anti-slip-powder-for-sports-sport-chalk-for-weightlifting-climbing/ZCFAC7072917F83858017Z/p/",
+  "host": "noon.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "datanordpool_discovery_parser_spider",
+  "list": "",
+  "url": "https://dataportal-api.nordpoolgroup.com/api/DayAheadPrices",
+  "host": "dataportal-api.nordpoolgroup.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "northdata_company_detail_fi_spider",
+  "list": "",
+  "url": "https://www.northdata.com",
+  "host": "northdata.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "nsekenya_stock_detail_fi_spider",
+  "list": "",
+  "url": "https://ir.nse.co.ke",
+  "host": "ir.nse.co.ke",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "nsekenya_stock_urls_fi_spider",
+  "list": "",
+  "url": "https://www.nse.co.ke",
+  "host": "nse.co.ke",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "nsinails_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.nsinails.com.au",
+  "host": "nsinails.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "officeworks_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.officeworks.com.au",
+  "host": "officeworks.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "on_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.on.com/en-au/products/2-in-1-shorts-erewhon-m-1mg1127/mens/cinder-ash-apparel-1MG11271910",
+  "host": "on.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "openrice_restaurant_urls_tr_spider",
+  "list": "",
+  "url": "https://www.openrice.com",
+  "host": "openrice.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "orlebarbrown_product_detail_ec_spider",
+  "list": "",
+  "url": "https://orlebarbrown.com/products/bulldog-cotton-beige-shorts-277122",
+  "host": "orlebarbrown.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ozbargain_comment_detail_ec_spider",
+  "list": "",
+  "url": "https://www.ozbargain.com.au/node/980585",
+  "host": "ozbargain.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "paige_product_detail_ec_spider",
+  "list": "",
+  "url": "https://paige.com/en-np/products/women-footwear-elara-sandal-cream",
+  "host": "paige.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "pandora_product_detail_ec_spider",
+  "list": "",
+  "url": "https://au.pandora.net/en/charms/dangle-charms/family-infinity-triple-dangle-charm/762201C01.html",
+  "host": "au.pandora.net",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "patagoniaau_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.patagonia.com.au/products/womens-silent-down-jacket-27935-blk",
+  "host": "patagonia.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "petcircle_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.petcircle.com.au",
+  "host": "petcircle.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "petgopetsupplies_product_detail_ec_spider",
+  "list": "",
+  "url": "https://petgopetsupplies.com.au/product/honeypotcat-serenity-plush-top-cat-tower-wood-varnish-125cm/",
+  "host": "petgopetsupplies.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "petso_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.petso.com.au/products/stella-chewys-carnivore-cravings-purrfect-pate-canned-variety-pack-cat-canned-food-12-x-2-8-oz",
+  "host": "petso.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "petstock_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.petstock.com.au/products/exo-terra-basking-spot-lamp",
+  "host": "petstock.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "plugshare_station_detail_tr_spider",
+  "list": "",
+  "url": "https://api.plugshare.com/v3",
+  "host": "api.plugshare.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "plugshare_station_urls_tr_spider",
+  "list": "",
+  "url": "https://www.plugshare.com/sitemap_directories.xml",
+  "host": "plugshare.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "pricehipster_product_urls_ec_spider",
+  "list": "",
+  "url": "https://pricehipster.com/",
+  "host": "pricehipster.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "prnewswire_press-release_detail_nw_spider",
+  "list": "",
+  "url": "https://www.prnewswire.com/news-releases/lafayette-square-supporting-the-greenwood-trusts-efforts-to-redevelop-11-acre-parcel-in-tulsas-historic-greenwood-district-302958645.html",
+  "host": "prnewswire.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "publix_job_detail_jb_spider",
+  "list": "",
+  "url": "https://jobs.publix.com/job-opening/sr-devops-engineer-enterprise-services/?fromsearch=1",
+  "host": "jobs.publix.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "realitica_proeprtydetails_spider",
+  "list": "",
+  "url": "https://www.realitica.com/hr/listing/3882904",
+  "host": "realitica.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "reebelo_product_detail_ec_spider",
+  "list": "",
+  "url": "https://reebelo.com.au/collections/apple-iphone-14",
+  "host": "reebelo.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "remoteok_job_detail_jb_spider",
+  "list": "",
+  "url": "https://remoteok.com",
+  "host": "remoteok.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "remoterocketship_job_detail_jb_spider",
+  "list": "",
+  "url": "https://www.remoterocketship.com/company/eucalyptus-vc/jobs/general-practitioner-weight-and-men-s-health-australia-remote-2/",
+  "host": "remoterocketship.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "repco_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.repco.com.au",
+  "host": "repco.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "restaurantequipment_product_urls_ec_spider",
+  "list": "",
+  "url": "https://restaurantequipment.com.au/sitemap.xml",
+  "host": "restaurantequipment.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ripcurl_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.ripcurl.com/products/classic-surf-wide-leg-pant-06jwpa-natural",
+  "host": "ripcurl.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "rmrichards_product_detail_ec_spider",
+  "list": "",
+  "url": "https://rmrichards.nyc/collections/occasion-spring-daytime/products/4053",
+  "host": "rmrichards.nyc",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "rmrichards_product_urls_ec_spider",
+  "list": "",
+  "url": "https://services.mybcapps.com/bc-sf-filter/search",
+  "host": "services.mybcapps.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "salomonau_product_urls_ec_spider",
+  "list": "",
+  "url": "https://salomon.com.au/sitemap.xml",
+  "host": "salomon.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "samsung_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.samsung.com/au/monitors/gaming/odyssey-oled-g9-g91sd-49-inch-144hz-curved-dual-qhd-ls49dg910sexxy/",
+  "host": "samsung.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "schwab_discovery_parser_spider",
+  "list": "",
+  "url": "https://www.schwab.com",
+  "host": "schwab.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "seloger_listing_detail_re_spider",
+  "list": "",
+  "url": "https://www.seloger.com/",
+  "host": "seloger.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "au-shein_product_urls_ec_spider",
+  "list": "",
+  "url": "https://api-service.shein.com/product/get_products_by_keywords",
+  "host": "api-service.shein.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "shop_product_detail_ec_spider",
+  "list": "",
+  "url": "https://shop.com/products/10582914334742/shape-tape-dab-go-root-touch-up-concealer?variantId=52789624111126",
+  "host": "shop.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "shopelvis_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.shopelvis.com/products/elvis-presley-love-me-tender-book",
+  "host": "shopelvis.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "shopelvis_product_urls_ec_spider",
+  "list": "",
+  "url": "https://api.okendo.io/v1",
+  "host": "api.okendo.io",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "simplywholesale_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.simplywholesale.com.au/products/euro-nero-matt-black-round-tall-basin-mixer",
+  "host": "simplywholesale.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "skyscanner_flight_urls_tr_spider",
+  "list": "",
+  "url": "https://www.skyscanner.com.tr/",
+  "host": "skyscanner.com.tr",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "slatteryauctions_product_detail_ec_spider",
+  "list": "",
+  "url": "https://slatteryauctions.com.au",
+  "host": "slatteryauctions.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "snapchat_comment_detail_sm_spider",
+  "list": "",
+  "url": "https://www.snapchat.com",
+  "host": "snapchat.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "solgram_product-listing_detail_ec_spider",
+  "list": "",
+  "url": "https://api.solgram.world/api",
+  "host": "api.solgram.world",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "sparkydirect_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.sparkydirect.com.au/sitemap_index.xml.gz",
+  "host": "sparkydirect.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "spotify_search_spider",
+  "list": "",
+  "url": "https://api-partner.spotify.com/pathfinder/v2/query",
+  "host": "api-partner.spotify.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "stihl_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.stihl.com.au/sitemapindex.xml",
+  "host": "stihl.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "stubhub_event_detail_ec_spider",
+  "list": "",
+  "url": "https://www.stubhub.com",
+  "host": "stubhub.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "stylerunner_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.stylerunner.com/au/products/newbalance-2000l-light-mushroom-sea-salt-wht",
+  "host": "stylerunner.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "substack_post_detail_opp_spider",
+  "list": "",
+  "url": "https://substack.com/@",
+  "host": "substack.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "substack_post_urls_opp_spider",
+  "list": "",
+  "url": "https://thedreydossier.substack.com",
+  "host": "thedreydossier.substack.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "swampum_discoveries_spider",
+  "list": "",
+  "url": "https://swampum.com/api/bookmark",
+  "host": "swampum.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "target_reviews_spider",
+  "list": "",
+  "url": "https://r2d2.target.com/ratings_reviews_api/v1/summary",
+  "host": "r2d2.target.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "tcgplayer_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.tcgplayer.com",
+  "host": "tcgplayer.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "tcgplayer_product_urls_ec_spider",
+  "list": "",
+  "url": "https://mp-search-api.tcgplayer.com/v1/search/request",
+  "host": "mp-search-api.tcgplayer.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "techstars_company_urls_nw_spider",
+  "list": "",
+  "url": "https://www.techstars.com",
+  "host": "techstars.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "tennisabstract_player_detail_sp_spider",
+  "list": "",
+  "url": "https://www.tennisabstract.com/cgi-bin/player.cgi?p=NovakDjokovic",
+  "host": "tennisabstract.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "tennisexplorer_player_detail_sp_spider",
+  "list": "",
+  "url": "https://www.tennisexplorer.com/player/gulin-1ef00/",
+  "host": "tennisexplorer.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "theathletesfoot_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.theathletesfoot.com.au/graphql",
+  "host": "theathletesfoot.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "thedecortherapy_product_details_ec_spider",
+  "list": "",
+  "url": "https://thedecortherapy.com/products/ufo-raindrop-diffuser?_pos=16&_sid=33c01eee1&_ss=r",
+  "host": "thedecortherapy.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "theiconic_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.theiconic.com.au",
+  "host": "theiconic.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "theknot_reviews_parser_spider",
+  "list": "",
+  "url": "https://theknot.partners.engine.com",
+  "host": "theknot.partners.engine.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "theory_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.theory.com",
+  "host": "theory.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "theoutnet_product_detail_ec_spider",
+  "list": "",
+  "url": "https://theoutnet.com/en-tw/products/gilda-glass-crystal-embellished-pvc-mules?Shoe%20Size=3.5",
+  "host": "theoutnet.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "theyatchweek_discovery_parser_spider",
+  "list": "",
+  "url": "https://cdn.theyachtweek.com",
+  "host": "cdn.theyachtweek.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "threads_comment_detail_sm_spider",
+  "list": "",
+  "url": "https://www.threads.com/@kiran.karnani/post/DZS5FG0lo0R",
+  "host": "threads.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "timbecon_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.timbecon.com.au/products/arbortech-industrial-woodcarver-blade-set-carbide-power-carving-attachment",
+  "host": "timbecon.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "totallyworkwear_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.totallyworkwear.com.au/products/kinggee-mens-tradeform-cargo-short-oiled-navy-k17028",
+  "host": "totallyworkwear.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "totaltools_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.totaltools.com.au",
+  "host": "totaltools.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "toygalaxy_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.toygalaxy.com.au/sitemap_index.xml.gz",
+  "host": "toygalaxy.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "trademe_parser_spider",
+  "list": "",
+  "url": "https://www.trademe.co.nz",
+  "host": "trademe.co.nz",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "truegether_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.truegether.com/oe-chrome-76mm-porsche-alloy-wheel-centre-hub-caps-x4/USER.bb39118c-695f-4a18-a769-8f41086d912d/listing.html",
+  "host": "truegether.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "trustpilot_company_detail_rp_spider",
+  "list": "",
+  "url": "https://www.trustpilot.com/review/www.digistore24.com",
+  "host": "trustpilot.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "trustradius_software_info_parser_spider",
+  "list": "",
+  "url": "https://www.trustradius.com/products/alpha-serve/reviews",
+  "host": "trustradius.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ufc_fighter_profile_spider",
+  "list": "",
+  "url": "https://www.ufc.com/athlete/zhang-weili",
+  "host": "ufc.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "ufcstats_event_detail_sp_spider",
+  "list": "",
+  "url": "https://www.ufcstats.com/event-details/7f98d9d5a10fa25c",
+  "host": "ufcstats.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "uniqlo_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.uniqlo.com/au/api/commerce/v5/en",
+  "host": "uniqlo.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "usps_store_search_scraper_ec",
+  "list": "",
+  "url": "https://store.usps.com/store/results",
+  "host": "store.usps.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "vivareal_property_detail_re_spider",
+  "list": "",
+  "url": "https://www.vivareal.com.br",
+  "host": "vivareal.com.br",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "wcosmetics_product_urls_ec_spider",
+  "list": "",
+  "url": "https://wcosmetics.com.au/sitemap.xml",
+  "host": "wcosmetics.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "whoscored_playerinfo_spider",
+  "list": "",
+  "url": "https://www.whoscored.com/players/302691/show/remo-freuler",
+  "host": "whoscored.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "woolworths_product_urls_ec_spider",
+  "list": "",
+  "url": "https://www.woolworths.com.au",
+  "host": "woolworths.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "workwearhub_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.workwearhub.com.au/products/mongrel-805-premium-riding-boot-black-nubuck",
+  "host": "workwearhub.com.au",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "yandex_maps_review_mp_spider",
+  "list": "",
+  "url": "https://yandex.com/maps/org/pushkin/1018907821/reviews/?indoorLevel=1&ll=37.604663%2C55.763912&z=17",
+  "host": "yandex.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "yellowboxshoes_product_detail_ec_spider",
+  "list": "",
+  "url": "https://yellowboxshoes.com/products/maible-clog",
+  "host": "yellowboxshoes.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "yesstyle_product_detail_ec_spider",
+  "list": "",
+  "url": "https://www.yesstyle.com/en/anua-zero-cast-moisturizing-finish-sunscreen-kpop-demon-hunters-collaboration/info.html/pid.1137266754",
+  "host": "yesstyle.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "yeti_product_review_detail_ec_spider",
+  "list": "",
+  "url": "https://www.yeti.com",
+  "host": "yeti.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "yotpo_tools_parser_spider",
+  "list": "",
+  "url": "https://www.yotpo.com/tools",
+  "host": "yotpo.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "zepto_product-listing_detail_ec_spider",
+  "list": "",
+  "url": "https://www.zepto.com/",
+  "host": "zepto.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "zoominfo_job_post_parser_spider",
+  "list": "",
+  "url": "https://cws-zoominfo-assets.zoominfo.com/data-page/data-platform-standalone.html",
+  "host": "cws-zoominfo-assets.zoominfo.com",
+  "group": "spider target"
+ },
+ {
+  "source": "spider",
+  "ticket": "zoopla_discovery_spider",
+  "list": "",
+  "url": "https://www.zoopla.co.uk/for-sale/property/uk/",
+  "host": "zoopla.co.uk",
+  "group": "spider target"
+ },
+ {
+  "source": "trello",
+  "ticket": "browseractSocial MediaScraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://www.browseract.com/template/reddit-posts--comments-scraper",
+  "host": "browseract.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "gumroad Scraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://gumroad.com",
+  "host": "gumroad.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "ziprecruiter Scraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://ziprecruiter.com",
+  "host": "ziprecruiter.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "benchmarkrealtytn Scraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://benchmarkrealtytn.com/realestate/agents/11473/",
+  "host": "benchmarkrealtytn.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "apollo Scraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://apollo.io",
+  "host": "apollo.io",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "dropbox Scraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://dropbox.com",
+  "host": "dropbox.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "kommo Scraper blog scraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://www.kommo.com",
+  "host": "kommo.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "thebay Scraper",
+  "list": "Discovery/Research/Ideas",
+  "url": "https://www.thebay.com",
+  "host": "thebay.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "madeinchina_product_urls_ec",
+  "list": "Backlog",
+  "url": "https://m.made-in-china.com/hot-china-products/Pump.html",
+  "host": "m.made-in-china.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "weibo_post_detail_sm",
+  "list": "Backlog",
+  "url": "https://m.weibo.cn/status/5381027695431717",
+  "host": "m.weibo.cn",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "vk_profile_urls_sm",
+  "list": "Backlog",
+  "url": "https://m.vk.com/search?q=coffee",
+  "host": "m.vk.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "vk_profile_detail_sm",
+  "list": "Backlog",
+  "url": "https://m.vk.ru/coffe_moon",
+  "host": "m.vk.ru",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "yaencontre_property_urls_re",
+  "list": "Backlog",
+  "url": "https://www.yaencontre.com/venta/pisos/valencia",
+  "host": "yaencontre.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "Flippa BusinessInfo Scraper",
+  "list": "Backlog",
+  "url": "https://flippa.com/12223339-established-saas-business-in-education-with-63k-arr-revenue-70-profit-margin-and-a-domain-authority-of-24-ideal-for-growth-oriented-buyers",
+  "host": "flippa.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "pexels_photo_urls_opp",
+  "list": "Backlog",
+  "url": "https://www.pexels.com/search/nature/",
+  "host": "pexels.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "creationwatches_product_urls_ec",
+  "list": "Backlog",
+  "url": "https://www.creationwatches.com/products/bestseller-watches",
+  "host": "creationwatches.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "elcykelpunkten_product_urls_ec",
+  "list": "Backlog",
+  "url": "https://elcykelpunkten.se/elcyklar/",
+  "host": "elcykelpunkten.se",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "Ebird Discovery Scraper",
+  "list": "Backlog",
+  "url": "https://ebird.org/species/merlin",
+  "host": "ebird.org",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "sembo.se_hotel_urls_tr",
+  "list": "Backlog",
+  "url": "https://www.sembo.se/travel/plan/overview?pax=rp&day=2026-06-16&i1=00ot&i2=polygon-id:537759+fltr:07000000000000000000000000sug:2ht&i3=00ot",
+  "host": "sembo.se",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "lassie Profile Scraper",
+  "list": "Development Weekly Target",
+  "url": "https://fr.lassie.co/",
+  "host": "fr.lassie.co",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "kozoo profile scraper",
+  "list": "Development Weekly Target",
+  "url": "https://www.kozoo.eu/",
+  "host": "kozoo.eu",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "santevet profile scraper",
+  "list": "Development Weekly Target",
+  "url": "https://www.santevet.com/",
+  "host": "santevet.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "wildberries_product_reviews_detail_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.wildberries.ru/catalog/1565025338/detail.aspx",
+  "host": "wildberries.ru",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "efinancialcareers_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.efinancialcareers.com/jobs/developer",
+  "host": "efinancialcareers.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "pantip_post_detail_sm",
+  "list": "Development Weekly Target",
+  "url": "https://pantip.com/topic/44314591",
+  "host": "pantip.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "grailed_listing_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.grailed.com/shop?query=jacket",
+  "host": "grailed.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "nykaa_product_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.nykaa.com/search/result/?q=lipstick",
+  "host": "nykaa.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "hepsiburada_product_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.hepsiburada.com/ara?q=iphone",
+  "host": "hepsiburada.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "fragrantica_perfume_urls_opp",
+  "list": "Development Weekly Target",
+  "url": "https://www.fragrantica.com/designers/Chanel.html",
+  "host": "fragrantica.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "idealo_product_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=iphone",
+  "host": "idealo.de",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "govdeals_listing_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.govdeals.com/en/search?kWord=truck",
+  "host": "govdeals.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "stocktwits_post_urls_sm",
+  "list": "Development Weekly Target",
+  "url": "https://stocktwits.com/symbol/AAPL",
+  "host": "stocktwits.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "chavesnamao_property_urls_re",
+  "list": "Development Weekly Target",
+  "url": "https://www.chavesnamao.com.br/imoveis-a-venda/sp-sao-paulo/",
+  "host": "chavesnamao.com.br",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "workana_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.workana.com/jobs?query=developer",
+  "host": "workana.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "mumsnet_post_urls_sm",
+  "list": "Development Weekly Target",
+  "url": "https://www.mumsnet.com/talk/am_i_being_unreasonable",
+  "host": "mumsnet.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "zhaopin_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.zhaopin.com/sou/?kw=python",
+  "host": "zhaopin.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "praca_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.praca.pl/s-developer.html",
+  "host": "praca.pl",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "gulftalent_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.gulftalent.com/uae/jobs",
+  "host": "gulftalent.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "grabfood_place_urls_lc",
+  "list": "Development Weekly Target",
+  "url": "https://food.grab.com/sg/en/restaurants",
+  "host": "food.grab.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "unsplash_photo_urls_opp",
+  "list": "Development Weekly Target",
+  "url": "https://unsplash.com/s/photos/nature",
+  "host": "unsplash.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "eures_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://europa.eu/eures/portal/jv-se/search?keywordsEverywhere=developer",
+  "host": "europa.eu",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "socialblade_profile_detail_sm",
+  "list": "Development Weekly Target",
+  "url": "https://socialblade.com/youtube/handle/mrbeast",
+  "host": "socialblade.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "goodreads_author_detail_opp",
+  "list": "Development Weekly Target",
+  "url": "https://www.goodreads.com/author/show/58.Frank_Herbert",
+  "host": "goodreads.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "kiwi_flight_detail_tr",
+  "list": "Development Weekly Target",
+  "url": "https://www.kiwi.com/en/cheap-flights/london-united-kingdom/paris-france/",
+  "host": "kiwi.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "bumeran_company_detail_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.bumeran.com.ar/perfiles/empresa_selectia-group_13521038.html",
+  "host": "bumeran.com.ar",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "reclameaqui_complaint_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.reclameaqui.com.br/empresa/lenovo-tecnologia-brasil/",
+  "host": "reclameaqui.com.br",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "welcometothejungle_company_detail_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.welcometothejungle.com/fr/companies/mon-assistant-numerique-1/about",
+  "host": "welcometothejungle.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "bluenile_product_detail_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.bluenile.com/wedding-rings/riviera-pave-diamond-ring-in-14k-white-gold-1-2-ct-tw-h-i-si1-si2-item-252554",
+  "host": "bluenile.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "peteralexander_store_detail_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.peteralexander.com.au/shop/en/peteralexander/stores",
+  "host": "peteralexander.com.au",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "rednote_post_detail_sm",
+  "list": "Development Weekly Target",
+  "url": "https://www.rednote.com/discovery/item/6b17f032000000000401bed1",
+  "host": "rednote.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "arbeitsagentur_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Entwickler",
+  "host": "arbeitsagentur.de",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "karriere_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.karriere.at/jobs/developer",
+  "host": "karriere.at",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "pisos_property_urls_re",
+  "list": "Development Weekly Target",
+  "url": "https://www.pisos.com/venta/pisos-madrid/",
+  "host": "pisos.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "francetravail_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://candidat.francetravail.fr/offres/recherche?motsCles=developpeur",
+  "host": "candidat.francetravail.fr",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "elempleo_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.elempleo.com/co/ofertas-empleo/trabajo-desarrollador",
+  "host": "elempleo.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "rocketjobs_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://rocketjobs.pl/oferty-pracy/wszystkie-lokalizacje?keyword=manager",
+  "host": "rocketjobs.pl",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "nationalevacaturebank_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?query=developer",
+  "host": "nationalevacaturebank.nl",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "businessesforsale_listing_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.businessesforsale.com/search/businesses-for-sale",
+  "host": "businessesforsale.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "musinsa_product_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.musinsa.com/search/goods?keyword=shoes",
+  "host": "musinsa.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "haraj_listing_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://haraj.com.sa/search/iphone",
+  "host": "haraj.com.sa",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "rakuten_product_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://search.rakuten.co.jp/search/mall/iphone/",
+  "host": "search.rakuten.co.jp",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "rakuten_product_detail_ec",
+  "list": "Development Weekly Target",
+  "url": "https://item.rakuten.co.jp/rakutenmobile-store/iphone-17e/",
+  "host": "item.rakuten.co.jp",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "offerup_listing_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://offerup.com/search?q=couch",
+  "host": "offerup.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "dhgate_product_urls_ec",
+  "list": "Development Weekly Target",
+  "url": "https://www.dhgate.com/wholesale/search.do?searchkey=watch",
+  "host": "dhgate.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "iimjobs_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.iimjobs.com/k/marketing-jobs",
+  "host": "iimjobs.com",
+  "group": "other target"
+ },
+ {
+  "source": "trello",
+  "ticket": "freework_job_urls_jb",
+  "list": "Development Weekly Target",
+  "url": "https://www.free-work.com/fr/tech-it/jobs?query=developer",
+  "host": "free-work.com",
+  "group": "other target"
+ }
+]

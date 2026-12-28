@@ -83,7 +83,11 @@ Browsers are only run, never installed.
 | `build_hello.py` | Build `libreqhello` (native-src/hello, Go + uTLS) into `reqfind/native/lib/`, using temporary patched copies of tls-client and uTLS | `python tools/build_hello.py`; `--profiles` builds `bindings/go-so/dist/libreqfind-go.so`; `--test [go test args]` runs the engine's Go tests |
 | `build_go.py` | Generate the internal parts of the Go package `bindings/go` (engine sources, profile data, patched tls-client copy), then `go mod tidy` and `go vet` | `python tools/build_go.py` |
 | `patches/` | `utls_reqfind_ech.go`: added to uTLS at build time; builds the ECH inner ClientHello from the spec the way Chromium does | used by `build_hello.py` and `build_go.py` |
-| `gen_docs.py` | Generate the data-driven docs pages from what the package ships | `python tools/gen_docs.py` (writes `docs/profiles/catalog.md`) |
+| `gen_docs.py` | Generate the data-driven docs pages from what the package ships | `python tools/gen_docs.py` (writes `docs/profiles/catalog.md`); `--fingerprints` also measures every distinct handshake into `docs/assets/profiles.json` for [Profile search](../profiles/search.md) (needs `libreqhello`; `--remeasure` measures all again) |
+| `engine_compare.py` | Compare curl_cffi or tls-client (`--library curl\|tls`) with reqfind's engine: ClientHello + HTTP/2 of every profile (`fingerprints`), and speed and memory against a local Go server (`bench`, uses `tools/bench_server/`) | `python tools/engine_compare.py fingerprints --library tls [-j 6]`; `python tools/engine_compare.py bench --library tls --runs 3 [--profile NAME]`. See [curl_cffi vs reqfind's engine](../research/curl-cffi-vs-engine.md) and [tls-client vs reqfind's engine](../research/tls-client-vs-engine.md) |
+| `bench_server/` (Go) | Local HTTPS server (HTTP/2 and HTTP/1.1) for `engine_compare.py bench`: `/small` (11-byte JSON) and `/big` (50 MB) | built and started by `engine_compare.py bench`; by hand: `go run . <port> <cert.pem> <key.pem>` |
+| `blocked_sites_test.py` | Test websites with reqfind, curl_cffi, tls-client, wreq and httpx (`--clients`), each with its defaults, judged by the same block detection; resumable | `python tools/blocked_sites_test.py -o /tmp/blocked` (200 sites from the blockage report); `--sites docs/research/sites-500-list.json --limit 500`; `--clients reqfind,curl_cffi`; `-j 8`; `--summary DIR/results.json`. See [500 sites test](../research/sites-500-test.md) and [blocked sites test](../research/blocked-sites-test.md) |
+| `build_release.py` | Build and check a release: rebuild `libreqhello`, build wheel and sdist, retag the wheel for Linux, check its contents, smoke-test it in a fresh venv, copy `libreqfind.so`, `libreqfind-go.so` and `reqfind.h` into `dist/`, write `SHA256SUMS` | `python tools/build_release.py` (`--skip-engine` keeps the current library, `--no-bindings` leaves the C libraries out). See [Releasing](publishing.md) |
 
 Details: [Building the native library](building.md).
 
@@ -118,7 +122,7 @@ python tools/ufcstore_bench.py direct -n 50 -c 4
 !!! tip "Pace site scripts"
     Pass a pinned access string with `--access` (from `reqfind find`) so the script does not run
     discovery on every start. Bursts get IPs blocked; see
-    [Dev and prod workflow](../dev-and-prod.md).
+    [Dev: find, Prod: pin](../guide/access-strings.md).
 
 ## Side effects at a glance
 
@@ -134,7 +138,10 @@ python tools/ufcstore_bench.py direct -n 50 -c 4
 | `measure_profiles.py` | **always rewrites `reqfind/data/profiles.json`** | **yes**, every curl_cffi profile to tls.peet.ws | no |
 | `build_hello.py` | `reqfind/native/lib/` or `bindings/go-so/dist/` | Go module downloads | no |
 | `build_go.py` | **regenerates `bindings/go/internal/`** | Go module downloads (`go mod tidy`) | no |
-| `gen_docs.py` | **rewrites `docs/profiles/catalog.md`** | no | no |
+| `gen_docs.py` | **rewrites `docs/profiles/catalog.md`**; with `--fingerprints` also `docs/assets/profiles.json` | no | no |
+| `engine_compare.py`, `bench_server/` | no | no (local servers only) | no; needs curl_cffi or tls-client, and Go for `bench` |
+| `blocked_sites_test.py` | `-o` directory (`results.jsonl`, `.json`, `.csv`) | **yes**, every tested site | no; needs the selected client packages |
+| `build_release.py` | **replaces `dist/`**; rebuilds `reqfind/native/lib/` (unless `--skip-engine`) | Go module downloads, PyPI (build tools, `requests` in the smoke test) | no |
 | `apple_lab.py` | `fixture` **rewrites `tests/data/apple_native.json`**; `-o` keeps logs | no (local lab server) | no |
 | `so_lab.py` | no | no (local lab server) | no |
 | `capterra_reviews.py`, `g2_reviews.py` | `-o` output | **yes** (the sites) | no |

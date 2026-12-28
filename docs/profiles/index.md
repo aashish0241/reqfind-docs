@@ -4,7 +4,7 @@ An **impersonation profile** tells reqfind how to look like one specific browser
 wire: which TLS ClientHello to send, how to open the HTTP/2 connection, and which request headers
 to send in which order. Anti-bot systems read all of these before they look at your request, so a
 profile that matches a real, current browser decides whether you even reach the page. reqfind
-ships 345 profile names (plus aliases). Its own `hello/` profiles were recorded from real browsers
+ships 357 profile names (plus 9 aliases). Its own `hello/` profiles were recorded from real browsers
 byte for byte, and every other profile was ported from another library and checked against it. This
 section explains what a profile is, what it contains, where each group comes from, how to pick
 one, and how to build or refresh your own.
@@ -103,7 +103,7 @@ tls-client installed. See [Engine](../engine/index.md).
 | [Profile catalog](catalog.md) | You need the full list of names with their TLS and HTTP/2 summary (generated). |
 | [Choosing a profile](choosing.md) | You need to decide which profile to pin. |
 | [Custom handshakes](custom-handshakes.md) | You have a JA3 and an Akamai string, or a tls.peet.ws capture, and want to send exactly that. |
-| [Apple app profiles](../apple-networking.md) | You are imitating an iPhone or Mac app (URLSession, Alamofire, CFNetwork). |
+| [Apple app profiles](apple-apps.md) | You are imitating an iPhone or Mac app (URLSession, Alamofire, CFNetwork). |
 | [Spec format](spec-format.md) | You want to read or write a profile's JSON. |
 | [Capturing and refreshing specs](capturing.md) | You maintain reqfind and need to add a new browser version. |
 

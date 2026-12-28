@@ -1,6 +1,6 @@
 # Reference
 
-This section lists every public name, field, option and variable of reqfind 0.2.0 in one place.
+This section lists every public name, field, option and variable of reqfind 1.0.0 in one place.
 The guide pages explain *how* and *why*; these pages are for looking things up. Every signature
 here was taken from the code.
 
@@ -17,7 +17,7 @@ here was taken from the code.
 ```python
 import reqfind
 
-reqfind.__version__     # '0.2.0'
+reqfind.__version__     # '1.0.0'
 reqfind.__all__
 # ['Client', 'Recipe', 'Response', 'AllBlockedError', 'RecipeCache', 'Handshake',
 #  'Access', 'RecipeBroken', 'register_handshake', 'apple_profiles',

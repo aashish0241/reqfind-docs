@@ -41,7 +41,7 @@ RE_PROXY_URL=http://user:pass@gw.example.net:8000
 
 | Variable | Effect |
 |---|---|
-| `URLLIB3_NO_OVERRIDE=true` | Set it when installing the `niquests` extra, so urllib3-future does not replace your `urllib3`: `URLLIB3_NO_OVERRIDE=true pip install "reqfind[niquests]"` |
+| `URLLIB3_NO_OVERRIDE=true` | Set it when installing the `niquests` extra, so urllib3-future does not replace your `urllib3`: `URLLIB3_NO_OVERRIDE=true pip install "<wheel>[niquests]"` |
 
 ## Development and tests
 
@@ -50,8 +50,8 @@ package.
 
 | Variable | Read by | Default | Effect |
 |---|---|---|---|
-| `GO` | `tools/build_hello.py`, `tools/build_go.py`, `tools/ech_capture.py` | `go` on `PATH`, then `~/.local/opt/go/bin/go` | Path to the Go toolchain |
-| `REQFIND_SPECS` | engine Go tests (`native-src/hello/ech_test.go`) | set by `build_hello.py --test` | Directory of the hello specs |
+| `GO` | `tools/build_hello.py`, `tools/build_go.py`, `tools/ech_capture.py`, `tools/engine_compare.py` | `go` on `PATH`, then `~/.local/opt/go/bin/go` | Path to the Go toolchain |
+| `REQFIND_SPECS` | engine Go tests (`native-src/hello/ech_test.go`, `bindings/go/internal/hello/ech_test.go`) | set by `build_hello.py --test` | Directory of the hello specs |
 | `REQFIND_LIVE` | `tests/test_live_*.py`; `bindings/go/reqfind_test.go` | unset | `1` runs the live Python tests against real sites. The Go live tests run when it is set to any value |
 | `REQFIND_APPLE_LAB` | `tests/test_apple.py` | `~/ios-native-emulation/lab` | The Apple lab server; its test is skipped when absent |
 | `REQFIND_TLS_CLIENT_LIB` | `tools/hello_capture.py` | the library inside the installed `tls_client` package | Path to tls-client's shared library for `hello_capture.py tls` |

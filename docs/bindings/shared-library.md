@@ -9,8 +9,18 @@ ownership, how to build both and how to call them from C and Python.
 
 | File | Built from | Version string | Build |
 |---|---|---|---|
-| `bindings/rust-so/dist/libreqfind.so` | Rust (the [Rust crate](rust.md) with the Go engine embedded and loaded from memory) | `reqfind-so/0.1.0` | `bindings/rust-so/build.sh` |
-| `bindings/go-so/dist/libreqfind-go.so` | Go (`native-src/hello` with `client.go` and `profiles_abi.go`) | `reqfind-go/0.1.0` | `python tools/build_hello.py --profiles` |
+| `bindings/rust-so/dist/libreqfind.so` | Rust (the [Rust crate](rust.md) with the Go engine embedded and loaded from memory) | `reqfind-so/1.0.0` | `bindings/rust-so/build.sh` |
+| `bindings/go-so/dist/libreqfind-go.so` | Go (`native-src/hello` with `client.go` and `profiles_abi.go`) | `reqfind-go/1.0.0` | `python tools/build_hello.py --profiles` |
+
+!!! tip "Prebuilt files"
+    Each GitHub release has both files attached for Linux x86-64, with versioned names
+    (`libreqfind-1.0.0-linux_x86_64.so`, `libreqfind-go-1.0.0-linux_x86_64.so`) and `reqfind.h`:
+
+    ```bash
+    gh release download v1.0.0 --repo OWNER/reqfind --pattern "libreqfind*" --pattern reqfind.h
+    ```
+
+    Rename the file to `libreqfind.so` if you link with `-lreqfind`.
 
 !!! danger "Not for Go programs"
     Both files contain a Go runtime. Two Go runtimes in one process are not supported, so a Go
@@ -40,7 +50,7 @@ void reqfind_free(char *text);
 
 | Function | Returns | Free with | Meaning |
 |---|---|---|---|
-| `reqfind_version()` | static string | **do not free** | `"reqfind-so/0.1.0"` or `"reqfind-go/0.1.0"` |
+| `reqfind_version()` | static string | **do not free** | `"reqfind-so/1.0.0"` or `"reqfind-go/1.0.0"` |
 | `reqfind_profiles()` | JSON array | `reqfind_free` | Every profile name: `["curl/chrome146", "hello/okhttp5", "tls/urlsession_ios_26_5", "wreq/Opera131", ...]` |
 | `reqfind_request(json)` | JSON object | `reqfind_free` | One request; the body travels inside the JSON |
 | `reqfind_request_bytes(json, body, body_len, &out_body, &out_len)` | JSON object (no body) | `reqfind_free`; the body with `reqfind_free_body` | One request with bodies as raw bytes: much faster for large ones |
@@ -260,7 +270,7 @@ bytes. See [Building the native library](../development/building.md).
     lib.reqfind_free.argtypes = [ctypes.c_void_p]
     lib.reqfind_version.restype = ctypes.c_char_p
 
-    print(lib.reqfind_version())   # b'reqfind-so/0.1.0' (never freed)
+    print(lib.reqfind_version())   # b'reqfind-so/1.0.0' (never freed)
     out = lib.reqfind_request(json.dumps({"profile": "wreq/OkHttp5",
                                           "url": "https://example.com/"}).encode())
     reply = json.loads(ctypes.string_at(out))

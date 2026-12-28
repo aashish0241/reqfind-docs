@@ -35,7 +35,7 @@ Recorded byte for byte from real browsers on this project's machines (see
 
 Browser profiles of curl_cffi (curl-impersonate, BoringSSL), ported byte for byte.
 
-**43 names**, **28 distinct handshakes** (families: chrome 21, firefox 5, safari 17). Names that share a handshake have the same *Spec* id.
+**55 names**, **38 distinct handshakes** (families: chrome 27, firefox 9, safari 19). Names that share a handshake have the same *Spec* id.
 
 | Name | Spec | Family | TLS | Ciphers | Key shares | ECH | Shuffle | HTTP/2 (settings · window · pseudo order) |
 |---|---|---|---|---|---|---|---|---|
@@ -56,6 +56,12 @@ Browser profiles of curl_cffi (curl-impersonate, BoringSSL), ported byte for byt
 | `curl/chrome142` | `fa6ae7` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
 | `curl/chrome145` | `1b2f7f` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
 | `curl/chrome146` | `69f0f6` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
+| `curl/chrome150` | `b31246` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
+| `curl/chrome151` | `cd405d` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
+| `curl/chrome151_macos` | `3f20d7` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
+| `curl/chrome152` | `71c022` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
+| `curl/chrome152_macos` | `65dd66` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
+| `curl/chrome154` | `7a9c9c` | chrome | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519 | GREASE | yes | `1:65536;2:0;4:6291456;6:262144` · 15663105 · masp |
 | `curl/chrome99` | `957eae` | chrome | TLS1.2–TLS1.3 | 15 | X25519 | - | no | `1:65536;3:1000;4:6291456;6:262144` · 15663105 · masp |
 | `curl/chrome99_android` | `957eae` | chrome | TLS1.2–TLS1.3 | 15 | X25519 | - | no | `1:65536;3:1000;4:6291456;6:262144` · 15663105 · masp |
 | `curl/edge101` | `957eae` | chrome | TLS1.2–TLS1.3 | 15 | X25519 | - | no | `1:65536;3:1000;4:6291456;6:262144` · 15663105 · masp |
@@ -64,6 +70,10 @@ Browser profiles of curl_cffi (curl-impersonate, BoringSSL), ported byte for byt
 | `curl/firefox135` | `a5eeb9` | firefox | TLS1.2–TLS1.3 | 17 | X25519MLKEM768, X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
 | `curl/firefox144` | `294494` | firefox | TLS1.2–TLS1.3 | 17 | X25519MLKEM768, X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
 | `curl/firefox147` | `294494` | firefox | TLS1.2–TLS1.3 | 17 | X25519MLKEM768, X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
+| `curl/firefox153` | `48d4bb` | firefox | TLS1.2–TLS1.3 | 16 | X25519MLKEM768, X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
+| `curl/firefox154` | `6dd546` | firefox | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
+| `curl/firefox155` | `32dff0` | firefox | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
+| `curl/firefox160` | `313a82` | firefox | TLS1.2–TLS1.3 | 15 | X25519MLKEM768, X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
 | `curl/tor145` | `bdf7dc` | firefox | TLS1.2–TLS1.3 | 15 | X25519, P-256 | GREASE | no | `1:65536;2:0;4:131072;5:16384` · 12517377 · mpas |
 | `curl/safari153` | `d98409` | safari | TLS1.0–TLS1.3 | 26 | X25519 | - | no | `4:4194304;3:100` · 10485760 · mspa |
 | `curl/safari155` | `2f9a31` | safari | TLS1.0–TLS1.3 | 20 | X25519 | - | no | `4:4194304;3:100` · 10485760 · mspa |
@@ -82,10 +92,12 @@ Browser profiles of curl_cffi (curl-impersonate, BoringSSL), ported byte for byt
 | `curl/safari260` | `572e26` | safari | TLS1.2–TLS1.3 | 20 | X25519MLKEM768, X25519 | - | no | `2:0;3:100;4:2097152;9:1` · 10420225 · msap |
 | `curl/safari2601` | `24f37a` | safari | TLS1.2–TLS1.3 | 20 | X25519MLKEM768, X25519 | - | no | `2:0;3:100;4:2097152;9:1` · 10420225 · msap |
 | `curl/safari260_ios` | `270d06` | safari | TLS1.2–TLS1.3 | 20 | X25519 | - | no | `2:0;3:100;4:2097152;9:1` · 10420225 · msap |
+| `curl/safari270` | `24f37a` | safari | TLS1.2–TLS1.3 | 20 | X25519MLKEM768, X25519 | - | no | `2:0;3:100;4:2097152;9:1` · 10420225 · msap |
+| `curl/safari270_ios` | `24f37a` | safari | TLS1.2–TLS1.3 | 20 | X25519MLKEM768, X25519 | - | no | `2:0;3:100;4:2097152;9:1` · 10420225 · msap |
 
 Aliases (resolved to another name before use):
 
-`chrome` → `chrome146`, `chrome_android` → `chrome131_android`, `edge` → `edge101`, `firefox` → `firefox147`, `safari` → `safari2601`, `safari_beta` → `safari2601`, `safari_ios` → `safari260_ios`, `safari_ios_beta` → `safari260_ios`, `tor` → `tor145`
+`chrome` → `chrome154`, `chrome_android` → `chrome131_android`, `edge` → `edge101`, `firefox` → `firefox160`, `safari` → `safari270`, `safari_beta` → `safari270`, `safari_ios` → `safari270_ios`, `safari_ios_beta` → `safari270_ios`, `tor` → `tor145`
 
 
 ## tls-client (`tls/…`)
@@ -411,4 +423,4 @@ iPhone / Mac app clients (URLSession, Alamofire, CFNetwork). By name only.
 
 ## Sources
 
-Ported from curl_cffi 0.16.0, tls-client 2.0.0 and wreq 0.13.1 by `tools/port_profiles.py`, which keeps a profile only if reqfind's engine reproduces its ClientHello and HTTP/2 preface with zero differing fields.
+Ported from curl_cffi 0.17.1, tls-client 2.0.0 and wreq 0.13.1 by `tools/port_profiles.py`, which keeps a profile only if reqfind's engine reproduces its ClientHello and HTTP/2 preface with zero differing fields.

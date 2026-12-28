@@ -10,8 +10,8 @@ learn how to pin the method reqfind found so production code never has to search
 
     ---
 
-    `pip install reqfind`, optional extras, supported Python versions, the bundled native
-    library and how to verify the install.
+    Download the wheel from the private GitHub release, optional extras, supported Python
+    versions, the bundled native library and how to verify the install.
 
 -   **[Quick start](quickstart.md)**
 
@@ -25,7 +25,8 @@ learn how to pin the method reqfind found so production code never has to search
 ## The short version
 
 ```bash
-pip install reqfind
+gh release download v1.0.0 --repo OWNER/reqfind --pattern "*.whl"
+pip install ./reqfind-1.0.0-py3-none-manylinux_2_34_x86_64.whl
 ```
 
 ```python
@@ -34,6 +35,12 @@ import reqfind
 r = reqfind.get("https://example.com/")
 print(r.ok, r.status, r.recipe.key)
 ```
+
+!!! tip "Before you trust a result"
+    `r.ok` means "got past the bot wall", not "the data is there": a login page or an empty
+    app shell can be `ok=True`, and any empty body is `ok=False`. Pass `expect="<text only your
+    data has>"` (or `--expect` on the command line). Current limits are listed in
+    [Known issues](../guide/troubleshooting.md#known-issues).
 
 ## After this section
 

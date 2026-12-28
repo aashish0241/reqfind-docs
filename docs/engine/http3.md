@@ -104,7 +104,7 @@ straight to QUIC, as if an `Alt-Svc: h3` had been seen. It is a plain client (no
 fingerprint) and is tried only when the niquests extra is installed and `quick=False`.
 
 ```bash
-URLLIB3_NO_OVERRIDE=true pip install "reqfind[niquests]"
+URLLIB3_NO_OVERRIDE=true pip install "<wheel>[niquests]"
 ```
 
 ```python
@@ -124,5 +124,5 @@ Until then, HTTP/3 is listed as "not included" in every binding as well (see
 
 ## See also
 
-- [Engine internals](../hello-engine.md#http3-ech-tls-resumption)
+- [Engine internals](internals.md#http3-ech-tls-resumption)
 - [Capturing and refreshing specs](../profiles/capturing.md)
